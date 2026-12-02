@@ -59,7 +59,9 @@ class ClaudeCode:
 
     def _run(self, stage: str, prompt: str, cwd: Path, tools: list[str], timeout: int,
              schema: dict | None = None, system: str | None = None) -> dict:
-        cmd = [self.binary, "-p", "--output-format", "json", "--no-session-persistence",
+        # The full path also finds claude.cmd on Windows, which a bare name does not.
+        binary = shutil.which(self.binary) or self.binary
+        cmd = [binary, "-p", "--output-format", "json", "--no-session-persistence",
                "--strict-mcp-config", "--permission-mode", "dontAsk",
                "--tools", ",".join(tools)]
         if tools:

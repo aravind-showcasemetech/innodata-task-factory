@@ -150,3 +150,11 @@ def test_add_worktree_reads_a_relative_path_from_the_current_directory(tmp_path,
     assert not (repo / "out").exists()
     remove_worktree(repo, Path("out/wt"))
     assert not wt.exists()
+
+
+def test_agent_test_command_uses_forward_slashes_and_quotes():
+    from taskfactory.author import pytest_command
+
+    cmd = pytest_command(CLICK)
+    assert cmd.startswith('PYTHONPATH=src "') and cmd.endswith('" -m pytest')
+    assert "\\" not in cmd

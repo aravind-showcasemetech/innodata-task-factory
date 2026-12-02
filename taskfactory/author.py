@@ -119,8 +119,11 @@ The idea:
 
 
 def pytest_command(profile: RepoProfile) -> str:
+    """The test command given to the agent, for its shell (bash, or Git Bash on Windows, where
+    a backslash path would be misread: hence forward slashes and quotes)."""
     src = profile.source_dirs[0].split("/")[0]
-    return f"PYTHONPATH={src} {sys.executable} -m pytest"
+    python = Path(sys.executable).as_posix()
+    return f'PYTHONPATH={src} "{python}" -m pytest'
 
 
 def write_task(llm: ClaudeCode, worktree: Path, profile: RepoProfile, commit: str,
