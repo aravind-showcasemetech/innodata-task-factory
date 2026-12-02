@@ -90,7 +90,10 @@ Unit tests: `pip install pytest && pytest tests`.
 
 ## Sample output
 
-`runs/click-8.5.1/` holds a full run: `report.md` (summary table), `tasks/` (the Harbor task
+`runs/click-8.5.1/` holds a full run: 5 of 5 tasks accepted (a new `Duration` parameter type,
+`conflicts_with` for options, command aliases, `click.format_table`, and a retry limit for
+`click.prompt`), each with Harbor nop 0.0 and oracle 1.0 and 93 to 100% of mutants killed. It
+contains `report.md` (summary table), `tasks/` (the Harbor task
 packages), `evidence/` (per task: test lists, mutation survivors, review, Harbor rewards),
 `ideas.json` (every idea proposed, the novelty verdicts and why ideas were skipped),
 `candidates/` (what the authoring agent produced), and `pipeline.log`.

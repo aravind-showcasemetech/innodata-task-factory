@@ -128,7 +128,34 @@ what needs judgement: ideas, novelty, authoring and repair, review. Everything t
 checked mechanically (test lists, mutation, rewards, variation rules) is code, so a model can
 never mark its own work as passing.
 
-## 8. Limitations
+## 8. Results of the sample run
+
+`runs/click-8.5.1/` (2026-12-02): 12 ideas proposed, none found upstream, 5 selected, 5 accepted,
+none dropped, no repair rounds needed. About 10 minutes end to end with 3 tasks in parallel;
+12 model calls, $3.48 in total.
+
+| Task | Category | Main file | Feature tests | Mutants killed | nop | oracle |
+|---|---|---|---|---|---|---|
+| `duration-param-type` | parameter type | `types.py` | 30 | 27/27 | 0.0 | 1.0 |
+| `option-conflicts-with` | option behaviour | `core.py` | 17 | 17/18 | 0.0 | 1.0 |
+| `group-command-aliases` | command structure | `core.py` | 19 | 22/22 | 0.0 | 1.0 |
+| `format-table-helper` | output and formatting | `formatting.py` | 19 | 28/30 | 0.0 | 1.0 |
+| `prompt-max-attempts` | prompts and input | `termui.py` | 17 | 18/19 | 0.0 | 1.0 |
+
+Every task keeps all 2,434 existing tests passing. Highest wording overlap between two tasks:
+0.149. Each solution changes source code plus `CHANGES.md` and the docs, 52 to 116 added lines.
+
+What manual inspection found (left as generated, recorded here rather than fixed by hand):
+
+- `option-conflicts-with`: one surviving mutant (`isinstance(param, Option) and ...` changed to
+  `or`) shows that no feature test uses a command that also has an `Argument`.
+- `prompt-max-attempts`: one test replaces `click.termui.visible_prompt_func` and `echo` to drive
+  `click.prompt` directly. A solver who keeps `prompt`'s existing structure passes it; one who
+  rewrites `prompt` to read input another way could fail it without being wrong.
+- The other surviving mutants change an error message the requirement does not fix, or a
+  constant with no visible effect (equivalent mutants).
+
+## 9. Limitations
 
 - Only `pallets/click` is implemented. `profiles.py` has the shape another repository needs
   (Dockerfile template, test runner, source and test paths); zod and jsoncpp would need their own
