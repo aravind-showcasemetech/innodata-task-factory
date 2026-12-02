@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "runs/click-8.5.1/revalidation/tasks/group-command-aliases"
+    },
+    "trial_name": "group-command-aliases__RcmHHTN",
+    "trials_dir": "runs/click-8.5.1/revalidation/harbor-jobs/group-command-aliases/2026-12-02__18-42-49",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "9cce8bd6-2ced-4577-959b-700f17a20b4c"
+}

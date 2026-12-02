@@ -1,0 +1,52 @@
+[
+  {
+    "slug": "duration-param-type",
+    "fail_to_pass_identical": true,
+    "pass_to_pass_identical": true,
+    "mutation_score": 1.0,
+    "nop": 0.0,
+    "oracle": 1.0,
+    "harbor_passed": true,
+    "ok": true
+  },
+  {
+    "slug": "format-table-helper",
+    "fail_to_pass_identical": true,
+    "pass_to_pass_identical": true,
+    "mutation_score": 0.933,
+    "nop": 0.0,
+    "oracle": 1.0,
+    "harbor_passed": true,
+    "ok": true
+  },
+  {
+    "slug": "group-command-aliases",
+    "fail_to_pass_identical": true,
+    "pass_to_pass_identical": true,
+    "mutation_score": 1.0,
+    "nop": 0.0,
+    "oracle": 1.0,
+    "harbor_passed": true,
+    "ok": true
+  },
+  {
+    "slug": "option-conflicts-with",
+    "fail_to_pass_identical": true,
+    "pass_to_pass_identical": true,
+    "mutation_score": 0.944,
+    "nop": 0.0,
+    "oracle": 1.0,
+    "harbor_passed": true,
+    "ok": true
+  },
+  {
+    "slug": "prompt-max-attempts",
+    "fail_to_pass_identical": true,
+    "pass_to_pass_identical": true,
+    "mutation_score": 0.947,
+    "nop": 0.0,
+    "oracle": 1.0,
+    "harbor_passed": true,
+    "ok": true
+  }
+]

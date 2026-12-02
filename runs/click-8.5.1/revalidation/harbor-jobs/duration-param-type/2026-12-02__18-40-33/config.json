@@ -1,0 +1,13 @@
+{
+    "job_name": "2026-12-02__18-40-33",
+    "jobs_dir": "runs/click-8.5.1/revalidation/harbor-jobs/duration-param-type",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "runs/click-8.5.1/revalidation/tasks/duration-param-type"
+        }
+    ]
+}

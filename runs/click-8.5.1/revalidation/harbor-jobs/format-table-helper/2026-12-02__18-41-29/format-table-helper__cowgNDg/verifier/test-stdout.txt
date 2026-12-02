@@ -1,0 +1,7 @@
+pytest exit code: 1
+FAILED tests/test_feature_format_table_helper.py::test_invalid_alignment_raises[align2-None]
+FAILED tests/test_feature_format_table_helper.py::test_invalid_alignment_beyond_columns_raises_and_extra_ignored
+FAILED tests/test_feature_format_table_helper.py::test_empty_rows - Attribute...
+FAILED tests/test_feature_format_table_helper.py::test_invalid_alignment_reported_from_command
+19 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 7.57s
+reward=0.0 feature=0/19 regression=2434/2434

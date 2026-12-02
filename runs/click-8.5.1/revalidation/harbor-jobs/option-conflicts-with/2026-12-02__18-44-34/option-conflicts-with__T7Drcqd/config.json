@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "runs/click-8.5.1/revalidation/tasks/option-conflicts-with"
+    },
+    "trial_name": "option-conflicts-with__T7Drcqd",
+    "trials_dir": "runs/click-8.5.1/revalidation/harbor-jobs/option-conflicts-with/2026-12-02__18-44-34",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "670cf2f2-d99c-47f1-955d-509422466956"
+}

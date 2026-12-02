@@ -1,0 +1,7 @@
+pytest exit code: 1
+FAILED tests/test_feature_option_conflicts_with.py::test_unknown_parameter_raises_type_error
+FAILED tests/test_feature_option_conflicts_with.py::test_flag_name_is_not_a_parameter_name
+FAILED tests/test_feature_option_conflicts_with.py::test_skipped_during_resilient_parsing
+FAILED tests/test_feature_option_conflicts_with.py::test_help_unchanged_and_info_dict
+17 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 7.53s
+reward=0.0 feature=0/17 regression=2434/2434
