@@ -142,6 +142,11 @@ none dropped, no repair rounds needed. About 10 minutes end to end with 3 tasks 
 | `format-table-helper` | output and formatting | `formatting.py` | 19 | 28/30 | 0.0 | 1.0 |
 | `prompt-max-attempts` | prompts and input | `termui.py` | 17 | 18/19 | 0.0 | 1.0 |
 
+`taskfactory revalidate` then redid every check from the recorded candidates with no model call
+(`runs/click-8.5.1/revalidation/revalidation.json`): for all 5 tasks the `fail_to_pass` and
+`pass_to_pass` lists came out identical, the mutation scores matched, and Harbor again gave nop
+0.0 and oracle 1.0.
+
 Every task keeps all 2,434 existing tests passing. Highest wording overlap between two tasks:
 0.149. Each solution changes source code plus `CHANGES.md` and the docs, 52 to 116 added lines.
 
