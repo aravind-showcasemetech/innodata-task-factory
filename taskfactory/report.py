@@ -90,7 +90,8 @@ def _markdown(s: dict, run: dict) -> str:
         "",
         "## Model usage",
         "",
-        f"Model: {u['model']}. Calls: {u['calls']} ({u['failed_calls']} failed). "
+        f"Model: {u['model']} (served: {', '.join(u.get('models_served') or []) or 'n/a'}). "
+        f"Calls: {u['calls']} ({u['failed_calls']} failed). "
         f"Time in model calls: {round(u['seconds'] / 60, 1)} min. Cost: "
         f"{'$' + str(u['cost_usd']) if u['cost_usd'] is not None else 'not reported'}.",
         "",

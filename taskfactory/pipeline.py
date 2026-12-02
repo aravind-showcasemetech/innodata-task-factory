@@ -169,7 +169,8 @@ class Run:
             outcome.review = rev
             if self.settings.run_harbor:
                 outcome.lint = harbor_lint(task_dir)
-                outcome.harbor = harbor_check(task_dir, self.out / "harbor-jobs" / slug)
+                outcome.harbor = harbor_check(task_dir, self.out / "harbor-jobs" / slug,
+                                              keep_logs=self.out / "evidence" / slug)
                 if not outcome.harbor["passed"]:
                     raise TaskRejected(
                         f"Harbor matrix failed: nop={outcome.harbor['nop']['reward']} "

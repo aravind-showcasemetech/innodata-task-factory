@@ -37,6 +37,7 @@ class CallRecord:
     cost_usd: float | None
     turns: int | None
     ok: bool
+    models: list[str] = field(default_factory=list)
 
 
 @dataclass
@@ -73,8 +74,10 @@ class ClaudeCode:
             cmd += ["--append-system-prompt", system]
         started = time.monotonic()
         try:
+            # CLAUDECODE marks a parent Claude Code session; the pipeline's calls are separate.
+            env = {k: v for k, v in os.environ.items() if k != "CLAUDECODE"}
             proc = subprocess.run(cmd, input=prompt, cwd=cwd, capture_output=True, text=True,
-                                  timeout=timeout)
+                                  timeout=timeout, env=env)
         except subprocess.TimeoutExpired as exc:
             self.calls.append(CallRecord(stage, round(time.monotonic() - started, 1), None, None,
                                          False))
@@ -88,7 +91,8 @@ class ClaudeCode:
                              f"{(proc.stderr or proc.stdout)[-1500:]}") from exc
         ok = not out.get("is_error") and out.get("subtype", "success") == "success"
         self.calls.append(CallRecord(stage, seconds, out.get("total_cost_usd"),
-                                     out.get("num_turns"), ok))
+                                     out.get("num_turns"), ok,
+                                     sorted((out.get("modelUsage") or {}).keys())))
         log.info("%s: %ss, %s turns, $%s", stage, seconds, out.get("num_turns"),
                  out.get("total_cost_usd"))
         if not ok:
@@ -111,8 +115,10 @@ class ClaudeCode:
 
     def usage(self) -> dict:
         costs = [c.cost_usd for c in self.calls if c.cost_usd is not None]
+        served = sorted({m for c in self.calls for m in c.models})
         return {
             "model": self.model or "Claude Code default",
+            "models_served": served,
             "calls": len(self.calls),
             "failed_calls": sum(not c.ok for c in self.calls),
             "seconds": round(sum(c.seconds for c in self.calls), 1),

@@ -123,9 +123,28 @@ def harbor_run(task_dir: Path, agent: str, out_dir: Path, timeout: int = 1800) -
     }
 
 
-def harbor_check(task_dir: Path, out_dir: Path) -> dict:
-    """The validation matrix: nop must score 0.0 and oracle 1.0."""
+def harbor_check(task_dir: Path, out_dir: Path, keep_logs: Path | None = None) -> dict:
+    """The validation matrix: nop must score 0.0 and oracle 1.0.
+
+    keep_logs: folder to copy each run's verifier files into (pytest.log, grading.json,
+    reward.txt, test-stdout), so the evidence survives deleting Harbor's job folders.
+    """
     nop = harbor_run(task_dir, "nop", out_dir)
     oracle = harbor_run(task_dir, "oracle", out_dir)
     ok = nop["reward"] == 0.0 and oracle["reward"] == 1.0
+    if keep_logs is not None:
+        for run in (nop, oracle):
+            copy_verifier_logs(run, keep_logs / run["agent"])
     return {"passed": ok, "nop": nop, "oracle": oracle}
+
+
+def copy_verifier_logs(run: dict, dest: Path) -> None:
+    if not run.get("job_dir"):
+        return
+    dest.mkdir(parents=True, exist_ok=True)
+    for verifier in Path(run["job_dir"]).rglob("verifier"):
+        if verifier.is_dir():
+            for name in ("pytest.log", "grading.json", "reward.txt", "test-stdout.txt"):
+                if (verifier / name).exists():
+                    shutil.copy(verifier / name, dest / name)
+    (dest / "command.txt").write_text(run["command"] + "\n")
