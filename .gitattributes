@@ -1,0 +1,4 @@
+# Task scripts and patches run inside Linux containers: keep LF line endings on every OS,
+# and never convert patches (git apply needs their exact bytes).
+* text=auto eol=lf
+*.patch -text
