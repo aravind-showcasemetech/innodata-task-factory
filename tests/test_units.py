@@ -129,3 +129,24 @@ def test_parse_json_text_accepts_fenced_json():
     assert parse_json_text('Here:\n```json\n{"a": 1}\n```') == {"a": 1}
     with pytest.raises(ModelError):
         parse_json_text("no json here")
+
+
+def test_add_worktree_reads_a_relative_path_from_the_current_directory(tmp_path, monkeypatch):
+    import subprocess
+
+    from taskfactory.repo import add_worktree, remove_worktree
+
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    for cmd in (["init", "-q"], ["-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q",
+                                 "--allow-empty", "-m", "base"]):
+        subprocess.run(["git", "-C", str(repo), *cmd], check=True)
+    commit = subprocess.run(["git", "-C", str(repo), "rev-parse", "HEAD"], check=True,
+                            capture_output=True, text=True).stdout.strip()
+    monkeypatch.chdir(tmp_path)
+    wt = add_worktree(repo, Path("out/wt"), commit)
+    assert wt == tmp_path / "out" / "wt"
+    assert (tmp_path / "out" / "wt" / ".git").exists()
+    assert not (repo / "out").exists()
+    remove_worktree(repo, Path("out/wt"))
+    assert not wt.exists()

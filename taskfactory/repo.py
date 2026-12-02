@@ -29,6 +29,8 @@ def resolve_base(repo: Path, ref: str) -> str:
 
 def add_worktree(repo: Path, path: Path, commit: str) -> Path:
     """A clean detached working copy of the base commit (replaces an earlier one at path)."""
+    # git -C <repo> would read a relative path from the repository, not the current directory.
+    path = path.resolve()
     if path.exists():
         git(repo, "worktree", "remove", "--force", str(path), check=False)
         shutil.rmtree(path, ignore_errors=True)
@@ -39,6 +41,7 @@ def add_worktree(repo: Path, path: Path, commit: str) -> Path:
 
 
 def remove_worktree(repo: Path, path: Path) -> None:
+    path = path.resolve()
     git(repo, "worktree", "remove", "--force", str(path), check=False)
     shutil.rmtree(path, ignore_errors=True)
 
