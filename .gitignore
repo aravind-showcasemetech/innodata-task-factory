@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+runs/*/work/
+runs/*/harbor-jobs/
+runs/*/revalidation/.work/
+harbor-jobs/
+.env

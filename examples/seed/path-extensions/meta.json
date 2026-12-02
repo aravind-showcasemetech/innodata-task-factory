@@ -1,0 +1,10 @@
+{
+  "slug": "path-extensions",
+  "title": "Restrict click.Path to a set of file extensions",
+  "category": "new-option",
+  "difficulty": "medium",
+  "tags": ["types", "validation", "error-messages"],
+  "area": "src/click/types.py (Path)",
+  "summary": "Add an extensions argument to click.Path that rejects file names with other extensions, case-insensitively, with a usage error.",
+  "origin": "hand-written seed; shown to the model as the format to follow"
+}

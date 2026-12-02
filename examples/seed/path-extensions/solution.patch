@@ -1,0 +1,95 @@
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..c0a327b 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -1078,6 +1078,13 @@ class Path(ParamType[_PathT_co, str | os.PathLike[str]], t.Generic[_PathT_co]):
+     :param path_type: Convert the incoming path value to this type. If
+         ``None``, keep Python's default, which is ``str``. Useful to
+         convert to :class:`pathlib.Path`.
++    :param extensions: Only accept a value whose file name ends with one of
++        these extensions, compared case-insensitively. A leading dot is
++        optional (``"json"`` and ``".json"`` are the same). An existing
++        directory and the ``-`` allowed by ``allow_dash`` are not checked.
++
++    .. versionchanged:: 8.6
++        Added the ``extensions`` parameter.
+ 
+     .. versionchanged:: 8.5.1
+         Reveal the actual type of the value as converted from raw input.
+@@ -1102,6 +1109,7 @@ class Path(ParamType[_PathT_co, str | os.PathLike[str]], t.Generic[_PathT_co]):
+     executable: bool
+     resolve_path: bool
+     allow_dash: bool
++    extensions: tuple[str, ...] | None
+     name: str
+ 
+     def __init__(
+@@ -1115,6 +1123,7 @@ class Path(ParamType[_PathT_co, str | os.PathLike[str]], t.Generic[_PathT_co]):
+         allow_dash: bool = False,
+         path_type: type[_PathT_co] | None = None,
+         executable: bool = False,
++        extensions: cabc.Iterable[str] | None = None,
+     ) -> None:
+         self.exists = exists
+         self.file_okay = file_okay
+@@ -1126,6 +1135,19 @@ class Path(ParamType[_PathT_co, str | os.PathLike[str]], t.Generic[_PathT_co]):
+         self.allow_dash = allow_dash
+         self.type: type[_PathT_co] | None = path_type
+ 
++        if extensions is None:
++            self.extensions = None
++        else:
++            normalized = []
++            for ext in extensions:
++                ext = ext.strip().lower()
++                if not ext.lstrip("."):
++                    raise ValueError("An extension must not be empty.")
++                normalized.append(ext if ext.startswith(".") else f".{ext}")
++            if not normalized:
++                raise ValueError("'extensions' must name at least one extension.")
++            self.extensions = tuple(normalized)
++
+         if self.file_okay and not self.dir_okay:
+             self.name = _("file")
+         elif self.dir_okay and not self.file_okay:
+@@ -1177,6 +1199,8 @@ class Path(ParamType[_PathT_co, str | os.PathLike[str]], t.Generic[_PathT_co]):
+                 st = os.stat(rv)
+             except OSError:
+                 if not self.exists:
++                    if self.extensions is not None:
++                        self._check_extension(value, param, ctx)
+                     return self.coerce_path_result(rv)
+                 self.fail(
+                     _("{name} {filename!r} does not exist.").format(
+@@ -1230,8 +1254,31 @@ class Path(ParamType[_PathT_co, str | os.PathLike[str]], t.Generic[_PathT_co]):
+                     ctx,
+                 )
+ 
++            if self.extensions is not None and not stat.S_ISDIR(st.st_mode):
++                self._check_extension(value, param, ctx)
++
+         return self.coerce_path_result(rv)
+ 
++    def _check_extension(
++        self,
++        value: str | os.PathLike[str],
++        param: Parameter | None,
++        ctx: Context | None,
++    ) -> None:
++        assert self.extensions is not None
++        name = os.fsdecode(os.path.basename(os.fspath(value))).lower()
++
++        if not any(name.endswith(ext) and name != ext for ext in self.extensions):
++            self.fail(
++                _("{name} {filename!r} must end with one of: {extensions}.").format(
++                    name=self.name.title(),
++                    filename=format_filename(value),
++                    extensions=", ".join(self.extensions),
++                ),
++                param,
++                ctx,
++            )
++
+     def shell_complete(
+         self, ctx: Context, param: Parameter, incomplete: str
+     ) -> list[CompletionItem]:
