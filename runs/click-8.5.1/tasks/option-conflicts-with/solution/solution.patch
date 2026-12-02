@@ -1,0 +1,167 @@
+diff --git a/CHANGES.md b/CHANGES.md
+index 9fdc700..aa4962e 100644
+--- a/CHANGES.md
++++ b/CHANGES.md
+@@ -1,3 +1,11 @@
++## Version 8.6.0
++
++Unreleased
++
++- {class}`Option` accepts a `conflicts_with` list of parameter names. If the
++  option and one of those parameters are both given on the command line or by an
++  environment variable, a {exc}`UsageError` is raised.
++
+ ## Version 8.5.1
+ 
+ Released 2026-11-09
+diff --git a/docs/options.md b/docs/options.md
+index df78abb..db4370f 100644
+--- a/docs/options.md
++++ b/docs/options.md
+@@ -643,6 +643,29 @@ these rules, in order:
+    from the same source and tier (all auto-derived defaults, or all explicit
+    defaults), the option declared last in the source code keeps the slot.
+ 
++## Mutually Exclusive Options
++
++Pass `conflicts_with` a list of parameter names (not flags) to declare that an
++option cannot be combined with other parameters. When the option and one of the
++named parameters both get their value from the command line or an environment
++variable, Click fails with a usage error. Defaults, `default_map` entries and
++prompted values never conflict. Declaring the conflict on one of the options is
++enough.
++
++```{eval-rst}
++.. click:example::
++
++    @click.command()
++    @click.option('--json', 'json_output', is_flag=True, conflicts_with=['csv'])
++    @click.option('--csv', is_flag=True)
++    def export(json_output, csv):
++        click.echo(f"json={json_output} csv={csv}")
++
++.. click:run::
++
++    invoke(export, args=['--csv', '--json'])
++```
++
+ ## Values from Environment Variables
+ 
+ To pass in a value from a specific environment variable use `envvar`.
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..cad4746 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1374,6 +1374,13 @@ class Command:
+         for param in iter_params_for_processing(param_order, self.get_params(ctx)):
+             _, args = param.handle_parse_result(ctx, opts, args)
+ 
++        if not ctx.resilient_parsing:
++            params = self.get_params(ctx)
++
++            for param in params:
++                if isinstance(param, Option) and param.conflicts_with:
++                    param.check_conflicts(ctx, params)
++
+         # We now have all parameters' values into `ctx.params`, but the data may contain
+         # the `UNSET` sentinel.
+         # Convert `UNSET` to `None` to ensure that the user doesn't see `UNSET`.
+@@ -2932,8 +2939,15 @@ class Option(Parameter):
+                                context.
+     :param help: the help string.
+     :param hidden: hide this option from help outputs.
++    :param conflicts_with: names of other parameters of the command that
++        cannot be given together with this option. If this option and one
++        of them both get their value from the command line or an
++        environment variable, a :exc:`UsageError` is raised.
+     :param attrs: Other command arguments described in :class:`Parameter`.
+ 
++    .. versionchanged:: 8.6
++        Added the ``conflicts_with`` parameter.
++
+     .. versionchanged:: 8.4.0
+         Non-basic ``flag_value`` types (not ``str``, ``int``, ``float``, or
+         ``bool``) are passed through unchanged instead of being stringified.
+@@ -2979,6 +2993,7 @@ class Option(Parameter):
+     show_default: bool | str | None
+     show_choices: bool
+     show_envvar: bool
++    conflicts_with: tuple[str, ...]
+ 
+     def __init__(
+         self,
+@@ -2999,6 +3014,7 @@ class Option(Parameter):
+         show_choices: bool = True,
+         show_envvar: bool = False,
+         deprecated: bool | str = False,
++        conflicts_with: cabc.Sequence[str] | None = None,
+         **attrs: t.Any,
+     ) -> None:
+         super().__init__(
+@@ -3053,6 +3069,7 @@ class Option(Parameter):
+         self.show_default = show_default
+         self.show_choices = show_choices
+         self.show_envvar = show_envvar
++        self.conflicts_with = tuple(conflicts_with) if conflicts_with else ()
+ 
+         # Phase 5: validate. Raises on illegal kwarg combinations.
+         self._validate(prompt, deprecated)
+@@ -3217,8 +3234,58 @@ class Option(Parameter):
+             count=self.count,
+             hidden=self.hidden,
+         )
++
++        if self.conflicts_with:
++            info_dict["conflicts_with"] = list(self.conflicts_with)
++
+         return info_dict
+ 
++    def check_conflicts(self, ctx: Context, params: cabc.Sequence[Parameter]) -> None:
++        """Fail if this option and one of the parameters named in
++        :attr:`conflicts_with` were both given on the command line or by
++        an environment variable. Called by :meth:`Command.parse_args` once
++        all parameters have been processed.
++
++        :param ctx: The context of the command being parsed.
++        :param params: All parameters of the command.
++        :raises TypeError: A name in :attr:`conflicts_with` is not the
++            name of a parameter of the command.
++        :raises UsageError: A conflicting parameter was given.
++
++        .. versionadded:: 8.6
++        """
++        by_name: dict[str, Parameter] = {}
++
++        for param in params:
++            if param.name is not None:
++                by_name.setdefault(param.name, param)
++
++        others: list[tuple[str, Parameter]] = []
++
++        for name in self.conflicts_with:
++            if name not in by_name:
++                raise TypeError(
++                    f"Option {self.get_error_hint(ctx)} conflicts with unknown"
++                    f" parameter '{name}'."
++                )
++
++            others.append((name, by_name[name]))
++
++        explicit = (ParameterSource.COMMANDLINE, ParameterSource.ENVIRONMENT)
++
++        if self.name is None or ctx.get_parameter_source(self.name) not in explicit:
++            return
++
++        for name, other in others:
++            if ctx.get_parameter_source(name) in explicit:
++                raise UsageError(
++                    _("Option {this} cannot be used together with {other}.").format(
++                        this=self.get_error_hint(ctx),
++                        other=other.get_error_hint(ctx),
++                    ),
++                    ctx=ctx,
++                )
++
+     def get_default(
+         self, ctx: Context, call: bool = True
+     ) -> t.Any | t.Callable[[], t.Any] | None:

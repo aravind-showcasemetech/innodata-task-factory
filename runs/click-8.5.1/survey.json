@@ -1,0 +1,1336 @@
+{
+  "modules": [
+    {
+      "path": "src/click/__init__.py",
+      "lines": 144,
+      "public": []
+    },
+    {
+      "path": "src/click/_compat.py",
+      "lines": 590,
+      "public": [
+        {
+          "name": "is_ascii_encoding",
+          "kind": "function",
+          "doc": "Checks if a given encoding is ascii."
+        },
+        {
+          "name": "get_best_encoding",
+          "kind": "function",
+          "doc": "Returns the default stream encoding if not found."
+        },
+        {
+          "name": "get_binary_stdin",
+          "kind": "function",
+          "doc": ""
+        },
+        {
+          "name": "get_binary_stdout",
+          "kind": "function",
+          "doc": ""
+        },
+        {
+          "name": "get_binary_stderr",
+          "kind": "function",
+          "doc": ""
+        },
+        {
+          "name": "get_text_stdin",
+          "kind": "function",
+          "doc": ""
+        },
+        {
+          "name": "get_text_stdout",
+          "kind": "function",
+          "doc": ""
+        },
+        {
+          "name": "get_text_stderr",
+          "kind": "function",
+          "doc": ""
+        },
+        {
+          "name": "open_stream",
+          "kind": "function",
+          "doc": ""
+        },
+        {
+          "name": "strip_ansi",
+          "kind": "function",
+          "doc": ""
+        },
+        {
+          "name": "should_strip_ansi",
+          "kind": "function",
+          "doc": ""
+        },
+        {
+          "name": "term_len",
+          "kind": "function",
+          "doc": ""
+        },
+        {
+          "name": "isatty",
+          "kind": "function",
+          "doc": ""
+        }
+      ]
+    },
+    {
+      "path": "src/click/_termui_impl.py",
+      "lines": 970,
+      "public": [
+        {
+          "name": "ProgressBar",
+          "kind": "class",
+          "doc": "",
+          "methods": [
+            "render_finish",
+            "pct",
+            "time_per_iteration",
+            "eta",
+            "format_eta",
+            "format_pos",
+            "format_pct",
+            "format_bar",
+            "format_progress_line",
+            "render_progress",
+            "make_step",
+            "update",
+            "finish",
+            "generator"
+          ]
+        },
+        {
+          "name": "get_pager_file",
+          "kind": "function",
+          "doc": "Context manager."
+        },
+        {
+          "name": "Editor",
+          "kind": "class",
+          "doc": "",
+          "methods": [
+            "get_editor",
+            "edit_files",
+            "edit",
+            "edit",
+            "edit"
+          ]
+        },
+        {
+          "name": "open_url",
+          "kind": "function",
+          "doc": ""
+        }
+      ]
+    },
+    {
+      "path": "src/click/_textwrap.py",
+      "lines": 188,
+      "public": [
+        {
+          "name": "TextWrapper",
+          "kind": "class",
+          "doc": "``textwrap.TextWrapper`` variant that measures widths by visible",
+          "methods": [
+            "extra_indent",
+            "indent_only"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "src/click/_utils.py",
+      "lines": 45,
+      "public": [
+        {
+          "name": "Sentinel",
+          "kind": "class",
+          "doc": "Enum used to define sentinel values.",
+          "methods": []
+        }
+      ]
+    },
+    {
+      "path": "src/click/_winconsole.py",
+      "lines": 292,
+      "public": [
+        {
+          "name": "ConsoleStream",
+          "kind": "class",
+          "doc": "",
+          "methods": [
+            "name",
+            "write",
+            "writelines",
+            "isatty"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "src/click/core.py",
+      "lines": 3825,
+      "public": [
+        {
+          "name": "batch",
+          "kind": "function",
+          "doc": ""
+        },
+        {
+          "name": "augment_usage_errors",
+          "kind": "function",
+          "doc": "Context manager that attaches extra information to exceptions."
+        },
+        {
+          "name": "iter_params_for_processing",
+          "kind": "function",
+          "doc": "Returns all declared parameters in the order they should be processed."
+        },
+        {
+          "name": "ParameterSource",
+          "kind": "class",
+          "doc": "This is an :class:`~enum.IntEnum` that indicates the source of a",
+          "methods": []
+        },
+        {
+          "name": "Context",
+          "kind": "class",
+          "doc": "The context is a special internal object that holds state relevant",
+          "methods": [
+            "protected_args",
+            "to_info_dict",
+            "scope",
+            "meta",
+            "make_formatter",
+            "with_resource",
+            "call_on_close",
+            "close",
+            "command_path",
+            "find_root",
+            "find_object",
+            "ensure_object",
+            "lookup_default",
+            "lookup_default",
+            "lookup_default",
+            "fail",
+            "abort",
+            "exit",
+            "get_usage",
+            "get_help",
+            "invoke",
+            "invoke",
+            "invoke",
+            "forward",
+            "set_parameter_source"
+          ]
+        },
+        {
+          "name": "Command",
+          "kind": "class",
+          "doc": "Commands are the basic building block of command line interfaces in",
+          "methods": [
+            "to_info_dict",
+            "get_usage",
+            "get_params",
+            "format_usage",
+            "collect_usage_pieces",
+            "get_help_option_names",
+            "get_help_option",
+            "make_parser",
+            "get_help",
+            "get_short_help_str",
+            "format_help",
+            "format_help_text",
+            "format_options",
+            "format_arguments",
+            "format_epilog",
+            "make_context",
+            "parse_args",
+            "invoke",
+            "shell_complete",
+            "main",
+            "main",
+            "main"
+          ]
+        },
+        {
+          "name": "Group",
+          "kind": "class",
+          "doc": "A group is a command that nests other commands (or more groups).",
+          "methods": [
+            "to_info_dict",
+            "add_command",
+            "command",
+            "command",
+            "command",
+            "group",
+            "group",
+            "group",
+            "result_callback",
+            "get_command",
+            "list_commands",
+            "collect_usage_pieces",
+            "format_options",
+            "format_commands",
+            "parse_args",
+            "invoke",
+            "resolve_command",
+            "shell_complete"
+          ]
+        },
+        {
+          "name": "CommandCollection",
+          "kind": "class",
+          "doc": "A :class:`Group` that looks up subcommands on other groups. If a command",
+          "methods": [
+            "add_source",
+            "get_command",
+            "list_commands"
+          ]
+        },
+        {
+          "name": "Parameter",
+          "kind": "class",
+          "doc": "A parameter to a command comes in two versions: they are either",
+          "methods": [
+            "to_info_dict",
+            "human_readable_name",
+            "make_metavar",
+            "get_default",
+            "get_default",
+            "get_default",
+            "add_to_parser",
+            "consume_value",
+            "type_cast_value",
+            "value_is_missing",
+            "process_value",
+            "resolve_envvar_value",
+            "value_from_envvar",
+            "handle_parse_result",
+            "get_help_record",
+            "get_usage_pieces",
+            "get_error_hint",
+            "shell_complete"
+          ]
+        },
+        {
+          "name": "Option",
+          "kind": "class",
+          "doc": "Options are usually optional values on the command line and",
+          "methods": [
+            "is_bool_flag",
+            "flag_activation_value",
+            "to_info_dict",
+            "get_default",
+            "get_error_hint",
+            "add_to_parser",
+            "get_help_spec",
+            "get_help_record",
+            "get_help_extra",
+            "prompt_for_value",
+            "resolve_envvar_value",
+            "value_from_envvar",
+            "consume_value",
+            "process_value"
+          ]
+        },
+        {
+          "name": "Argument",
+          "kind": "class",
+          "doc": "Arguments are positional parameters to a command.  They generally",
+          "methods": [
+            "human_readable_name",
+            "make_metavar",
+            "get_usage_pieces",
+            "get_help_record",
+            "get_error_hint",
+            "add_to_parser"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "src/click/decorators.py",
+      "lines": 625,
+      "public": [
+        {
+          "name": "pass_context",
+          "kind": "function",
+          "doc": "Marks a callback as wanting to receive the current context"
+        },
+        {
+          "name": "pass_obj",
+          "kind": "function",
+          "doc": "Similar to :func:`pass_context`, but only pass the object on the"
+        },
+        {
+          "name": "make_pass_decorator",
+          "kind": "function",
+          "doc": "Given an object type this creates a decorator that will work"
+        },
+        {
+          "name": "pass_meta_key",
+          "kind": "function",
+          "doc": "Create a decorator that passes a key from"
+        },
+        {
+          "name": "command",
+          "kind": "function",
+          "doc": ""
+        },
+        {
+          "name": "command",
+          "kind": "function",
+          "doc": ""
+        },
+        {
+          "name": "command",
+          "kind": "function",
+          "doc": ""
+        },
+        {
+          "name": "command",
+          "kind": "function",
+          "doc": ""
+        },
+        {
+          "name": "command",
+          "kind": "function",
+          "doc": "Creates a new :class:`Command` and uses the decorated function as"
+        },
+        {
+          "name": "group",
+          "kind": "function",
+          "doc": ""
+        },
+        {
+          "name": "group",
+          "kind": "function",
+          "doc": ""
+        },
+        {
+          "name": "group",
+          "kind": "function",
+          "doc": ""
+        },
+        {
+          "name": "group",
+          "kind": "function",
+          "doc": ""
+        },
+        {
+          "name": "group",
+          "kind": "function",
+          "doc": "Creates a new :class:`Group` with a function as callback.  This"
+        },
+        {
+          "name": "argument",
+          "kind": "function",
+          "doc": "Attaches an argument to the command.  All positional arguments are"
+        },
+        {
+          "name": "option",
+          "kind": "function",
+          "doc": "Attaches an option to the command.  All positional arguments are"
+        },
+        {
+          "name": "confirmation_option",
+          "kind": "function",
+          "doc": "Add a ``--yes`` option which shows a prompt before continuing if"
+        },
+        {
+          "name": "password_option",
+          "kind": "function",
+          "doc": "Add a ``--password`` option which prompts for a password, hiding"
+        },
+        {
+          "name": "version_option",
+          "kind": "function",
+          "doc": "Add a ``--version`` option which immediately prints the version"
+        },
+        {
+          "name": "custom_version_option",
+          "kind": "function",
+          "doc": "Add a ``--version`` option whose output is produced by ``callback``."
+        },
+        {
+          "name": "help_option",
+          "kind": "function",
+          "doc": "Pre-configured ``--help`` option which immediately prints the help page"
+        }
+      ]
+    },
+    {
+      "path": "src/click/exceptions.py",
+      "lines": 378,
+      "public": [
+        {
+          "name": "ClickException",
+          "kind": "class",
+          "doc": "An exception that Click can handle and show to the user.",
+          "methods": [
+            "format_message",
+            "show"
+          ]
+        },
+        {
+          "name": "UsageError",
+          "kind": "class",
+          "doc": "An internal exception that signals a usage error.  This typically",
+          "methods": [
+            "show"
+          ]
+        },
+        {
+          "name": "BadParameter",
+          "kind": "class",
+          "doc": "An exception that formats out a standardized error message for a",
+          "methods": [
+            "format_message"
+          ]
+        },
+        {
+          "name": "MissingParameter",
+          "kind": "class",
+          "doc": "Raised if click required an option or argument but it was not",
+          "methods": [
+            "format_message"
+          ]
+        },
+        {
+          "name": "NoSuchOption",
+          "kind": "class",
+          "doc": "Raised if Click attempted to handle an option that does not exist.",
+          "methods": [
+            "format_message"
+          ]
+        },
+        {
+          "name": "NoSuchCommand",
+          "kind": "class",
+          "doc": "Raised if Click attempted to handle a command that does not exist.",
+          "methods": [
+            "format_message"
+          ]
+        },
+        {
+          "name": "BadOptionUsage",
+          "kind": "class",
+          "doc": "Raised if an option is generally supplied but the use of the option",
+          "methods": []
+        },
+        {
+          "name": "BadArgumentUsage",
+          "kind": "class",
+          "doc": "Raised if an argument is generally supplied but the use of the argument",
+          "methods": []
+        },
+        {
+          "name": "NoArgsIsHelpError",
+          "kind": "class",
+          "doc": "",
+          "methods": [
+            "show"
+          ]
+        },
+        {
+          "name": "FileError",
+          "kind": "class",
+          "doc": "Raised if a file cannot be opened.",
+          "methods": [
+            "format_message"
+          ]
+        },
+        {
+          "name": "Abort",
+          "kind": "class",
+          "doc": "An internal signalling exception that signals Click to abort.",
+          "methods": []
+        },
+        {
+          "name": "Exit",
+          "kind": "class",
+          "doc": "An exception that indicates that the application should exit with some",
+          "methods": []
+        }
+      ]
+    },
+    {
+      "path": "src/click/formatting.py",
+      "lines": 320,
+      "public": [
+        {
+          "name": "measure_table",
+          "kind": "function",
+          "doc": ""
+        },
+        {
+          "name": "iter_rows",
+          "kind": "function",
+          "doc": ""
+        },
+        {
+          "name": "wrap_text",
+          "kind": "function",
+          "doc": "A helper function that intelligently wraps text.  By default, it"
+        },
+        {
+          "name": "HelpFormatter",
+          "kind": "class",
+          "doc": "This class helps with formatting text-based help pages.  It's",
+          "methods": [
+            "write",
+            "indent",
+            "dedent",
+            "write_usage",
+            "write_heading",
+            "write_paragraph",
+            "write_text",
+            "write_dl",
+            "section",
+            "indentation",
+            "getvalue"
+          ]
+        },
+        {
+          "name": "join_options",
+          "kind": "function",
+          "doc": "Given a list of option strings this joins them in the most appropriate"
+        }
+      ]
+    },
+    {
+      "path": "src/click/globals.py",
+      "lines": 67,
+      "public": [
+        {
+          "name": "get_current_context",
+          "kind": "function",
+          "doc": ""
+        },
+        {
+          "name": "get_current_context",
+          "kind": "function",
+          "doc": ""
+        },
+        {
+          "name": "get_current_context",
+          "kind": "function",
+          "doc": "Returns the current click context.  This can be used as a way to"
+        },
+        {
+          "name": "push_context",
+          "kind": "function",
+          "doc": "Pushes a new context to the current stack."
+        },
+        {
+          "name": "pop_context",
+          "kind": "function",
+          "doc": "Removes the top level from the stack."
+        },
+        {
+          "name": "resolve_color_default",
+          "kind": "function",
+          "doc": "Internal helper to get the default value of the color flag.  If a"
+        }
+      ]
+    },
+    {
+      "path": "src/click/parser.py",
+      "lines": 533,
+      "public": []
+    },
+    {
+      "path": "src/click/shell_completion.py",
+      "lines": 796,
+      "public": [
+        {
+          "name": "shell_complete",
+          "kind": "function",
+          "doc": "Perform shell completion for the given CLI program."
+        },
+        {
+          "name": "CompletionItem",
+          "kind": "class",
+          "doc": "Represents a completion value and metadata about the value. The",
+          "methods": []
+        },
+        {
+          "name": "ShellComplete",
+          "kind": "class",
+          "doc": "Base class for providing shell completion support. A subclass for",
+          "methods": [
+            "func_name",
+            "source_vars",
+            "source",
+            "get_completion_args",
+            "get_completions",
+            "format_completion",
+            "complete"
+          ]
+        },
+        {
+          "name": "BashComplete",
+          "kind": "class",
+          "doc": "Shell completion for Bash.",
+          "methods": [
+            "source",
+            "get_completion_args",
+            "format_completion"
+          ]
+        },
+        {
+          "name": "ZshComplete",
+          "kind": "class",
+          "doc": "Shell completion for Zsh.",
+          "methods": [
+            "get_completion_args",
+            "format_completion"
+          ]
+        },
+        {
+          "name": "FishComplete",
+          "kind": "class",
+          "doc": "Shell completion for Fish.",
+          "methods": [
+            "get_completion_args",
+            "format_completion"
+          ]
+        },
+        {
+          "name": "PowerShellComplete",
+          "kind": "class",
+          "doc": "Shell completion for PowerShell (Windows PowerShell 5.1+ and pwsh 7+).",
+          "methods": [
+            "get_completion_args",
+            "format_completion"
+          ]
+        },
+        {
+          "name": "add_completion_class",
+          "kind": "function",
+          "doc": "Register a :class:`ShellComplete` subclass under the given name."
+        },
+        {
+          "name": "get_completion_class",
+          "kind": "function",
+          "doc": ""
+        },
+        {
+          "name": "get_completion_class",
+          "kind": "function",
+          "doc": ""
+        },
+        {
+          "name": "get_completion_class",
+          "kind": "function",
+          "doc": ""
+        },
+        {
+          "name": "get_completion_class",
+          "kind": "function",
+          "doc": ""
+        },
+        {
+          "name": "get_completion_class",
+          "kind": "function",
+          "doc": "Look up a registered :class:`ShellComplete` subclass by the name"
+        },
+        {
+          "name": "split_arg_string",
+          "kind": "function",
+          "doc": "Split an argument string as with :func:`shlex.split`, but don't"
+        }
+      ]
+    },
+    {
+      "path": "src/click/termui.py",
+      "lines": 1024,
+      "public": [
+        {
+          "name": "hidden_prompt_func",
+          "kind": "function",
+          "doc": ""
+        },
+        {
+          "name": "prompt",
+          "kind": "function",
+          "doc": ""
+        },
+        {
+          "name": "prompt",
+          "kind": "function",
+          "doc": ""
+        },
+        {
+          "name": "prompt",
+          "kind": "function",
+          "doc": "Prompts a user for input.  This is a convenience function that can"
+        },
+        {
+          "name": "confirm",
+          "kind": "function",
+          "doc": "Prompts for confirmation (yes/no question)."
+        },
+        {
+          "name": "get_pager_file",
+          "kind": "function",
+          "doc": "Context manager."
+        },
+        {
+          "name": "echo_via_pager",
+          "kind": "function",
+          "doc": "This function takes a text and shows it via an environment specific"
+        },
+        {
+          "name": "progressbar",
+          "kind": "function",
+          "doc": ""
+        },
+        {
+          "name": "progressbar",
+          "kind": "function",
+          "doc": ""
+        },
+        {
+          "name": "progressbar",
+          "kind": "function",
+          "doc": "This function creates an iterable context manager that can be used"
+        },
+        {
+          "name": "clear",
+          "kind": "function",
+          "doc": "Clears the terminal screen.  This will have the effect of clearing"
+        },
+        {
+          "name": "style",
+          "kind": "function",
+          "doc": "Styles a text with ANSI styles and returns the new string.  By"
+        },
+        {
+          "name": "unstyle",
+          "kind": "function",
+          "doc": "Removes ANSI styling information from a string.  Usually it's not"
+        },
+        {
+          "name": "secho",
+          "kind": "function",
+          "doc": "This function combines :func:`echo` and :func:`style` into one"
+        },
+        {
+          "name": "edit",
+          "kind": "function",
+          "doc": ""
+        },
+        {
+          "name": "edit",
+          "kind": "function",
+          "doc": ""
+        },
+        {
+          "name": "edit",
+          "kind": "function",
+          "doc": ""
+        },
+        {
+          "name": "edit",
+          "kind": "function",
+          "doc": "Edits the given text in the defined editor.  If an editor is given"
+        },
+        {
+          "name": "launch",
+          "kind": "function",
+          "doc": "This function launches the given URL (or filename) in the default"
+        },
+        {
+          "name": "getchar",
+          "kind": "function",
+          "doc": "Fetches a single character from the terminal and returns it.  This"
+        },
+        {
+          "name": "raw_terminal",
+          "kind": "function",
+          "doc": ""
+        },
+        {
+          "name": "pause",
+          "kind": "function",
+          "doc": "This command stops execution and waits for the user to press any"
+        }
+      ]
+    },
+    {
+      "path": "src/click/testing.py",
+      "lines": 796,
+      "public": [
+        {
+          "name": "EchoingStdin",
+          "kind": "class",
+          "doc": "",
+          "methods": [
+            "read",
+            "read1",
+            "readline",
+            "readlines"
+          ]
+        },
+        {
+          "name": "BytesIOCopy",
+          "kind": "class",
+          "doc": "Patch ``io.BytesIO`` to let the written stream be copied to another.",
+          "methods": [
+            "flush",
+            "write"
+          ]
+        },
+        {
+          "name": "StreamMixer",
+          "kind": "class",
+          "doc": "Mixes `<stdout>` and `<stderr>` streams.",
+          "methods": []
+        },
+        {
+          "name": "make_input_stream",
+          "kind": "function",
+          "doc": ""
+        },
+        {
+          "name": "Result",
+          "kind": "class",
+          "doc": "Holds the captured result of an invoked CLI script.",
+          "methods": [
+            "output",
+            "stdout",
+            "stderr"
+          ]
+        },
+        {
+          "name": "CliRunner",
+          "kind": "class",
+          "doc": "The CLI runner provides functionality to invoke a Click command line",
+          "methods": [
+            "get_default_prog_name",
+            "make_env",
+            "isolation",
+            "invoke",
+            "isolated_filesystem"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "src/click/types.py",
+      "lines": 1437,
+      "public": [
+        {
+          "name": "ParamTypeInfoDict",
+          "kind": "class",
+          "doc": "",
+          "methods": []
+        },
+        {
+          "name": "ParamType",
+          "kind": "class",
+          "doc": "Represents the type of a parameter. Validates and converts values",
+          "methods": [
+            "to_info_dict",
+            "get_metavar",
+            "get_missing_message",
+            "convert",
+            "split_envvar_value",
+            "fail",
+            "shell_complete"
+          ]
+        },
+        {
+          "name": "CompositeParamType",
+          "kind": "class",
+          "doc": "",
+          "methods": [
+            "arity"
+          ]
+        },
+        {
+          "name": "FuncParamType",
+          "kind": "class",
+          "doc": "",
+          "methods": [
+            "to_info_dict",
+            "convert"
+          ]
+        },
+        {
+          "name": "UnprocessedParamType",
+          "kind": "class",
+          "doc": "",
+          "methods": [
+            "convert"
+          ]
+        },
+        {
+          "name": "StringParamType",
+          "kind": "class",
+          "doc": "",
+          "methods": [
+            "convert"
+          ]
+        },
+        {
+          "name": "Choice",
+          "kind": "class",
+          "doc": "The choice type allows a value to be checked against a fixed set",
+          "methods": [
+            "to_info_dict",
+            "normalize_choice",
+            "get_metavar",
+            "get_missing_message",
+            "convert",
+            "get_invalid_choice_message",
+            "shell_complete"
+          ]
+        },
+        {
+          "name": "DateTimeInfoDict",
+          "kind": "class",
+          "doc": "",
+          "methods": []
+        },
+        {
+          "name": "DateTime",
+          "kind": "class",
+          "doc": "The DateTime type converts date strings into `datetime` objects.",
+          "methods": [
+            "to_info_dict",
+            "get_metavar",
+            "convert"
+          ]
+        },
+        {
+          "name": "IntParamType",
+          "kind": "class",
+          "doc": "",
+          "methods": []
+        },
+        {
+          "name": "IntRange",
+          "kind": "class",
+          "doc": "Restrict an :data:`click.INT` value to a range of accepted",
+          "methods": []
+        },
+        {
+          "name": "FloatParamType",
+          "kind": "class",
+          "doc": "",
+          "methods": []
+        },
+        {
+          "name": "FloatRange",
+          "kind": "class",
+          "doc": "Restrict a :data:`click.FLOAT` value to a range of accepted",
+          "methods": []
+        },
+        {
+          "name": "BoolParamType",
+          "kind": "class",
+          "doc": "",
+          "methods": [
+            "str_to_bool",
+            "convert"
+          ]
+        },
+        {
+          "name": "UUIDParameterType",
+          "kind": "class",
+          "doc": "",
+          "methods": [
+            "convert"
+          ]
+        },
+        {
+          "name": "FileInfoDict",
+          "kind": "class",
+          "doc": "",
+          "methods": []
+        },
+        {
+          "name": "File",
+          "kind": "class",
+          "doc": "Declares a parameter to be a file for reading or writing.  The file",
+          "methods": [
+            "to_info_dict",
+            "resolve_lazy_flag",
+            "convert",
+            "shell_complete"
+          ]
+        },
+        {
+          "name": "PathInfoDict",
+          "kind": "class",
+          "doc": "",
+          "methods": []
+        },
+        {
+          "name": "Path",
+          "kind": "class",
+          "doc": "The ``Path`` type is similar to the :class:`File` type, but",
+          "methods": [
+            "to_info_dict",
+            "coerce_path_result",
+            "convert",
+            "shell_complete"
+          ]
+        },
+        {
+          "name": "TupleInfoDict",
+          "kind": "class",
+          "doc": "",
+          "methods": []
+        },
+        {
+          "name": "Tuple",
+          "kind": "class",
+          "doc": "The default behavior of Click is to apply a type on a value directly.",
+          "methods": [
+            "to_info_dict",
+            "name",
+            "arity",
+            "convert"
+          ]
+        },
+        {
+          "name": "convert_type",
+          "kind": "function",
+          "doc": ""
+        },
+        {
+          "name": "convert_type",
+          "kind": "function",
+          "doc": ""
+        },
+        {
+          "name": "convert_type",
+          "kind": "function",
+          "doc": ""
+        },
+        {
+          "name": "convert_type",
+          "kind": "function",
+          "doc": "Find the most appropriate :class:`ParamType` for the given Python"
+        },
+        {
+          "name": "OptionHelpExtra",
+          "kind": "class",
+          "doc": "",
+          "methods": []
+        }
+      ]
+    },
+    {
+      "path": "src/click/utils.py",
+      "lines": 676,
+      "public": [
+        {
+          "name": "make_str",
+          "kind": "function",
+          "doc": "Converts a value into a valid string."
+        },
+        {
+          "name": "echo",
+          "kind": "function",
+          "doc": "Print a message and newline to stdout or a file. This should be"
+        },
+        {
+          "name": "open_file",
+          "kind": "function",
+          "doc": "Open a file, with extra behavior to handle ``'-'`` to indicate"
+        },
+        {
+          "name": "format_filename",
+          "kind": "function",
+          "doc": "Format a filename as a string for display. Ensures the filename can be"
+        },
+        {
+          "name": "get_app_dir",
+          "kind": "function",
+          "doc": "Returns the config folder for the application.  The default behavior"
+        }
+      ]
+    }
+  ],
+  "test_files": [
+    {
+      "path": "tests/test_abort_interrupt.py",
+      "tests": 4
+    },
+    {
+      "path": "tests/test_arguments.py",
+      "tests": 43
+    },
+    {
+      "path": "tests/test_basic.py",
+      "tests": 42
+    },
+    {
+      "path": "tests/test_chain.py",
+      "tests": 9
+    },
+    {
+      "path": "tests/test_command_decorators.py",
+      "tests": 5
+    },
+    {
+      "path": "tests/test_commands.py",
+      "tests": 28
+    },
+    {
+      "path": "tests/test_compat.py",
+      "tests": 12
+    },
+    {
+      "path": "tests/test_context.py",
+      "tests": 24
+    },
+    {
+      "path": "tests/test_custom_classes.py",
+      "tests": 6
+    },
+    {
+      "path": "tests/test_defaults.py",
+      "tests": 17
+    },
+    {
+      "path": "tests/test_deprecations.py",
+      "tests": 4
+    },
+    {
+      "path": "tests/test_exceptions/test_FileError.py",
+      "tests": 1
+    },
+    {
+      "path": "tests/test_formatting.py",
+      "tests": 23
+    },
+    {
+      "path": "tests/test_imports.py",
+      "tests": 1
+    },
+    {
+      "path": "tests/test_info_dict.py",
+      "tests": 8
+    },
+    {
+      "path": "tests/test_normalization.py",
+      "tests": 3
+    },
+    {
+      "path": "tests/test_options.py",
+      "tests": 106
+    },
+    {
+      "path": "tests/test_parser.py",
+      "tests": 3
+    },
+    {
+      "path": "tests/test_shell_completion.py",
+      "tests": 38
+    },
+    {
+      "path": "tests/test_stream_lifecycle.py",
+      "tests": 27
+    },
+    {
+      "path": "tests/test_termui.py",
+      "tests": 65
+    },
+    {
+      "path": "tests/test_testing.py",
+      "tests": 38
+    },
+    {
+      "path": "tests/test_types/test_Choice.py",
+      "tests": 1
+    },
+    {
+      "path": "tests/test_types/test_File.py",
+      "tests": 1
+    },
+    {
+      "path": "tests/test_types/test_FloatRange.py",
+      "tests": 3
+    },
+    {
+      "path": "tests/test_types/test_FuncParamType.py",
+      "tests": 1
+    },
+    {
+      "path": "tests/test_types/test_IntRange.py",
+      "tests": 2
+    },
+    {
+      "path": "tests/test_types/test_ParamType.py",
+      "tests": 2
+    },
+    {
+      "path": "tests/test_types/test_Path.py",
+      "tests": 6
+    },
+    {
+      "path": "tests/test_types/test_convert_type.py",
+      "tests": 5
+    },
+    {
+      "path": "tests/test_utils/test_KeepOpenFile.py",
+      "tests": 1
+    },
+    {
+      "path": "tests/test_utils/test_LazyFile.py",
+      "tests": 1
+    },
+    {
+      "path": "tests/test_utils/test__detect_program_name.py",
+      "tests": 1
+    },
+    {
+      "path": "tests/test_utils/test__expand_args.py",
+      "tests": 1
+    },
+    {
+      "path": "tests/test_utils/test_confirm.py",
+      "tests": 2
+    },
+    {
+      "path": "tests/test_utils/test_echo.py",
+      "tests": 6
+    },
+    {
+      "path": "tests/test_utils/test_echo_via_pager.py",
+      "tests": 3
+    },
+    {
+      "path": "tests/test_utils/test_format_filename.py",
+      "tests": 1
+    },
+    {
+      "path": "tests/test_utils/test_make_default_short_help.py",
+      "tests": 1
+    },
+    {
+      "path": "tests/test_utils/test_open_file.py",
+      "tests": 8
+    },
+    {
+      "path": "tests/test_utils/test_prompt.py",
+      "tests": 6
+    },
+    {
+      "path": "tests/test_utils/test_sentinel.py",
+      "tests": 3
+    },
+    {
+      "path": "tests/test_utils/test_style.py",
+      "tests": 4
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+schema_version = "1.4"
+
+[metadata]
+title = "Add a click.Duration parameter type that parses strings like '1h30m' into timedelta"
+repository = "pallets/click"
+repository_url = "https://github.com/pallets/click.git"
+base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+base_ref = "8.5.1"
+language = "python"
+test_runner = "pytest"
+license = "BSD-3-Clause"
+license_note = "The environment builds pallets/click, which is licensed BSD-3-Clause. The solution patch and tests are contributed under the same license."
+category = "parameter-type"
+difficulty = "medium"
+tags = ["parameter-type", "src/click/types.py"]
+feature_test_file = "tests/test_feature_duration_param_type.py"
+fail_to_pass_count = 30
+pass_to_pass_count = 2434
+generated_by = "innodata-task-factory 0.1.0"
+primary_file = "src/click/types.py"
+mutation_score = 1.0
+
+[verifier]
+timeout_sec = 900.0
+
+[agent]
+timeout_sec = 3600.0
+
+[environment]
+build_timeout_sec = 900.0

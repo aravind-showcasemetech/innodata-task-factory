@@ -1,0 +1,26 @@
+{
+  "slug": "duration-param-type",
+  "idea": {
+    "slug": "duration-param-type",
+    "title": "Add a click.Duration parameter type that parses strings like '1h30m' into timedelta",
+    "category": "parameter-type",
+    "primary_file": "src/click/types.py",
+    "area": "Parameter types (types.py) and public exports (__init__.py)",
+    "summary": "A new ParamType `click.Duration` converts human-friendly duration strings made of one or more <integer><unit> parts (units d, h, m, s) into `datetime.timedelta` objects, with optional min/max bounds.",
+    "behaviours": [
+      "`click.Duration(min=None, max=None)` is exported from the `click` package; its `name` is \"duration\" and `repr(click.Duration())` is \"DURATION\".",
+      "A value is one or more parts, each a non-negative integer immediately followed by a unit `d` (days), `h` (hours), `m` (minutes) or `s` (seconds), with no spaces, e.g. \"1h30m\" -> timedelta(hours=1, minutes=30), \"45s\" -> timedelta(seconds=45), \"2d3h\" -> timedelta(days=2, hours=3). Units are case-insensitive.",
+      "A bare non-negative integer string such as \"90\" is interpreted as seconds -> timedelta(seconds=90).",
+      "A unit may appear at most once and units must appear in the order d, h, m, s; otherwise (e.g. \"5m1h\", \"1h1h\", \"\", \"1x\", \"-5s\", \"1.5h\") conversion fails with the message \"{value!r} is not a valid duration.\" (for example \"'5m1h' is not a valid duration.\").",
+      "A `datetime.timedelta` passed in (e.g. as a Python default) is returned unchanged.",
+      "If `min` is given (a timedelta) and the result is smaller, conversion fails with \"{value!r} is shorter than the minimum duration {min}.\" where {min} is `str(min)`; if `max` is given and the result is larger, it fails with \"{value!r} is longer than the maximum duration {max}.\". Bounds are inclusive.",
+      "`Duration().to_info_dict()` includes `\"param_type\": \"Duration\"`, `\"name\": \"duration\"`, and the keys `\"min\"` and `\"max\"` holding the given bounds (or None).",
+      "Used in an option such as `@click.option('--timeout', type=click.Duration())`, invoking with `--timeout 1h` passes timedelta(hours=1) to the callback and an invalid value exits with code 2 and \"Invalid value for '--timeout': 'abc' is not a valid duration.\" in the output."
+    ],
+    "user_story": "As a CLI author I want users to type `--timeout 1h30m` and receive a timedelta, without writing my own regex-based callback for every command.",
+    "checked_not_present": "Grepped src/click for 'duration', 'timedelta' (case-insensitive): no matches; types.py only defines String, Choice, DateTime, Int/Float(Range), Bool, UUID, File, Path, Tuple.",
+    "difficulty": "medium"
+  },
+  "feature_test_file": "test_feature_duration_param_type.py",
+  "reverted_changes": []
+}

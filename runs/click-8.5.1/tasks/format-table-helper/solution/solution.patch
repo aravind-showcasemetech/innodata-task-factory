@@ -1,0 +1,150 @@
+diff --git a/CHANGES.md b/CHANGES.md
+index 9fdc700..db10928 100644
+--- a/CHANGES.md
++++ b/CHANGES.md
+@@ -1,3 +1,11 @@
++## Version 8.6.0
++
++Unreleased
++
++- Add {func}`format_table` to render rows as an aligned plain-text table.
++  Column widths ignore ANSI styling, and columns can be left, right or
++  center aligned.
++
+ ## Version 8.5.1
+ 
+ Released 2026-11-09
+diff --git a/docs/api.md b/docs/api.md
+index df62cf5..9a0a05a 100644
+--- a/docs/api.md
++++ b/docs/api.md
+@@ -314,6 +314,10 @@ classes and functions.
+ .. autofunction:: wrap_text
+ ```
+ 
++```{eval-rst}
++.. autofunction:: format_table
++```
++
+ ## Parsing
+ 
+ ```{eval-rst}
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..0602fd5 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -37,6 +37,7 @@ from .exceptions import MissingParameter as MissingParameter
+ from .exceptions import NoSuchCommand as NoSuchCommand
+ from .exceptions import NoSuchOption as NoSuchOption
+ from .exceptions import UsageError as UsageError
++from .formatting import format_table as format_table
+ from .formatting import HelpFormatter as HelpFormatter
+ from .formatting import wrap_text as wrap_text
+ from .globals import get_current_context as get_current_context
+diff --git a/src/click/formatting.py b/src/click/formatting.py
+index c4aa2de..415038d 100644
+--- a/src/click/formatting.py
++++ b/src/click/formatting.py
+@@ -1,6 +1,7 @@
+ from __future__ import annotations
+ 
+ import collections.abc as cabc
++import typing as t
+ from contextlib import contextmanager
+ from gettext import gettext as _
+ 
+@@ -107,6 +108,94 @@ def wrap_text(
+     return "\n\n".join(rv)
+ 
+ 
++def _align_cell(cell: str, width: int, align: str) -> str:
++    length = term_len(cell)
++    pad = width - length
++
++    if align == "right":
++        return " " * pad + cell
++
++    if align == "center":
++        # Measure the padding str.center would use for a string of this
++        # display length, so cells containing ANSI codes center correctly.
++        left = ("x" * length).center(width).index("x") if length else pad // 2
++        return " " * left + cell + " " * (pad - left)
++
++    return cell + " " * pad
++
++
++def format_table(
++    rows: cabc.Iterable[cabc.Sequence[t.Any]],
++    headers: cabc.Sequence[t.Any] | None = None,
++    align: cabc.Sequence[str] | None = None,
++    sep: str = "  ",
++) -> str:
++    """Render rows as an aligned plain-text table and return it as a
++    string. Nothing is printed; pass the result to :func:`echo`.
++
++    Each column is as wide as its longest cell, measured without ANSI
++    escape sequences so styled cells line up. Short rows are padded with
++    empty cells and trailing whitespace is stripped from every line.
++
++    .. code-block:: python
++
++        click.echo(click.format_table(
++            [("a", 10), ("bbb", 2)], headers=("Name", "Size")
++        ))
++
++    :param rows: An iterable of sequences. Every cell is converted with
++        :func:`str`.
++    :param headers: If given, a header line followed by a line of dashes
++        is rendered before the rows.
++    :param align: One of ``"left"``, ``"right"`` or ``"center"`` per
++        column. Missing entries default to ``"left"``.
++    :param sep: The string placed between columns.
++    :raise ValueError: If ``align`` contains an unknown value.
++
++    .. versionadded:: 8.6
++    """
++    aligns = list(align) if align is not None else []
++
++    for value in aligns:
++        if value not in {"left", "right", "center"}:
++            raise ValueError(
++                f"Invalid alignment {value!r}, expected 'left', 'right' or 'center'."
++            )
++
++    str_rows = [[str(cell) for cell in row] for row in rows]
++    str_headers = [str(cell) for cell in headers] if headers is not None else None
++    all_rows = str_rows if str_headers is None else [str_headers, *str_rows]
++
++    if not all_rows:
++        return ""
++
++    col_count = max(len(row) for row in all_rows)
++    aligns.extend(["left"] * (col_count - len(aligns)))
++    widths = [0] * col_count
++
++    for row in all_rows:
++        row.extend([""] * (col_count - len(row)))
++
++        for idx, cell in enumerate(row):
++            widths[idx] = max(widths[idx], term_len(cell))
++
++    def render(row: list[str]) -> str:
++        cells = (
++            _align_cell(cell, width, how)
++            for cell, width, how in zip(row, widths, aligns, strict=False)
++        )
++        return sep.join(cells).rstrip()
++
++    lines = []
++
++    if str_headers is not None:
++        lines.append(render(str_headers))
++        lines.append(sep.join("-" * width for width in widths).rstrip())
++
++    lines.extend(render(row) for row in str_rows)
++    return "\n".join(lines)
++
++
+ class HelpFormatter:
+     """This class helps with formatting text-based help pages.  It's
+     usually just needed for very special internal cases, but it's also

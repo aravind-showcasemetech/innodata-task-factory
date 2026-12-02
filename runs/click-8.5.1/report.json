@@ -1,0 +1,958 @@
+{
+  "repository": "pallets/click",
+  "base_ref": "8.5.1",
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "accepted": 5,
+  "requested": 5,
+  "dropped": 0,
+  "tasks": [
+    {
+      "slug": "duration-param-type",
+      "title": "Add a click.Duration parameter type that parses strings like '1h30m' into timedelta",
+      "category": "parameter-type",
+      "primary_file": "src/click/types.py",
+      "feature_tests": 30,
+      "regression_tests": 2434,
+      "mutation_score": 1.0,
+      "mutants": "27/27",
+      "review_issues_left": 0,
+      "repair_rounds": 0,
+      "nop_reward": 0.0,
+      "oracle_reward": 1.0,
+      "lint_findings": 0,
+      "minutes": 3.1
+    },
+    {
+      "slug": "option-conflicts-with",
+      "title": "Add a conflicts_with argument to Option to reject mutually exclusive options",
+      "category": "option-behaviour",
+      "primary_file": "src/click/core.py",
+      "feature_tests": 17,
+      "regression_tests": 2434,
+      "mutation_score": 0.944,
+      "mutants": "17/18",
+      "review_issues_left": 0,
+      "repair_rounds": 0,
+      "nop_reward": 0.0,
+      "oracle_reward": 1.0,
+      "lint_findings": 0,
+      "minutes": 3.5
+    },
+    {
+      "slug": "group-command-aliases",
+      "title": "Support alternative names (aliases) for subcommands in a Group",
+      "category": "command-structure",
+      "primary_file": "src/click/core.py",
+      "feature_tests": 19,
+      "regression_tests": 2434,
+      "mutation_score": 1.0,
+      "mutants": "22/22",
+      "review_issues_left": 0,
+      "repair_rounds": 0,
+      "nop_reward": 0.0,
+      "oracle_reward": 1.0,
+      "lint_findings": 0,
+      "minutes": 3.7
+    },
+    {
+      "slug": "format-table-helper",
+      "title": "Add click.format_table to render rows as an aligned plain-text table",
+      "category": "output-and-formatting",
+      "primary_file": "src/click/formatting.py",
+      "feature_tests": 19,
+      "regression_tests": 2434,
+      "mutation_score": 0.933,
+      "mutants": "28/30",
+      "review_issues_left": 0,
+      "repair_rounds": 0,
+      "nop_reward": 0.0,
+      "oracle_reward": 1.0,
+      "lint_findings": 0,
+      "minutes": 3.4
+    },
+    {
+      "slug": "prompt-max-attempts",
+      "title": "Limit the number of invalid answers accepted by click.prompt",
+      "category": "prompts-and-input",
+      "primary_file": "src/click/termui.py",
+      "feature_tests": 17,
+      "regression_tests": 2434,
+      "mutation_score": 0.947,
+      "mutants": "18/19",
+      "review_issues_left": 0,
+      "repair_rounds": 0,
+      "nop_reward": 0.0,
+      "oracle_reward": 1.0,
+      "lint_findings": 0,
+      "minutes": 3.0
+    }
+  ],
+  "dropped_tasks": [],
+  "variation": {
+    "categories": [
+      "command-structure",
+      "option-behaviour",
+      "output-and-formatting",
+      "parameter-type",
+      "prompts-and-input"
+    ],
+    "primary_files": [
+      "src/click/core.py",
+      "src/click/formatting.py",
+      "src/click/termui.py",
+      "src/click/types.py"
+    ],
+    "max_pair_similarity": 0.149,
+    "pairs": [
+      {
+        "a": "duration-param-type",
+        "b": "option-conflicts-with",
+        "similarity": 0.096
+      },
+      {
+        "a": "duration-param-type",
+        "b": "group-command-aliases",
+        "similarity": 0.057
+      },
+      {
+        "a": "duration-param-type",
+        "b": "format-table-helper",
+        "similarity": 0.079
+      },
+      {
+        "a": "duration-param-type",
+        "b": "prompt-max-attempts",
+        "similarity": 0.075
+      },
+      {
+        "a": "option-conflicts-with",
+        "b": "group-command-aliases",
+        "similarity": 0.149
+      },
+      {
+        "a": "option-conflicts-with",
+        "b": "format-table-helper",
+        "similarity": 0.072
+      },
+      {
+        "a": "option-conflicts-with",
+        "b": "prompt-max-attempts",
+        "similarity": 0.113
+      },
+      {
+        "a": "group-command-aliases",
+        "b": "format-table-helper",
+        "similarity": 0.069
+      },
+      {
+        "a": "group-command-aliases",
+        "b": "prompt-max-attempts",
+        "similarity": 0.053
+      },
+      {
+        "a": "format-table-helper",
+        "b": "prompt-max-attempts",
+        "similarity": 0.062
+      }
+    ]
+  },
+  "ideas": {
+    "selected": [
+      "duration-param-type",
+      "option-conflicts-with",
+      "group-command-aliases",
+      "format-table-helper",
+      "prompt-max-attempts"
+    ],
+    "spares": [
+      "runner-expected-exit-code"
+    ],
+    "dropped_as_upstream": [],
+    "skipped": []
+  },
+  "model_usage": {
+    "model": "Claude Code default",
+    "models_served": [
+      "claude-opus-5-5"
+    ],
+    "calls": 12,
+    "failed_calls": 0,
+    "seconds": 709.4,
+    "cost_usd": 3.4796,
+    "by_stage": [
+      {
+        "stage": "ideas",
+        "seconds": 125.6,
+        "cost_usd": 0.5602964,
+        "turns": 18,
+        "ok": true,
+        "models": [
+          "claude-opus-5-5"
+        ]
+      },
+      {
+        "stage": "novelty",
+        "seconds": 10.0,
+        "cost_usd": 0.177144,
+        "turns": 2,
+        "ok": true,
+        "models": [
+          "claude-opus-5-5"
+        ]
+      },
+      {
+        "stage": "author:duration-param-type",
+        "seconds": 80.4,
+        "cost_usd": 0.35885160000000005,
+        "turns": 7,
+        "ok": true,
+        "models": [
+          "claude-opus-5-5"
+        ]
+      },
+      {
+        "stage": "author:option-conflicts-with",
+        "seconds": 113.7,
+        "cost_usd": 0.5563734,
+        "turns": 16,
+        "ok": true,
+        "models": [
+          "claude-opus-5-5"
+        ]
+      },
+      {
+        "stage": "review:duration-param-type",
+        "seconds": 14.5,
+        "cost_usd": 0.08623600000000001,
+        "turns": 2,
+        "ok": true,
+        "models": [
+          "claude-opus-5-5"
+        ]
+      },
+      {
+        "stage": "author:group-command-aliases",
+        "seconds": 125.2,
+        "cost_usd": 0.6059654,
+        "turns": 18,
+        "ok": true,
+        "models": [
+          "claude-opus-5-5"
+        ]
+      },
+      {
+        "stage": "review:option-conflicts-with",
+        "seconds": 15.3,
+        "cost_usd": 0.0744186,
+        "turns": 2,
+        "ok": true,
+        "models": [
+          "claude-opus-5-5"
+        ]
+      },
+      {
+        "stage": "review:group-command-aliases",
+        "seconds": 14.2,
+        "cost_usd": 0.0794426,
+        "turns": 2,
+        "ok": true,
+        "models": [
+          "claude-opus-5-5"
+        ]
+      },
+      {
+        "stage": "author:format-table-helper",
+        "seconds": 97.8,
+        "cost_usd": 0.416731,
+        "turns": 17,
+        "ok": true,
+        "models": [
+          "claude-opus-5-5"
+        ]
+      },
+      {
+        "stage": "author:prompt-max-attempts",
+        "seconds": 80.6,
+        "cost_usd": 0.42004720000000006,
+        "turns": 11,
+        "ok": true,
+        "models": [
+          "claude-opus-5-5"
+        ]
+      },
+      {
+        "stage": "review:format-table-helper",
+        "seconds": 16.9,
+        "cost_usd": 0.0700946,
+        "turns": 2,
+        "ok": true,
+        "models": [
+          "claude-opus-5-5"
+        ]
+      },
+      {
+        "stage": "review:prompt-max-attempts",
+        "seconds": 15.2,
+        "cost_usd": 0.0739746,
+        "turns": 2,
+        "ok": true,
+        "models": [
+          "claude-opus-5-5"
+        ]
+      }
+    ]
+  },
+  "outcomes": [
+    {
+      "slug": "duration-param-type",
+      "accepted": true,
+      "reason": "",
+      "idea": {
+        "slug": "duration-param-type",
+        "title": "Add a click.Duration parameter type that parses strings like '1h30m' into timedelta",
+        "category": "parameter-type",
+        "primary_file": "src/click/types.py",
+        "area": "Parameter types (types.py) and public exports (__init__.py)",
+        "summary": "A new ParamType `click.Duration` converts human-friendly duration strings made of one or more <integer><unit> parts (units d, h, m, s) into `datetime.timedelta` objects, with optional min/max bounds.",
+        "behaviours": [
+          "`click.Duration(min=None, max=None)` is exported from the `click` package; its `name` is \"duration\" and `repr(click.Duration())` is \"DURATION\".",
+          "A value is one or more parts, each a non-negative integer immediately followed by a unit `d` (days), `h` (hours), `m` (minutes) or `s` (seconds), with no spaces, e.g. \"1h30m\" -> timedelta(hours=1, minutes=30), \"45s\" -> timedelta(seconds=45), \"2d3h\" -> timedelta(days=2, hours=3). Units are case-insensitive.",
+          "A bare non-negative integer string such as \"90\" is interpreted as seconds -> timedelta(seconds=90).",
+          "A unit may appear at most once and units must appear in the order d, h, m, s; otherwise (e.g. \"5m1h\", \"1h1h\", \"\", \"1x\", \"-5s\", \"1.5h\") conversion fails with the message \"{value!r} is not a valid duration.\" (for example \"'5m1h' is not a valid duration.\").",
+          "A `datetime.timedelta` passed in (e.g. as a Python default) is returned unchanged.",
+          "If `min` is given (a timedelta) and the result is smaller, conversion fails with \"{value!r} is shorter than the minimum duration {min}.\" where {min} is `str(min)`; if `max` is given and the result is larger, it fails with \"{value!r} is longer than the maximum duration {max}.\". Bounds are inclusive.",
+          "`Duration().to_info_dict()` includes `\"param_type\": \"Duration\"`, `\"name\": \"duration\"`, and the keys `\"min\"` and `\"max\"` holding the given bounds (or None).",
+          "Used in an option such as `@click.option('--timeout', type=click.Duration())`, invoking with `--timeout 1h` passes timedelta(hours=1) to the callback and an invalid value exits with code 2 and \"Invalid value for '--timeout': 'abc' is not a valid duration.\" in the output."
+        ],
+        "user_story": "As a CLI author I want users to type `--timeout 1h30m` and receive a timedelta, without writing my own regex-based callback for every command.",
+        "checked_not_present": "Grepped src/click for 'duration', 'timedelta' (case-insensitive): no matches; types.py only defines String, Choice, DateTime, Int/Float(Range), Bool, UUID, File, Path, Tuple.",
+        "difficulty": "medium"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "reverted": [],
+          "fail_to_pass": 30,
+          "mutation_score": 1.0,
+          "review_issues": 0
+        }
+      ],
+      "fail_to_pass": 30,
+      "pass_to_pass": 2434,
+      "mutation": {
+        "total": 27,
+        "killed": 27,
+        "score": 1.0,
+        "survived": [],
+        "invalid": 0
+      },
+      "review": {
+        "issues": [],
+        "summary": "The requirement fully covers every test. It states the name, repr, constructor attributes and info-dict keys. It covers parsing (examples, leading zeros, case-insensitivity, bare integers as seconds, timedelta passed through unchanged) and every tested invalid input, including 'abc' as 'anything else' and the overflow case. It gives the exact error messages, says bounds are inclusive and are formatted with str(), which produces the tested '1 day, 0:00:00' style. It also states the exit code and the standard Click 'Invalid value for' prefix."
+      },
+      "harbor": {
+        "passed": true,
+        "nop": {
+          "agent": "nop",
+          "command": "/tmp/claude-0/-home-user/1833bdff-8384-5c51-87f2-928c999bb85b/scratchpad/venv-harbor/bin/harbor run -p /home/user/innodata-task-factory/runs/click-8.5.1/tasks/duration-param-type -a nop -k 1 -o /home/user/innodata-task-factory/runs/click-8.5.1/harbor-jobs/duration-param-type --no-delete -y",
+          "exit_code": 0,
+          "reward": 0.0,
+          "seconds": 34.8,
+          "job_dir": "/home/user/innodata-task-factory/runs/click-8.5.1/harbor-jobs/duration-param-type/2026-12-02__18-33-19",
+          "grading": {
+            "reward": 0.0,
+            "fail_to_pass": {
+              "total": 30,
+              "passed": 0,
+              "failing": [
+                "tests/test_feature_duration_param_type.py::test_bare_integer_is_seconds",
+                "tests/test_feature_duration_param_type.py::test_bound_messages_direct",
+                "tests/test_feature_duration_param_type.py::test_exported_name_and_repr",
+                "tests/test_feature_duration_param_type.py::test_info_dict",
+                "tests/test_feature_duration_param_type.py::test_invalid_value_cli_message_and_exit_code",
+                "tests/test_feature_duration_param_type.py::test_invalid_values_raise_bad_parameter[ 1h]",
+                "tests/test_feature_duration_param_type.py::test_invalid_values_raise_bad_parameter[+5s]",
+                "tests/test_feature_duration_param_type.py::test_invalid_values_raise_bad_parameter[-5s]",
+                "tests/test_feature_duration_param_type.py::test_invalid_values_raise_bad_parameter[1.5h]",
+                "tests/test_feature_duration_param_type.py::test_invalid_values_raise_bad_parameter[1h 30m]",
+                "tests/test_feature_duration_param_type.py::test_invalid_values_raise_bad_parameter[1h1h]",
+                "tests/test_feature_duration_param_type.py::test_invalid_values_raise_bad_parameter[1x]",
+                "tests/test_feature_duration_param_type.py::test_invalid_values_raise_bad_parameter[5m1h]",
+                "tests/test_feature_duration_param_type.py::test_invalid_values_raise_bad_parameter[99999999999999d]",
+                "tests/test_feature_duration_param_type.py::test_invalid_values_raise_bad_parameter[]",
+                "tests/test_feature_duration_param_type.py::test_invalid_values_raise_bad_parameter[abc]",
+                "tests/test_feature_duration_param_type.py::test_invalid_values_raise_bad_parameter[h]",
+                "tests/test_feature_duration_param_type.py::test_maximum_bound",
+                "tests/test_feature_duration_param_type.py::test_minimum_bound",
+                "tests/test_feature_duration_param_type.py::test_option_end_to_end",
+                "tests/test_feature_duration_param_type.py::test_out_of_order_cli_message",
+                "tests/test_feature_duration_param_type.py::test_timedelta_is_returned_unchanged",
+                "tests/test_feature_duration_param_type.py::test_units_are_case_insensitive",
+                "tests/test_feature_duration_param_type.py::test_valid_values_cli[007m-expected6]",
+                "tests/test_feature_duration_param_type.py::test_valid_values_cli[0s-expected5]",
+                "tests/test_feature_duration_param_type.py::test_valid_values_cli[1d2h3m4s-expected3]",
+                "tests/test_feature_duration_param_type.py::test_valid_values_cli[1h30m-expected0]",
+                "tests/test_feature_duration_param_type.py::test_valid_values_cli[2d3h-expected2]",
+                "tests/test_feature_duration_param_type.py::test_valid_values_cli[45s-expected1]",
+                "tests/test_feature_duration_param_type.py::test_valid_values_cli[90m-expected4]"
+              ]
+            },
+            "pass_to_pass": {
+              "total": 2434,
+              "passed": 2434,
+              "failing": []
+            }
+          },
+          "output_tail": "  1/1 Mean: 0.000 \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 0:00:24 0:00:00\nadhoc \u2022 nop\n\u250f\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2513\n\u2503 Trials \u2503 Exceptions \u2503  Mean \u2503\n\u2521\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2529\n\u2502      1 \u2502          0 \u2502 0.000 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\n\u250f\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2513\n\u2503 Reward \u2503 Count \u2503\n\u2521\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2529\n\u2502 0.0    \u2502     1 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\nJob Info\nTotal runtime: 24s\nResults written to \n/home/user/innodata-task-factory/runs/click-8.5.1/harbor-jobs/duration-param-typ\ne/2026-12-02__18-33-19/result.json\nInspect results by running `harbor view \n/home/user/innodata-task-factory/runs/click-8.5.1/harbor-jobs/duration-param-typ\ne`\nShare results by running `harbor upload \n/home/user/innodata-task-factory/runs/click-8.5.1/harbor-jobs/duration-param-typ\ne/2026-12-02__18-33-19`\n\n"
+        },
+        "oracle": {
+          "agent": "oracle",
+          "command": "/tmp/claude-0/-home-user/1833bdff-8384-5c51-87f2-928c999bb85b/scratchpad/venv-harbor/bin/harbor run -p /home/user/innodata-task-factory/runs/click-8.5.1/tasks/duration-param-type -a oracle -k 1 -o /home/user/innodata-task-factory/runs/click-8.5.1/harbor-jobs/duration-param-type --no-delete -y",
+          "exit_code": 0,
+          "reward": 1.0,
+          "seconds": 27.1,
+          "job_dir": "/home/user/innodata-task-factory/runs/click-8.5.1/harbor-jobs/duration-param-type/2026-12-02__18-33-54",
+          "grading": {
+            "reward": 1.0,
+            "fail_to_pass": {
+              "total": 30,
+              "passed": 30,
+              "failing": []
+            },
+            "pass_to_pass": {
+              "total": 2434,
+              "passed": 2434,
+              "failing": []
+            }
+          },
+          "output_tail": "  1/1 Mean: 1.000 \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 0:00:22 0:00:00\nadhoc \u2022 oracle\n\u250f\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2513\n\u2503 Trials \u2503 Exceptions \u2503  Mean \u2503\n\u2521\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2529\n\u2502      1 \u2502          0 \u2502 1.000 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\n\u250f\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2513\n\u2503 Reward \u2503 Count \u2503\n\u2521\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2529\n\u2502 1.0    \u2502     1 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\nJob Info\nTotal runtime: 22s\nResults written to \n/home/user/innodata-task-factory/runs/click-8.5.1/harbor-jobs/duration-param-typ\ne/2026-12-02__18-33-54/result.json\nInspect results by running `harbor view \n/home/user/innodata-task-factory/runs/click-8.5.1/harbor-jobs/duration-param-typ\ne`\nShare results by running `harbor upload \n/home/user/innodata-task-factory/runs/click-8.5.1/harbor-jobs/duration-param-typ\ne/2026-12-02__18-33-54`\n\n"
+        }
+      },
+      "lint": {
+        "findings": [],
+        "ignored": [
+          "shared-verifier"
+        ]
+      },
+      "seconds": 185.7,
+      "task_dir": "/home/user/innodata-task-factory/runs/click-8.5.1/tasks/duration-param-type"
+    },
+    {
+      "slug": "option-conflicts-with",
+      "accepted": true,
+      "reason": "",
+      "idea": {
+        "slug": "option-conflicts-with",
+        "title": "Add a conflicts_with argument to Option to reject mutually exclusive options",
+        "category": "option-behaviour",
+        "primary_file": "src/click/core.py",
+        "area": "Option.__init__ and parameter processing (Option.handle_parse_result / process_value)",
+        "summary": "`click.Option(..., conflicts_with=['other'])` declares that this option cannot be given together with the named other parameters; if both are supplied on the command line or via environment variables, a UsageError is raised.",
+        "behaviours": [
+          "`Option` accepts `conflicts_with: Sequence[str] | None = None`, a list of parameter *names* (Python identifiers like \"json_output\", not flags). It is stored as a tuple on `option.conflicts_with` (empty tuple when None).",
+          "A conflict exists when this option's value source (Context.get_parameter_source) is COMMANDLINE or ENVIRONMENT and at least one named parameter's source is also COMMANDLINE or ENVIRONMENT. Values coming from DEFAULT, DEFAULT_MAP or PROMPT never cause a conflict.",
+          "On conflict, the command fails with a UsageError (exit code 2) whose message is \"Option '{this}' cannot be used together with '{other}'.\" where {this} and {other} are the parameters' display names as shown in other errors (e.g. '--json' and '--csv'). Only the first conflicting name (in declared order) is reported.",
+          "The check is performed once all parameters have been parsed, so it works regardless of declaration order of the two options and regardless of which one appears first on the command line.",
+          "Declaring the conflict on only one of the two options is sufficient; declaring it on both still produces exactly one error.",
+          "Naming a parameter that does not exist on the command raises `TypeError(\"Option '{this}' conflicts with unknown parameter '{name}'.\")` when the command is invoked.",
+          "Option help output is unchanged; `to_info_dict()` of the option contains `\"conflicts_with\": [..names..]` as a list.",
+          "The check is skipped when `ctx.resilient_parsing` is true (e.g. during shell completion)."
+        ],
+        "user_story": "As a CLI author I want to declare that `--json` and `--csv` are mutually exclusive in the decorator instead of writing a custom callback that inspects other params.",
+        "checked_not_present": "Grepped src/click for 'conflicts_with', 'mutually', 'exclusive': no matches in option or parameter code.",
+        "difficulty": "medium"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "reverted": [],
+          "fail_to_pass": 17,
+          "mutation_score": 0.944,
+          "review_issues": 0
+        }
+      ],
+      "fail_to_pass": 17,
+      "pass_to_pass": 2434,
+      "mutation": {
+        "total": 18,
+        "killed": 17,
+        "score": 0.944,
+        "survived": [
+          {
+            "file": "src/click/core.py",
+            "line": 1381,
+            "operator": "swap 'and'",
+            "original": "if isinstance(param, Option) and param.conflicts_with:",
+            "mutated": "if isinstance(param, Option) or param.conflicts_with:"
+          }
+        ],
+        "invalid": 0
+      },
+      "review": {
+        "issues": [],
+        "summary": "The requirement covers every test, so no issues are listed. It states all of the following:\n- The attribute is stored as a tuple, with `()` as the default.\n- Names are parameter names, not flags, so `--csv` counts as an unknown name.\n- The check runs after all parameters are processed, so it works in any declaration or command-line order and the callback never runs.\n- Only COMMANDLINE and ENVIRONMENT sources count as explicitly given. DEFAULT, DEFAULT_MAP and PROMPT do not.\n- Options are checked in `get_params` order, and only the first conflict is reported.\n- Names are tried in declared order, and an argument can be the conflicting parameter.\n- Display names come from `get_error_hint`. Examples are given for `'--json'` and `'-j' / '--json'`; the argument case (`'SRC'`) follows from the same rule.\n- The exact `UsageError` and `TypeError` message templates are given, and the `TypeError` is raised on every parse.\n- The whole check is skipped when `ctx.resilient_parsing` is true.\n- Help output is unchanged.\n- `to_info_dict` includes `conflicts_with` as a list only when it is not empty."
+      },
+      "harbor": {
+        "passed": true,
+        "nop": {
+          "agent": "nop",
+          "command": "/tmp/claude-0/-home-user/1833bdff-8384-5c51-87f2-928c999bb85b/scratchpad/venv-harbor/bin/harbor run -p /home/user/innodata-task-factory/runs/click-8.5.1/tasks/option-conflicts-with -a nop -k 1 -o /home/user/innodata-task-factory/runs/click-8.5.1/harbor-jobs/option-conflicts-with --no-delete -y",
+          "exit_code": 0,
+          "reward": 0.0,
+          "seconds": 28.3,
+          "job_dir": "/home/user/innodata-task-factory/runs/click-8.5.1/harbor-jobs/option-conflicts-with/2026-12-02__18-33-49",
+          "grading": {
+            "reward": 0.0,
+            "fail_to_pass": {
+              "total": 17,
+              "passed": 0,
+              "failing": [
+                "tests/test_feature_option_conflicts_with.py::test_attribute_is_tuple_and_defaults_to_empty",
+                "tests/test_feature_option_conflicts_with.py::test_conflict_any_order[args0-False]",
+                "tests/test_feature_option_conflicts_with.py::test_conflict_any_order[args0-True]",
+                "tests/test_feature_option_conflicts_with.py::test_conflict_any_order[args1-False]",
+                "tests/test_feature_option_conflicts_with.py::test_conflict_any_order[args1-True]",
+                "tests/test_feature_option_conflicts_with.py::test_declared_on_both_reports_one_error",
+                "tests/test_feature_option_conflicts_with.py::test_declared_on_other_option_only",
+                "tests/test_feature_option_conflicts_with.py::test_default_and_default_map_do_not_conflict",
+                "tests/test_feature_option_conflicts_with.py::test_each_option_alone_is_accepted",
+                "tests/test_feature_option_conflicts_with.py::test_environment_variable_counts",
+                "tests/test_feature_option_conflicts_with.py::test_first_conflicting_name_reported_and_argument_target",
+                "tests/test_feature_option_conflicts_with.py::test_flag_name_is_not_a_parameter_name",
+                "tests/test_feature_option_conflicts_with.py::test_help_unchanged_and_info_dict",
+                "tests/test_feature_option_conflicts_with.py::test_prompt_does_not_conflict",
+                "tests/test_feature_option_conflicts_with.py::test_raises_usage_error",
+                "tests/test_feature_option_conflicts_with.py::test_skipped_during_resilient_parsing",
+                "tests/test_feature_option_conflicts_with.py::test_unknown_parameter_raises_type_error"
+              ]
+            },
+            "pass_to_pass": {
+              "total": 2434,
+              "passed": 2434,
+              "failing": []
+            }
+          },
+          "output_tail": "  1/1 Mean: 0.000 \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 0:00:22 0:00:00\nadhoc \u2022 nop\n\u250f\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2513\n\u2503 Trials \u2503 Exceptions \u2503  Mean \u2503\n\u2521\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2529\n\u2502      1 \u2502          0 \u2502 0.000 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\n\u250f\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2513\n\u2503 Reward \u2503 Count \u2503\n\u2521\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2529\n\u2502 0.0    \u2502     1 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\nJob Info\nTotal runtime: 22s\nResults written to \n/home/user/innodata-task-factory/runs/click-8.5.1/harbor-jobs/option-conflicts-w\nith/2026-12-02__18-33-49/result.json\nInspect results by running `harbor view \n/home/user/innodata-task-factory/runs/click-8.5.1/harbor-jobs/option-conflicts-w\nith`\nShare results by running `harbor upload \n/home/user/innodata-task-factory/runs/click-8.5.1/harbor-jobs/option-conflicts-w\nith/2026-12-02__18-33-49`\n\n"
+        },
+        "oracle": {
+          "agent": "oracle",
+          "command": "/tmp/claude-0/-home-user/1833bdff-8384-5c51-87f2-928c999bb85b/scratchpad/venv-harbor/bin/harbor run -p /home/user/innodata-task-factory/runs/click-8.5.1/tasks/option-conflicts-with -a oracle -k 1 -o /home/user/innodata-task-factory/runs/click-8.5.1/harbor-jobs/option-conflicts-with --no-delete -y",
+          "exit_code": 0,
+          "reward": 1.0,
+          "seconds": 27.4,
+          "job_dir": "/home/user/innodata-task-factory/runs/click-8.5.1/harbor-jobs/option-conflicts-with/2026-12-02__18-34-18",
+          "grading": {
+            "reward": 1.0,
+            "fail_to_pass": {
+              "total": 17,
+              "passed": 17,
+              "failing": []
+            },
+            "pass_to_pass": {
+              "total": 2434,
+              "passed": 2434,
+              "failing": []
+            }
+          },
+          "output_tail": "  1/1 Mean: 1.000 \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 0:00:22 0:00:00\nadhoc \u2022 oracle\n\u250f\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2513\n\u2503 Trials \u2503 Exceptions \u2503  Mean \u2503\n\u2521\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2529\n\u2502      1 \u2502          0 \u2502 1.000 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\n\u250f\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2513\n\u2503 Reward \u2503 Count \u2503\n\u2521\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2529\n\u2502 1.0    \u2502     1 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\nJob Info\nTotal runtime: 22s\nResults written to \n/home/user/innodata-task-factory/runs/click-8.5.1/harbor-jobs/option-conflicts-w\nith/2026-12-02__18-34-18/result.json\nInspect results by running `harbor view \n/home/user/innodata-task-factory/runs/click-8.5.1/harbor-jobs/option-conflicts-w\nith`\nShare results by running `harbor upload \n/home/user/innodata-task-factory/runs/click-8.5.1/harbor-jobs/option-conflicts-w\nith/2026-12-02__18-34-18`\n\n"
+        }
+      },
+      "lint": {
+        "findings": [],
+        "ignored": [
+          "shared-verifier"
+        ]
+      },
+      "seconds": 209.9,
+      "task_dir": "/home/user/innodata-task-factory/runs/click-8.5.1/tasks/option-conflicts-with"
+    },
+    {
+      "slug": "group-command-aliases",
+      "accepted": true,
+      "reason": "",
+      "idea": {
+        "slug": "group-command-aliases",
+        "title": "Support alternative names (aliases) for subcommands in a Group",
+        "category": "command-structure",
+        "primary_file": "src/click/core.py",
+        "area": "Command.__init__, Group.add_command / get_command / format_commands",
+        "summary": "Commands accept an `aliases` list; a Group resolves an alias to the real command, shows aliases in its help listing, and rejects duplicate names.",
+        "behaviours": [
+          "`Command.__init__` accepts `aliases: Sequence[str] | None = None`, stored as a tuple `command.aliases` (empty tuple by default); it can be passed through `@group.command('remove', aliases=['rm', 'del'])`.",
+          "When a command is added to a Group, invoking the group with any alias runs that command exactly as its primary name would; `group.get_command(ctx, 'rm')` returns the same Command object as `get_command(ctx, 'remove')`.",
+          "Within the invoked context, `ctx.info_name` is the alias the user typed (so usage shows e.g. \"Usage: cli rm ...\"), while `ctx.command.name` remains the primary name.",
+          "`group.list_commands(ctx)` still returns only primary names; aliases do not appear as separate entries.",
+          "In the group's help \"Commands\" section, an aliased command is listed as \"remove (rm, del)\" \u2014 the primary name followed by its aliases in declared order, comma-separated in parentheses. Hidden commands remain hidden including their aliases.",
+          "Adding a command whose name or alias equals an existing command name or alias in the same group raises `ValueError(\"Command name or alias {name!r} is already used in group {group!r}.\")`, with {group} being the group's name.",
+          "Shell completion of subcommand names offers aliases as well as primary names that start with the incomplete value.",
+          "Unknown names still produce \"No such command 'x'.\"; aliases are considered as possibilities for the 'Did you mean' suggestion."
+        ],
+        "user_story": "As a CLI author I want `mytool rm` to work as a short form of `mytool remove` and have the help page show it, without registering a duplicate hidden command.",
+        "checked_not_present": "Grepped src/click for 'alias' (case-insensitive): only TypeAlias type annotations and 'Alias for main'; Group.get_command is a plain dict lookup on self.commands.",
+        "difficulty": "medium"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "reverted": [],
+          "fail_to_pass": 19,
+          "mutation_score": 1.0,
+          "review_issues": 0
+        }
+      ],
+      "fail_to_pass": 19,
+      "pass_to_pass": 2434,
+      "mutation": {
+        "total": 22,
+        "killed": 22,
+        "score": 1.0,
+        "survived": [],
+        "invalid": 0
+      },
+      "review": {
+        "issues": [],
+        "summary": "I found no issues: the requirement covers every behaviour the tests check, and no test contradicts it. I checked each test against the requirement text:\n- **Attribute and decorators:** the tuple storage, the `None` \u2192 `()` default and pass-through via the decorators and `Group(...)` are all stated.\n- **Dispatch and `get_command`:** alias lookup returns the same object, and `info_name` is the typed alias while `command.name` stays the primary name. Chained groups are covered too.\n- **Listing and help:** `list_commands` and `commands` hold only primary names. The help row is exactly `remove (rm, del)`, and the `list` row's padding follows from the normal formatter. Hidden commands and their aliases are left out of the listing but can still be invoked.\n- **Duplicate checks:** the error message format, checking order (registration name first, then aliases in order) and the rule that nothing is registered on error are stated. Repeats within one command and replacing a command under its own name are covered.\n- **Completion:** the order is each visible command's name followed by its aliases, filtered by prefix, with the same help text. Hidden commands offer neither.\n- **Suggestions:** with `difflib`'s default cutoff, `rmm` only matches the alias `rm`, which gives the stated message. The unknown-command error is unchanged."
+      },
+      "harbor": {
+        "passed": true,
+        "nop": {
+          "agent": "nop",
+          "command": "/tmp/claude-0/-home-user/1833bdff-8384-5c51-87f2-928c999bb85b/scratchpad/venv-harbor/bin/harbor run -p /home/user/innodata-task-factory/runs/click-8.5.1/tasks/group-command-aliases -a nop -k 1 -o /home/user/innodata-task-factory/runs/click-8.5.1/harbor-jobs/group-command-aliases --no-delete -y",
+          "exit_code": 0,
+          "reward": 0.0,
+          "seconds": 28.0,
+          "job_dir": "/home/user/innodata-task-factory/runs/click-8.5.1/harbor-jobs/group-command-aliases/2026-12-02__18-34-03",
+          "grading": {
+            "reward": 0.0,
+            "fail_to_pass": {
+              "total": 19,
+              "passed": 0,
+              "failing": [
+                "tests/test_feature_group_command_aliases.py::test_alias_in_chained_group",
+                "tests/test_feature_group_command_aliases.py::test_aliases_attribute_default_and_tuple",
+                "tests/test_feature_group_command_aliases.py::test_decorator_passes_aliases",
+                "tests/test_feature_group_command_aliases.py::test_duplicate_alias_of_existing_alias_raises",
+                "tests/test_feature_group_command_aliases.py::test_duplicate_alias_of_existing_name_raises",
+                "tests/test_feature_group_command_aliases.py::test_duplicate_name_equal_to_existing_alias_raises",
+                "tests/test_feature_group_command_aliases.py::test_get_command_returns_same_object",
+                "tests/test_feature_group_command_aliases.py::test_help_lists_aliases_in_parentheses",
+                "tests/test_feature_group_command_aliases.py::test_hidden_command_aliases_not_in_help",
+                "tests/test_feature_group_command_aliases.py::test_invoke_by_primary_name_or_alias[del]",
+                "tests/test_feature_group_command_aliases.py::test_invoke_by_primary_name_or_alias[remove]",
+                "tests/test_feature_group_command_aliases.py::test_invoke_by_primary_name_or_alias[rm]",
+                "tests/test_feature_group_command_aliases.py::test_list_commands_only_primary_names",
+                "tests/test_feature_group_command_aliases.py::test_repeated_names_within_one_command_raise",
+                "tests/test_feature_group_command_aliases.py::test_replacing_same_name_is_still_allowed",
+                "tests/test_feature_group_command_aliases.py::test_shell_completion_hides_hidden_aliases",
+                "tests/test_feature_group_command_aliases.py::test_shell_completion_offers_aliases",
+                "tests/test_feature_group_command_aliases.py::test_unknown_command_suggests_alias",
+                "tests/test_feature_group_command_aliases.py::test_usage_uses_alias_as_info_name"
+              ]
+            },
+            "pass_to_pass": {
+              "total": 2434,
+              "passed": 2434,
+              "failing": []
+            }
+          },
+          "output_tail": "  1/1 Mean: 0.000 \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 0:00:22 0:00:00\nadhoc \u2022 nop\n\u250f\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2513\n\u2503 Trials \u2503 Exceptions \u2503  Mean \u2503\n\u2521\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2529\n\u2502      1 \u2502          0 \u2502 0.000 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\n\u250f\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2513\n\u2503 Reward \u2503 Count \u2503\n\u2521\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2529\n\u2502 0.0    \u2502     1 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\nJob Info\nTotal runtime: 22s\nResults written to \n/home/user/innodata-task-factory/runs/click-8.5.1/harbor-jobs/group-command-alia\nses/2026-12-02__18-34-03/result.json\nInspect results by running `harbor view \n/home/user/innodata-task-factory/runs/click-8.5.1/harbor-jobs/group-command-alia\nses`\nShare results by running `harbor upload \n/home/user/innodata-task-factory/runs/click-8.5.1/harbor-jobs/group-command-alia\nses/2026-12-02__18-34-03`\n\n"
+        },
+        "oracle": {
+          "agent": "oracle",
+          "command": "/tmp/claude-0/-home-user/1833bdff-8384-5c51-87f2-928c999bb85b/scratchpad/venv-harbor/bin/harbor run -p /home/user/innodata-task-factory/runs/click-8.5.1/tasks/group-command-aliases -a oracle -k 1 -o /home/user/innodata-task-factory/runs/click-8.5.1/harbor-jobs/group-command-aliases --no-delete -y",
+          "exit_code": 0,
+          "reward": 1.0,
+          "seconds": 27.0,
+          "job_dir": "/home/user/innodata-task-factory/runs/click-8.5.1/harbor-jobs/group-command-aliases/2026-12-02__18-34-31",
+          "grading": {
+            "reward": 1.0,
+            "fail_to_pass": {
+              "total": 19,
+              "passed": 19,
+              "failing": []
+            },
+            "pass_to_pass": {
+              "total": 2434,
+              "passed": 2434,
+              "failing": []
+            }
+          },
+          "output_tail": "  1/1 Mean: 1.000 \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 0:00:22 0:00:00\nadhoc \u2022 oracle\n\u250f\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2513\n\u2503 Trials \u2503 Exceptions \u2503  Mean \u2503\n\u2521\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2529\n\u2502      1 \u2502          0 \u2502 1.000 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\n\u250f\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2513\n\u2503 Reward \u2503 Count \u2503\n\u2521\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2529\n\u2502 1.0    \u2502     1 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\nJob Info\nTotal runtime: 22s\nResults written to \n/home/user/innodata-task-factory/runs/click-8.5.1/harbor-jobs/group-command-alia\nses/2026-12-02__18-34-31/result.json\nInspect results by running `harbor view \n/home/user/innodata-task-factory/runs/click-8.5.1/harbor-jobs/group-command-alia\nses`\nShare results by running `harbor upload \n/home/user/innodata-task-factory/runs/click-8.5.1/harbor-jobs/group-command-alia\nses/2026-12-02__18-34-31`\n\n"
+        }
+      },
+      "lint": {
+        "findings": [],
+        "ignored": [
+          "shared-verifier"
+        ]
+      },
+      "seconds": 222.8,
+      "task_dir": "/home/user/innodata-task-factory/runs/click-8.5.1/tasks/group-command-aliases"
+    },
+    {
+      "slug": "format-table-helper",
+      "accepted": true,
+      "reason": "",
+      "idea": {
+        "slug": "format-table-helper",
+        "title": "Add click.format_table to render rows as an aligned plain-text table",
+        "category": "output-and-formatting",
+        "primary_file": "src/click/formatting.py",
+        "area": "formatting.py helpers and public exports",
+        "summary": "A new function `click.format_table(rows, headers=None, align=None, sep='  ')` returns a string with columns padded to equal width (ANSI-aware), optionally with a header row and dashed separator line.",
+        "behaviours": [
+          "`click.format_table(rows, headers=None, align=None, sep=\"  \")` is exported from `click`; `rows` is an iterable of sequences; every cell is converted with `str()`. It returns a string (does not print) with lines joined by \"\\n\" and no trailing newline.",
+          "Each column's width is the maximum display length of its cells (including the header), where display length ignores ANSI escape sequences (as `click.unstyle` would strip them).",
+          "Cells are left-aligned by default and padded with spaces; columns are joined with `sep`. Trailing whitespace at the end of each line is stripped.",
+          "When `headers` is given, the first line is the headers, the second line is dashes for each column of that column's width joined by `sep`, then the rows. E.g. headers ('Name','Size'), rows [('a','10'),('bbb','2')] produce \"Name  Size\\n----  ----\\na     10\\nbbb   2\".",
+          "`align` is an optional sequence of 'left', 'right' or 'center' per column; 'right' pads on the left; 'center' uses `str.center` semantics. Any other value raises `ValueError(\"Invalid alignment {value!r}, expected 'left', 'right' or 'center'.\")`.",
+          "Rows shorter than the widest row are padded with empty cells; if `align` is shorter than the number of columns, missing columns are left-aligned.",
+          "An empty `rows` with no headers returns \"\"; with headers it returns just the header line and dash line."
+        ],
+        "user_story": "As a CLI author listing resources I want a simple built-in way to print aligned columns, without pulling in a third-party table library.",
+        "checked_not_present": "Grepped src/click for 'table' (case-insensitive) and read formatting.py exports: only HelpFormatter.write_dl/measure_table for two-column help definition lists, no public table rendering.",
+        "difficulty": "medium"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "reverted": [],
+          "fail_to_pass": 19,
+          "mutation_score": 0.933,
+          "review_issues": 0
+        }
+      ],
+      "fail_to_pass": 19,
+      "pass_to_pass": 2434,
+      "mutation": {
+        "total": 30,
+        "killed": 28,
+        "score": 0.933,
+        "survived": [
+          {
+            "file": "src/click/formatting.py",
+            "line": 121,
+            "operator": "change-constant",
+            "original": "left = (\"x\" * length).center(width).index(\"x\") if length else pad // 2",
+            "mutated": "left = (\"x\" * length).center(width).index(\"x\") if length else pad // 3"
+          },
+          {
+            "file": "src/click/formatting.py",
+            "line": 174,
+            "operator": "change-constant",
+            "original": "widths = [0] * col_count",
+            "mutated": "widths = [1] * col_count"
+          }
+        ],
+        "invalid": 0
+      },
+      "review": {
+        "issues": [],
+        "summary": "I worked through every test by hand against the requirement and found no issues. The column widths, padding, ANSI-aware measuring, centring (including the styled-cell case), trailing-whitespace removal, short rows and headers, alignment validation (message format, None repr, entries beyond the column count), empty input, generator input, and the CLI-wrapped output all follow from the stated rules."
+      },
+      "harbor": {
+        "passed": true,
+        "nop": {
+          "agent": "nop",
+          "command": "/tmp/claude-0/-home-user/1833bdff-8384-5c51-87f2-928c999bb85b/scratchpad/venv-harbor/bin/harbor run -p /home/user/innodata-task-factory/runs/click-8.5.1/tasks/format-table-helper -a nop -k 1 -o /home/user/innodata-task-factory/runs/click-8.5.1/harbor-jobs/format-table-helper --no-delete -y",
+          "exit_code": 0,
+          "reward": 0.0,
+          "seconds": 27.8,
+          "job_dir": "/home/user/innodata-task-factory/runs/click-8.5.1/harbor-jobs/format-table-helper/2026-12-02__18-36-46",
+          "grading": {
+            "reward": 0.0,
+            "fail_to_pass": {
+              "total": 19,
+              "passed": 0,
+              "failing": [
+                "tests/test_feature_format_table_helper.py::test_ansi_sequences_ignored_when_measuring",
+                "tests/test_feature_format_table_helper.py::test_center_alignment_matches_str_center",
+                "tests/test_feature_format_table_helper.py::test_center_alignment_with_ansi_cell",
+                "tests/test_feature_format_table_helper.py::test_column_width_includes_header",
+                "tests/test_feature_format_table_helper.py::test_custom_separator_through_cli",
+                "tests/test_feature_format_table_helper.py::test_empty_rows",
+                "tests/test_feature_format_table_helper.py::test_exported_and_returns_string_without_printing",
+                "tests/test_feature_format_table_helper.py::test_headers_example_through_cli",
+                "tests/test_feature_format_table_helper.py::test_headers_shorter_or_longer_than_rows",
+                "tests/test_feature_format_table_helper.py::test_invalid_alignment_beyond_columns_raises_and_extra_ignored",
+                "tests/test_feature_format_table_helper.py::test_invalid_alignment_raises[align0-'up']",
+                "tests/test_feature_format_table_helper.py::test_invalid_alignment_raises[align1-'Right']",
+                "tests/test_feature_format_table_helper.py::test_invalid_alignment_raises[align2-None]",
+                "tests/test_feature_format_table_helper.py::test_invalid_alignment_reported_from_command",
+                "tests/test_feature_format_table_helper.py::test_no_trailing_newline_and_cells_converted_with_str",
+                "tests/test_feature_format_table_helper.py::test_right_alignment_applies_to_header",
+                "tests/test_feature_format_table_helper.py::test_rows_may_be_a_generator",
+                "tests/test_feature_format_table_helper.py::test_short_rows_padded_and_missing_align_is_left",
+                "tests/test_feature_format_table_helper.py::test_trailing_whitespace_stripped_on_every_line"
+              ]
+            },
+            "pass_to_pass": {
+              "total": 2434,
+              "passed": 2434,
+              "failing": []
+            }
+          },
+          "output_tail": "  1/1 Mean: 0.000 \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 0:00:22 0:00:00\nadhoc \u2022 nop\n\u250f\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2513\n\u2503 Trials \u2503 Exceptions \u2503  Mean \u2503\n\u2521\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2529\n\u2502      1 \u2502          0 \u2502 0.000 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\n\u250f\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2513\n\u2503 Reward \u2503 Count \u2503\n\u2521\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2529\n\u2502 0.0    \u2502     1 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\nJob Info\nTotal runtime: 22s\nResults written to \n/home/user/innodata-task-factory/runs/click-8.5.1/harbor-jobs/format-table-helpe\nr/2026-12-02__18-36-46/result.json\nInspect results by running `harbor view \n/home/user/innodata-task-factory/runs/click-8.5.1/harbor-jobs/format-table-helpe\nr`\nShare results by running `harbor upload \n/home/user/innodata-task-factory/runs/click-8.5.1/harbor-jobs/format-table-helpe\nr/2026-12-02__18-36-46`\n\n"
+        },
+        "oracle": {
+          "agent": "oracle",
+          "command": "/tmp/claude-0/-home-user/1833bdff-8384-5c51-87f2-928c999bb85b/scratchpad/venv-harbor/bin/harbor run -p /home/user/innodata-task-factory/runs/click-8.5.1/tasks/format-table-helper -a oracle -k 1 -o /home/user/innodata-task-factory/runs/click-8.5.1/harbor-jobs/format-table-helper --no-delete -y",
+          "exit_code": 0,
+          "reward": 1.0,
+          "seconds": 28.3,
+          "job_dir": "/home/user/innodata-task-factory/runs/click-8.5.1/harbor-jobs/format-table-helper/2026-12-02__18-37-14",
+          "grading": {
+            "reward": 1.0,
+            "fail_to_pass": {
+              "total": 19,
+              "passed": 19,
+              "failing": []
+            },
+            "pass_to_pass": {
+              "total": 2434,
+              "passed": 2434,
+              "failing": []
+            }
+          },
+          "output_tail": "  1/1 Mean: 1.000 \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 0:00:23 0:00:00\nadhoc \u2022 oracle\n\u250f\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2513\n\u2503 Trials \u2503 Exceptions \u2503  Mean \u2503\n\u2521\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2529\n\u2502      1 \u2502          0 \u2502 1.000 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\n\u250f\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2513\n\u2503 Reward \u2503 Count \u2503\n\u2521\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2529\n\u2502 1.0    \u2502     1 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\nJob Info\nTotal runtime: 23s\nResults written to \n/home/user/innodata-task-factory/runs/click-8.5.1/harbor-jobs/format-table-helpe\nr/2026-12-02__18-37-14/result.json\nInspect results by running `harbor view \n/home/user/innodata-task-factory/runs/click-8.5.1/harbor-jobs/format-table-helpe\nr`\nShare results by running `harbor upload \n/home/user/innodata-task-factory/runs/click-8.5.1/harbor-jobs/format-table-helpe\nr/2026-12-02__18-37-14`\n\n"
+        }
+      },
+      "lint": {
+        "findings": [],
+        "ignored": [
+          "shared-verifier"
+        ]
+      },
+      "seconds": 201.4,
+      "task_dir": "/home/user/innodata-task-factory/runs/click-8.5.1/tasks/format-table-helper"
+    },
+    {
+      "slug": "prompt-max-attempts",
+      "accepted": true,
+      "reason": "",
+      "idea": {
+        "slug": "prompt-max-attempts",
+        "title": "Limit the number of invalid answers accepted by click.prompt",
+        "category": "prompts-and-input",
+        "primary_file": "src/click/termui.py",
+        "area": "termui.prompt and Option prompting",
+        "summary": "`click.prompt(..., max_attempts=N)` stops re-asking after N invalid inputs (conversion errors or confirmation mismatches) and raises Abort, so scripted/piped usage cannot loop forever.",
+        "behaviours": [
+          "`click.prompt` accepts a keyword `max_attempts: int | None = None`; None keeps the current unlimited re-prompting behaviour.",
+          "`max_attempts` less than 1 raises `ValueError(\"'max_attempts' must be at least 1.\")` before anything is prompted.",
+          "An attempt counts as failed when value conversion raises UsageError or the confirmation value does not match. Empty input that is re-asked because there is no default does NOT count as an attempt.",
+          "After each failed attempt the existing error message is still echoed (e.g. \"Error: 'x' is not a valid integer.\").",
+          "When the number of failed attempts reaches `max_attempts`, the message \"Error: Too many invalid attempts.\" is echoed (to stderr if err=True) and `click.Abort` is raised.",
+          "A valid answer on the last allowed attempt is returned normally.",
+          "`click.Option` accepts `prompt_max_attempts: int | None = None` and passes it as `max_attempts` when prompting; with CliRunner, three invalid inputs for an option with prompt_max_attempts=3 end with exit code 1 and output containing \"Too many invalid attempts.\" and \"Aborted!\"."
+        ],
+        "user_story": "As a CLI author I want a prompt to give up after 3 bad answers instead of looping forever when input is piped from a broken script.",
+        "checked_not_present": "Read termui.prompt (termui.py:168-286): unbounded 'while True' loops; grepped for 'max_attempts', 'max_tries', 'attempts': none.",
+        "difficulty": "easy"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "reverted": [],
+          "fail_to_pass": 17,
+          "mutation_score": 0.947,
+          "review_issues": 0
+        }
+      ],
+      "fail_to_pass": 17,
+      "pass_to_pass": 2434,
+      "mutation": {
+        "total": 19,
+        "killed": 18,
+        "score": 0.947,
+        "survived": [
+          {
+            "file": "src/click/termui.py",
+            "line": 310,
+            "operator": "change-message",
+            "original": "fail(_(\"Error: The two entered values do not match.\"))",
+            "mutated": "fail(_(\"Error: The two entered values do not match.!\"))"
+          }
+        ],
+        "invalid": 0
+      },
+      "review": {
+        "issues": [],
+        "summary": "I found no tests that depend on something the requirement leaves unclear, and none that contradict it. Every test checks behaviour the requirement spells out: - the exact ValueError text, and that it is raised before the prompt is shown - which answers count as failed attempts: conversion errors, confirmation mismatches and an invalid default; empty input with no default does not count - that \"Error: Too many invalid attempts.\" is echoed after the last error, then Abort is raised - that this message goes to stderr when err=True - that a valid answer on the last allowed attempt is returned - that None means no limit - the Option parameter, its attribute and the Aborted!/exit-code-1 handling. One test, test_direct_prompt_raises_abort, replaces termui.echo with a stub that accepts only `message` plus keyword arguments. That works as long as the code calls echo the way click already does (message, err=err), so I don't count it as a hidden requirement."
+      },
+      "harbor": {
+        "passed": true,
+        "nop": {
+          "agent": "nop",
+          "command": "/tmp/claude-0/-home-user/1833bdff-8384-5c51-87f2-928c999bb85b/scratchpad/venv-harbor/bin/harbor run -p /home/user/innodata-task-factory/runs/click-8.5.1/tasks/prompt-max-attempts -a nop -k 1 -o /home/user/innodata-task-factory/runs/click-8.5.1/harbor-jobs/prompt-max-attempts --no-delete -y",
+          "exit_code": 0,
+          "reward": 0.0,
+          "seconds": 27.9,
+          "job_dir": "/home/user/innodata-task-factory/runs/click-8.5.1/harbor-jobs/prompt-max-attempts/2026-12-02__18-36-47",
+          "grading": {
+            "reward": 0.0,
+            "fail_to_pass": {
+              "total": 17,
+              "passed": 0,
+              "failing": [
+                "tests/test_feature_prompt_max_attempts.py::test_aborts_after_max_attempts_conversion_errors",
+                "tests/test_feature_prompt_max_attempts.py::test_confirmation_mismatch_counts",
+                "tests/test_feature_prompt_max_attempts.py::test_confirmation_success_on_last_attempt",
+                "tests/test_feature_prompt_max_attempts.py::test_conversion_and_confirmation_failures_combine",
+                "tests/test_feature_prompt_max_attempts.py::test_direct_prompt_raises_abort",
+                "tests/test_feature_prompt_max_attempts.py::test_empty_input_does_not_count",
+                "tests/test_feature_prompt_max_attempts.py::test_err_true_writes_message_to_stderr",
+                "tests/test_feature_prompt_max_attempts.py::test_invalid_default_counts_as_attempt",
+                "tests/test_feature_prompt_max_attempts.py::test_max_attempts_below_one_raises_value_error[-1]",
+                "tests/test_feature_prompt_max_attempts.py::test_max_attempts_below_one_raises_value_error[0]",
+                "tests/test_feature_prompt_max_attempts.py::test_max_attempts_one_aborts_on_first_failure",
+                "tests/test_feature_prompt_max_attempts.py::test_none_is_unlimited_by_default",
+                "tests/test_feature_prompt_max_attempts.py::test_option_attribute_and_default",
+                "tests/test_feature_prompt_max_attempts.py::test_option_prompt_max_attempts_aborts",
+                "tests/test_feature_prompt_max_attempts.py::test_option_prompt_max_attempts_valid_last_answer",
+                "tests/test_feature_prompt_max_attempts.py::test_valid_answer_after_failures_is_returned",
+                "tests/test_feature_prompt_max_attempts.py::test_value_error_before_prompt_text_shown"
+              ]
+            },
+            "pass_to_pass": {
+              "total": 2434,
+              "passed": 2434,
+              "failing": []
+            }
+          },
+          "output_tail": "  1/1 Mean: 0.000 \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 0:00:22 0:00:00\nadhoc \u2022 nop\n\u250f\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2513\n\u2503 Trials \u2503 Exceptions \u2503  Mean \u2503\n\u2521\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2529\n\u2502      1 \u2502          0 \u2502 0.000 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\n\u250f\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2513\n\u2503 Reward \u2503 Count \u2503\n\u2521\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2529\n\u2502 0.0    \u2502     1 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\nJob Info\nTotal runtime: 22s\nResults written to \n/home/user/innodata-task-factory/runs/click-8.5.1/harbor-jobs/prompt-max-attempt\ns/2026-12-02__18-36-47/result.json\nInspect results by running `harbor view \n/home/user/innodata-task-factory/runs/click-8.5.1/harbor-jobs/prompt-max-attempt\ns`\nShare results by running `harbor upload \n/home/user/innodata-task-factory/runs/click-8.5.1/harbor-jobs/prompt-max-attempt\ns/2026-12-02__18-36-47`\n\n"
+        },
+        "oracle": {
+          "agent": "oracle",
+          "command": "/tmp/claude-0/-home-user/1833bdff-8384-5c51-87f2-928c999bb85b/scratchpad/venv-harbor/bin/harbor run -p /home/user/innodata-task-factory/runs/click-8.5.1/tasks/prompt-max-attempts -a oracle -k 1 -o /home/user/innodata-task-factory/runs/click-8.5.1/harbor-jobs/prompt-max-attempts --no-delete -y",
+          "exit_code": 0,
+          "reward": 1.0,
+          "seconds": 28.6,
+          "job_dir": "/home/user/innodata-task-factory/runs/click-8.5.1/harbor-jobs/prompt-max-attempts/2026-12-02__18-37-15",
+          "grading": {
+            "reward": 1.0,
+            "fail_to_pass": {
+              "total": 17,
+              "passed": 17,
+              "failing": []
+            },
+            "pass_to_pass": {
+              "total": 2434,
+              "passed": 2434,
+              "failing": []
+            }
+          },
+          "output_tail": "  1/1 Mean: 1.000 \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 0:00:23 0:00:00\nadhoc \u2022 oracle\n\u250f\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2513\n\u2503 Trials \u2503 Exceptions \u2503  Mean \u2503\n\u2521\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2529\n\u2502      1 \u2502          0 \u2502 1.000 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\n\u250f\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2513\n\u2503 Reward \u2503 Count \u2503\n\u2521\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2529\n\u2502 1.0    \u2502     1 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\nJob Info\nTotal runtime: 23s\nResults written to \n/home/user/innodata-task-factory/runs/click-8.5.1/harbor-jobs/prompt-max-attempt\ns/2026-12-02__18-37-15/result.json\nInspect results by running `harbor view \n/home/user/innodata-task-factory/runs/click-8.5.1/harbor-jobs/prompt-max-attempt\ns`\nShare results by running `harbor upload \n/home/user/innodata-task-factory/runs/click-8.5.1/harbor-jobs/prompt-max-attempt\ns/2026-12-02__18-37-15`\n\n"
+        }
+      },
+      "lint": {
+        "findings": [],
+        "ignored": [
+          "shared-verifier"
+        ]
+      },
+      "seconds": 178.1,
+      "task_dir": "/home/user/innodata-task-factory/runs/click-8.5.1/tasks/prompt-max-attempts"
+    }
+  ]
+}

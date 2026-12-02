@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "/home/user/innodata-task-factory/runs/click-8.5.1/tasks/group-command-aliases"
+    },
+    "trial_name": "group-command-aliases__WJK9XiG",
+    "trials_dir": "/home/user/innodata-task-factory/runs/click-8.5.1/harbor-jobs/group-command-aliases/2026-12-02__18-34-31",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "fc9947ce-0d22-42b4-bdc5-718bb2bd9840"
+}

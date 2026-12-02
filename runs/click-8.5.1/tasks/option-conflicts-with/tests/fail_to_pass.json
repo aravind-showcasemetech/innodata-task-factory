@@ -1,0 +1,19 @@
+[
+ "tests/test_feature_option_conflicts_with.py::test_attribute_is_tuple_and_defaults_to_empty",
+ "tests/test_feature_option_conflicts_with.py::test_conflict_any_order[args0-False]",
+ "tests/test_feature_option_conflicts_with.py::test_conflict_any_order[args0-True]",
+ "tests/test_feature_option_conflicts_with.py::test_conflict_any_order[args1-False]",
+ "tests/test_feature_option_conflicts_with.py::test_conflict_any_order[args1-True]",
+ "tests/test_feature_option_conflicts_with.py::test_declared_on_both_reports_one_error",
+ "tests/test_feature_option_conflicts_with.py::test_declared_on_other_option_only",
+ "tests/test_feature_option_conflicts_with.py::test_default_and_default_map_do_not_conflict",
+ "tests/test_feature_option_conflicts_with.py::test_each_option_alone_is_accepted",
+ "tests/test_feature_option_conflicts_with.py::test_environment_variable_counts",
+ "tests/test_feature_option_conflicts_with.py::test_first_conflicting_name_reported_and_argument_target",
+ "tests/test_feature_option_conflicts_with.py::test_flag_name_is_not_a_parameter_name",
+ "tests/test_feature_option_conflicts_with.py::test_help_unchanged_and_info_dict",
+ "tests/test_feature_option_conflicts_with.py::test_prompt_does_not_conflict",
+ "tests/test_feature_option_conflicts_with.py::test_raises_usage_error",
+ "tests/test_feature_option_conflicts_with.py::test_skipped_during_resilient_parsing",
+ "tests/test_feature_option_conflicts_with.py::test_unknown_parameter_raises_type_error"
+]

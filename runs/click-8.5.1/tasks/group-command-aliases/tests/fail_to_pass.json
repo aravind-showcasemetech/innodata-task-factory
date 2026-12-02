@@ -1,0 +1,21 @@
+[
+ "tests/test_feature_group_command_aliases.py::test_alias_in_chained_group",
+ "tests/test_feature_group_command_aliases.py::test_aliases_attribute_default_and_tuple",
+ "tests/test_feature_group_command_aliases.py::test_decorator_passes_aliases",
+ "tests/test_feature_group_command_aliases.py::test_duplicate_alias_of_existing_alias_raises",
+ "tests/test_feature_group_command_aliases.py::test_duplicate_alias_of_existing_name_raises",
+ "tests/test_feature_group_command_aliases.py::test_duplicate_name_equal_to_existing_alias_raises",
+ "tests/test_feature_group_command_aliases.py::test_get_command_returns_same_object",
+ "tests/test_feature_group_command_aliases.py::test_help_lists_aliases_in_parentheses",
+ "tests/test_feature_group_command_aliases.py::test_hidden_command_aliases_not_in_help",
+ "tests/test_feature_group_command_aliases.py::test_invoke_by_primary_name_or_alias[del]",
+ "tests/test_feature_group_command_aliases.py::test_invoke_by_primary_name_or_alias[remove]",
+ "tests/test_feature_group_command_aliases.py::test_invoke_by_primary_name_or_alias[rm]",
+ "tests/test_feature_group_command_aliases.py::test_list_commands_only_primary_names",
+ "tests/test_feature_group_command_aliases.py::test_repeated_names_within_one_command_raise",
+ "tests/test_feature_group_command_aliases.py::test_replacing_same_name_is_still_allowed",
+ "tests/test_feature_group_command_aliases.py::test_shell_completion_hides_hidden_aliases",
+ "tests/test_feature_group_command_aliases.py::test_shell_completion_offers_aliases",
+ "tests/test_feature_group_command_aliases.py::test_unknown_command_suggests_alias",
+ "tests/test_feature_group_command_aliases.py::test_usage_uses_alias_as_info_name"
+]

@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "/home/user/innodata-task-factory/runs/click-8.5.1/tasks/duration-param-type"
+    },
+    "trial_name": "duration-param-type__cXt6Yr3",
+    "trials_dir": "/home/user/innodata-task-factory/runs/click-8.5.1/harbor-jobs/duration-param-type/2026-12-02__18-33-54",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "d4495222-9acd-4c1a-bee3-8d9dc00cc81d"
+}

@@ -1,0 +1,25 @@
+{
+  "slug": "prompt-max-attempts",
+  "idea": {
+    "slug": "prompt-max-attempts",
+    "title": "Limit the number of invalid answers accepted by click.prompt",
+    "category": "prompts-and-input",
+    "primary_file": "src/click/termui.py",
+    "area": "termui.prompt and Option prompting",
+    "summary": "`click.prompt(..., max_attempts=N)` stops re-asking after N invalid inputs (conversion errors or confirmation mismatches) and raises Abort, so scripted/piped usage cannot loop forever.",
+    "behaviours": [
+      "`click.prompt` accepts a keyword `max_attempts: int | None = None`; None keeps the current unlimited re-prompting behaviour.",
+      "`max_attempts` less than 1 raises `ValueError(\"'max_attempts' must be at least 1.\")` before anything is prompted.",
+      "An attempt counts as failed when value conversion raises UsageError or the confirmation value does not match. Empty input that is re-asked because there is no default does NOT count as an attempt.",
+      "After each failed attempt the existing error message is still echoed (e.g. \"Error: 'x' is not a valid integer.\").",
+      "When the number of failed attempts reaches `max_attempts`, the message \"Error: Too many invalid attempts.\" is echoed (to stderr if err=True) and `click.Abort` is raised.",
+      "A valid answer on the last allowed attempt is returned normally.",
+      "`click.Option` accepts `prompt_max_attempts: int | None = None` and passes it as `max_attempts` when prompting; with CliRunner, three invalid inputs for an option with prompt_max_attempts=3 end with exit code 1 and output containing \"Too many invalid attempts.\" and \"Aborted!\"."
+    ],
+    "user_story": "As a CLI author I want a prompt to give up after 3 bad answers instead of looping forever when input is piped from a broken script.",
+    "checked_not_present": "Read termui.prompt (termui.py:168-286): unbounded 'while True' loops; grepped for 'max_attempts', 'max_tries', 'attempts': none.",
+    "difficulty": "easy"
+  },
+  "feature_test_file": "test_feature_prompt_max_attempts.py",
+  "reverted_changes": []
+}

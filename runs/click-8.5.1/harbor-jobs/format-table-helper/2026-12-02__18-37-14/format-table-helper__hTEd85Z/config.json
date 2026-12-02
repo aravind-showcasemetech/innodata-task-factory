@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "/home/user/innodata-task-factory/runs/click-8.5.1/tasks/format-table-helper"
+    },
+    "trial_name": "format-table-helper__hTEd85Z",
+    "trials_dir": "/home/user/innodata-task-factory/runs/click-8.5.1/harbor-jobs/format-table-helper/2026-12-02__18-37-14",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "0990df60-1998-4f22-97e4-adde1dde85cf"
+}

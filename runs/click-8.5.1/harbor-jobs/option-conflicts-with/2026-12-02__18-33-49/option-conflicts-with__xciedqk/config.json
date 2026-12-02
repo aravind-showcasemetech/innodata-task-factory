@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "/home/user/innodata-task-factory/runs/click-8.5.1/tasks/option-conflicts-with"
+    },
+    "trial_name": "option-conflicts-with__xciedqk",
+    "trials_dir": "/home/user/innodata-task-factory/runs/click-8.5.1/harbor-jobs/option-conflicts-with/2026-12-02__18-33-49",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "ef4e63b5-33dd-4adb-8cf4-b1318c16c344"
+}

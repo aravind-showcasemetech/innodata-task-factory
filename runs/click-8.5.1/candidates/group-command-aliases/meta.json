@@ -1,0 +1,26 @@
+{
+  "slug": "group-command-aliases",
+  "idea": {
+    "slug": "group-command-aliases",
+    "title": "Support alternative names (aliases) for subcommands in a Group",
+    "category": "command-structure",
+    "primary_file": "src/click/core.py",
+    "area": "Command.__init__, Group.add_command / get_command / format_commands",
+    "summary": "Commands accept an `aliases` list; a Group resolves an alias to the real command, shows aliases in its help listing, and rejects duplicate names.",
+    "behaviours": [
+      "`Command.__init__` accepts `aliases: Sequence[str] | None = None`, stored as a tuple `command.aliases` (empty tuple by default); it can be passed through `@group.command('remove', aliases=['rm', 'del'])`.",
+      "When a command is added to a Group, invoking the group with any alias runs that command exactly as its primary name would; `group.get_command(ctx, 'rm')` returns the same Command object as `get_command(ctx, 'remove')`.",
+      "Within the invoked context, `ctx.info_name` is the alias the user typed (so usage shows e.g. \"Usage: cli rm ...\"), while `ctx.command.name` remains the primary name.",
+      "`group.list_commands(ctx)` still returns only primary names; aliases do not appear as separate entries.",
+      "In the group's help \"Commands\" section, an aliased command is listed as \"remove (rm, del)\" \u2014 the primary name followed by its aliases in declared order, comma-separated in parentheses. Hidden commands remain hidden including their aliases.",
+      "Adding a command whose name or alias equals an existing command name or alias in the same group raises `ValueError(\"Command name or alias {name!r} is already used in group {group!r}.\")`, with {group} being the group's name.",
+      "Shell completion of subcommand names offers aliases as well as primary names that start with the incomplete value.",
+      "Unknown names still produce \"No such command 'x'.\"; aliases are considered as possibilities for the 'Did you mean' suggestion."
+    ],
+    "user_story": "As a CLI author I want `mytool rm` to work as a short form of `mytool remove` and have the help page show it, without registering a duplicate hidden command.",
+    "checked_not_present": "Grepped src/click for 'alias' (case-insensitive): only TypeAlias type annotations and 'Alias for main'; Group.get_command is a plain dict lookup on self.commands.",
+    "difficulty": "medium"
+  },
+  "feature_test_file": "test_feature_group_command_aliases.py",
+  "reverted_changes": []
+}

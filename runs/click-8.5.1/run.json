@@ -1,0 +1,22 @@
+{
+  "profile": "click",
+  "repository": "pallets/click",
+  "repo_path": "/tmp/claude-0/-home-user/1833bdff-8384-5c51-87f2-928c999bb85b/scratchpad/src/click",
+  "base_ref": "8.5.1",
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "image": "taskfactory-click:cf19179e8e2f-3e406d0ae86b",
+  "existing_tests_passing_at_base": 2434,
+  "settings": {
+    "count": 5,
+    "ideas": 12,
+    "jobs": 3,
+    "max_repairs": 2,
+    "mutation_limit": 30,
+    "mutation_target": 0.75,
+    "mutation_floor": 0.5,
+    "run_harbor": true,
+    "fetch": true
+  },
+  "model": "Claude Code default",
+  "started": "2026-12-02T18:28:58+0000"
+}

@@ -1,0 +1,172 @@
+diff --git a/CHANGES.md b/CHANGES.md
+index 9fdc700..9ae3402 100644
+--- a/CHANGES.md
++++ b/CHANGES.md
+@@ -1,3 +1,11 @@
++## Version 8.6.0
++
++Unreleased
++
++- {func}`prompt` accepts `max_attempts` to stop asking after that many invalid
++  answers and raise {exc}`Abort`. {class}`Option` accepts `prompt_max_attempts`
++  and passes it to the prompt.
++
+ ## Version 8.5.1
+ 
+ Released 2026-11-09
+diff --git a/docs/prompts.md b/docs/prompts.md
+index f11b416..76c16f6 100644
+--- a/docs/prompts.md
++++ b/docs/prompts.md
+@@ -84,6 +84,14 @@ only accept floats:
+ value = click.prompt('Please enter a number', default=42.0)
+ ```
+ 
++An invalid answer is reported and the prompt is shown again, without limit. Pass `max_attempts` to give up after that
++many invalid answers. Click then prints `Error: Too many invalid attempts.` and raises {exc}`Abort`. For an option, use
++`prompt_max_attempts`.
++
++```python
++value = click.prompt('Please enter a valid integer', type=int, max_attempts=3)
++```
++
+ ## Optional Prompts
+ 
+ If the option has `prompt` enabled, then setting `prompt_required=False` tells Click to only show the prompt if the
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..f7a1ddd 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -2916,6 +2916,9 @@ class Option(Parameter):
+         without a value.
+     :param hide_input: If this is ``True`` then the input on the prompt
+         will be hidden from the user. This is useful for password input.
++    :param prompt_max_attempts: The number of invalid answers after which
++        the prompt stops asking and aborts. Passed to :func:`prompt` as
++        ``max_attempts``. ``None`` asks again without limit.
+     :param is_flag: forces this option to act as a flag.  The default is
+                     auto detection.
+     :param flag_value: which value should be used for this flag if it's
+@@ -2934,6 +2937,9 @@ class Option(Parameter):
+     :param hidden: hide this option from help outputs.
+     :param attrs: Other command arguments described in :class:`Parameter`.
+ 
++    .. versionchanged:: 8.6.0
++        Added the ``prompt_max_attempts`` parameter.
++
+     .. versionchanged:: 8.4.0
+         Non-basic ``flag_value`` types (not ``str``, ``int``, ``float``, or
+         ``bool``) are passed through unchanged instead of being stringified.
+@@ -2966,6 +2972,7 @@ class Option(Parameter):
+     confirmation_prompt: bool | str
+     prompt_required: bool
+     hide_input: bool
++    prompt_max_attempts: int | None
+     hidden: bool
+ 
+     _flag_needs_value: bool
+@@ -2999,6 +3006,7 @@ class Option(Parameter):
+         show_choices: bool = True,
+         show_envvar: bool = False,
+         deprecated: bool | str = False,
++        prompt_max_attempts: int | None = None,
+         **attrs: t.Any,
+     ) -> None:
+         super().__init__(
+@@ -3026,6 +3034,7 @@ class Option(Parameter):
+         self.confirmation_prompt = confirmation_prompt
+         self.prompt_required = prompt_required
+         self.hide_input = hide_input
++        self.prompt_max_attempts = prompt_max_attempts
+         self.hidden = hidden
+ 
+         # Phase 2: flag-kind inference.
+@@ -3549,6 +3558,7 @@ class Option(Parameter):
+             show_choices=self.show_choices,
+             confirmation_prompt=self.confirmation_prompt,
+             value_proc=lambda x: self.process_value(ctx, x),
++            max_attempts=self.prompt_max_attempts,
+             **prompt_kwargs,
+         )
+ 
+diff --git a/src/click/termui.py b/src/click/termui.py
+index 8fe0085..6eaa792 100644
+--- a/src/click/termui.py
++++ b/src/click/termui.py
+@@ -147,6 +147,7 @@ def prompt(
+     show_default: bool | str = True,
+     err: bool = False,
+     show_choices: bool = True,
++    max_attempts: int | None = None,
+ ) -> str: ...
+ 
+ 
+@@ -162,6 +163,7 @@ def prompt(
+     show_default: bool | str = True,
+     err: bool = False,
+     show_choices: bool = True,
++    max_attempts: int | None = None,
+ ) -> V: ...
+ 
+ 
+@@ -176,6 +178,7 @@ def prompt(
+     show_default: bool | str = True,
+     err: bool = False,
+     show_choices: bool = True,
++    max_attempts: int | None = None,
+ ) -> V:
+     """Prompts a user for input.  This is a convenience function that can
+     be used to prompt a user for input later.
+@@ -205,6 +208,13 @@ def prompt(
+                          For example if type is a Choice of either day or week,
+                          show_choices is true and text is "Group by" then the
+                          prompt will be "Group by (day, week): ".
++    :param max_attempts: The number of invalid answers (conversion errors
++        or confirmation mismatches) after which to stop asking, echo an
++        error, and raise :exc:`Abort`. Empty input that is asked again
++        does not count. ``None`` asks again without limit.
++
++    .. versionchanged:: 8.6.0
++        Added the ``max_attempts`` parameter.
+ 
+     .. versionchanged:: 8.5.0
+         Generically typed: the return type is narrowed by ``type``,
+@@ -244,6 +254,20 @@ def prompt(
+                 echo(None, err=err)
+             raise Abort() from None
+ 
++    if max_attempts is not None and max_attempts < 1:
++        raise ValueError("'max_attempts' must be at least 1.")
++
++    failed_attempts = 0
++
++    def fail(message: str) -> None:
++        nonlocal failed_attempts
++        echo(message, err=err)
++        failed_attempts += 1
++
++        if max_attempts is not None and failed_attempts >= max_attempts:
++            echo(_("Error: Too many invalid attempts."), err=err)
++            raise Abort()
++
+     if value_proc is None:
+         value_proc = convert_type(type, default)
+ 
+@@ -272,7 +296,7 @@ def prompt(
+             result = value_proc(value)
+         except UsageError as e:
+             message = _mask_hidden_input(e.message, value) if hide_input else e.message
+-            echo(_("Error: {message}").format(message=message), err=err)
++            fail(_("Error: {message}").format(message=message))
+             continue
+         if not confirmation_prompt:
+             return result
+@@ -283,7 +307,7 @@ def prompt(
+                 break
+         if value == value2:
+             return result
+-        echo(_("Error: The two entered values do not match."), err=err)
++        fail(_("Error: The two entered values do not match."))
+ 
+ 
+ def confirm(

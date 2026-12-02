@@ -1,0 +1,25 @@
+{
+  "slug": "format-table-helper",
+  "idea": {
+    "slug": "format-table-helper",
+    "title": "Add click.format_table to render rows as an aligned plain-text table",
+    "category": "output-and-formatting",
+    "primary_file": "src/click/formatting.py",
+    "area": "formatting.py helpers and public exports",
+    "summary": "A new function `click.format_table(rows, headers=None, align=None, sep='  ')` returns a string with columns padded to equal width (ANSI-aware), optionally with a header row and dashed separator line.",
+    "behaviours": [
+      "`click.format_table(rows, headers=None, align=None, sep=\"  \")` is exported from `click`; `rows` is an iterable of sequences; every cell is converted with `str()`. It returns a string (does not print) with lines joined by \"\\n\" and no trailing newline.",
+      "Each column's width is the maximum display length of its cells (including the header), where display length ignores ANSI escape sequences (as `click.unstyle` would strip them).",
+      "Cells are left-aligned by default and padded with spaces; columns are joined with `sep`. Trailing whitespace at the end of each line is stripped.",
+      "When `headers` is given, the first line is the headers, the second line is dashes for each column of that column's width joined by `sep`, then the rows. E.g. headers ('Name','Size'), rows [('a','10'),('bbb','2')] produce \"Name  Size\\n----  ----\\na     10\\nbbb   2\".",
+      "`align` is an optional sequence of 'left', 'right' or 'center' per column; 'right' pads on the left; 'center' uses `str.center` semantics. Any other value raises `ValueError(\"Invalid alignment {value!r}, expected 'left', 'right' or 'center'.\")`.",
+      "Rows shorter than the widest row are padded with empty cells; if `align` is shorter than the number of columns, missing columns are left-aligned.",
+      "An empty `rows` with no headers returns \"\"; with headers it returns just the header line and dash line."
+    ],
+    "user_story": "As a CLI author listing resources I want a simple built-in way to print aligned columns, without pulling in a third-party table library.",
+    "checked_not_present": "Grepped src/click for 'table' (case-insensitive) and read formatting.py exports: only HelpFormatter.write_dl/measure_table for two-column help definition lists, no public table rendering.",
+    "difficulty": "medium"
+  },
+  "feature_test_file": "test_feature_format_table_helper.py",
+  "reverted_changes": []
+}

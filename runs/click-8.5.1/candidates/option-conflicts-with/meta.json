@@ -1,0 +1,26 @@
+{
+  "slug": "option-conflicts-with",
+  "idea": {
+    "slug": "option-conflicts-with",
+    "title": "Add a conflicts_with argument to Option to reject mutually exclusive options",
+    "category": "option-behaviour",
+    "primary_file": "src/click/core.py",
+    "area": "Option.__init__ and parameter processing (Option.handle_parse_result / process_value)",
+    "summary": "`click.Option(..., conflicts_with=['other'])` declares that this option cannot be given together with the named other parameters; if both are supplied on the command line or via environment variables, a UsageError is raised.",
+    "behaviours": [
+      "`Option` accepts `conflicts_with: Sequence[str] | None = None`, a list of parameter *names* (Python identifiers like \"json_output\", not flags). It is stored as a tuple on `option.conflicts_with` (empty tuple when None).",
+      "A conflict exists when this option's value source (Context.get_parameter_source) is COMMANDLINE or ENVIRONMENT and at least one named parameter's source is also COMMANDLINE or ENVIRONMENT. Values coming from DEFAULT, DEFAULT_MAP or PROMPT never cause a conflict.",
+      "On conflict, the command fails with a UsageError (exit code 2) whose message is \"Option '{this}' cannot be used together with '{other}'.\" where {this} and {other} are the parameters' display names as shown in other errors (e.g. '--json' and '--csv'). Only the first conflicting name (in declared order) is reported.",
+      "The check is performed once all parameters have been parsed, so it works regardless of declaration order of the two options and regardless of which one appears first on the command line.",
+      "Declaring the conflict on only one of the two options is sufficient; declaring it on both still produces exactly one error.",
+      "Naming a parameter that does not exist on the command raises `TypeError(\"Option '{this}' conflicts with unknown parameter '{name}'.\")` when the command is invoked.",
+      "Option help output is unchanged; `to_info_dict()` of the option contains `\"conflicts_with\": [..names..]` as a list.",
+      "The check is skipped when `ctx.resilient_parsing` is true (e.g. during shell completion)."
+    ],
+    "user_story": "As a CLI author I want to declare that `--json` and `--csv` are mutually exclusive in the decorator instead of writing a custom callback that inspects other params.",
+    "checked_not_present": "Grepped src/click for 'conflicts_with', 'mutually', 'exclusive': no matches in option or parameter code.",
+    "difficulty": "medium"
+  },
+  "feature_test_file": "test_feature_option_conflicts_with.py",
+  "reverted_changes": []
+}

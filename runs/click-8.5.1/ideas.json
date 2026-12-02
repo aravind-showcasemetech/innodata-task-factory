@@ -1,0 +1,389 @@
+{
+  "proposed": [
+    {
+      "slug": "duration-param-type",
+      "title": "Add a click.Duration parameter type that parses strings like '1h30m' into timedelta",
+      "category": "parameter-type",
+      "primary_file": "src/click/types.py",
+      "area": "Parameter types (types.py) and public exports (__init__.py)",
+      "summary": "A new ParamType `click.Duration` converts human-friendly duration strings made of one or more <integer><unit> parts (units d, h, m, s) into `datetime.timedelta` objects, with optional min/max bounds.",
+      "behaviours": [
+        "`click.Duration(min=None, max=None)` is exported from the `click` package; its `name` is \"duration\" and `repr(click.Duration())` is \"DURATION\".",
+        "A value is one or more parts, each a non-negative integer immediately followed by a unit `d` (days), `h` (hours), `m` (minutes) or `s` (seconds), with no spaces, e.g. \"1h30m\" -> timedelta(hours=1, minutes=30), \"45s\" -> timedelta(seconds=45), \"2d3h\" -> timedelta(days=2, hours=3). Units are case-insensitive.",
+        "A bare non-negative integer string such as \"90\" is interpreted as seconds -> timedelta(seconds=90).",
+        "A unit may appear at most once and units must appear in the order d, h, m, s; otherwise (e.g. \"5m1h\", \"1h1h\", \"\", \"1x\", \"-5s\", \"1.5h\") conversion fails with the message \"{value!r} is not a valid duration.\" (for example \"'5m1h' is not a valid duration.\").",
+        "A `datetime.timedelta` passed in (e.g. as a Python default) is returned unchanged.",
+        "If `min` is given (a timedelta) and the result is smaller, conversion fails with \"{value!r} is shorter than the minimum duration {min}.\" where {min} is `str(min)`; if `max` is given and the result is larger, it fails with \"{value!r} is longer than the maximum duration {max}.\". Bounds are inclusive.",
+        "`Duration().to_info_dict()` includes `\"param_type\": \"Duration\"`, `\"name\": \"duration\"`, and the keys `\"min\"` and `\"max\"` holding the given bounds (or None).",
+        "Used in an option such as `@click.option('--timeout', type=click.Duration())`, invoking with `--timeout 1h` passes timedelta(hours=1) to the callback and an invalid value exits with code 2 and \"Invalid value for '--timeout': 'abc' is not a valid duration.\" in the output."
+      ],
+      "user_story": "As a CLI author I want users to type `--timeout 1h30m` and receive a timedelta, without writing my own regex-based callback for every command.",
+      "checked_not_present": "Grepped src/click for 'duration', 'timedelta' (case-insensitive): no matches; types.py only defines String, Choice, DateTime, Int/Float(Range), Bool, UUID, File, Path, Tuple.",
+      "difficulty": "medium"
+    },
+    {
+      "slug": "bytesize-param-type",
+      "title": "Add a click.ByteSize parameter type that parses sizes like '10MB' or '1.5GiB' into integers",
+      "category": "parameter-type",
+      "primary_file": "src/click/types.py",
+      "area": "Parameter types (types.py) and public exports (__init__.py)",
+      "summary": "A new ParamType `click.ByteSize` converts size strings with optional decimal (kB, MB, GB, TB) or binary (KiB, MiB, GiB, TiB) suffixes into an integer number of bytes.",
+      "behaviours": [
+        "`click.ByteSize()` is exported from the `click` package; its `name` is \"bytesize\" and `repr(click.ByteSize())` is \"BYTESIZE\".",
+        "A value is a non-negative number (integer or decimal like \"1.5\") optionally followed by a unit, with optional whitespace between them. With no unit or unit `B` the number is bytes.",
+        "Decimal units use powers of 1000: `kB`/`KB`=1000, `MB`=1000**2, `GB`=1000**3, `TB`=1000**4. Binary units use powers of 1024: `KiB`=1024, `MiB`=1024**2, `GiB`=1024**3, `TiB`=1024**4. Unit matching is case-insensitive (\"10mb\" == \"10MB\" == 10000000).",
+        "The result is an `int`; fractional results are rounded down (e.g. \"1.5KiB\" -> 1536, \"0.0001kB\" -> 0).",
+        "An `int` passed in (e.g. a Python default) is returned unchanged; a negative int fails like an invalid string.",
+        "Invalid input (empty string, unknown unit such as \"10XB\", negative numbers such as \"-1MB\", non-numeric \"abc\") fails with \"{value!r} is not a valid byte size.\".",
+        "`ByteSize().to_info_dict()` contains `\"param_type\": \"ByteSize\"` and `\"name\": \"bytesize\"`.",
+        "With `@click.option('--limit', type=click.ByteSize())`, `--limit 2MiB` passes 2097152 to the callback; `--limit nope` exits with code 2 and output containing \"Invalid value for '--limit': 'nope' is not a valid byte size.\"."
+      ],
+      "user_story": "As a CLI author for a backup tool I want `--max-size 500MB` to arrive as an int number of bytes so I don't parse units by hand.",
+      "checked_not_present": "Grepped src/click for 'bytesize', 'human_size', 'parse_size', 'KiB' (case-insensitive): no matches; no size type in types.py.",
+      "difficulty": "easy"
+    },
+    {
+      "slug": "option-conflicts-with",
+      "title": "Add a conflicts_with argument to Option to reject mutually exclusive options",
+      "category": "option-behaviour",
+      "primary_file": "src/click/core.py",
+      "area": "Option.__init__ and parameter processing (Option.handle_parse_result / process_value)",
+      "summary": "`click.Option(..., conflicts_with=['other'])` declares that this option cannot be given together with the named other parameters; if both are supplied on the command line or via environment variables, a UsageError is raised.",
+      "behaviours": [
+        "`Option` accepts `conflicts_with: Sequence[str] | None = None`, a list of parameter *names* (Python identifiers like \"json_output\", not flags). It is stored as a tuple on `option.conflicts_with` (empty tuple when None).",
+        "A conflict exists when this option's value source (Context.get_parameter_source) is COMMANDLINE or ENVIRONMENT and at least one named parameter's source is also COMMANDLINE or ENVIRONMENT. Values coming from DEFAULT, DEFAULT_MAP or PROMPT never cause a conflict.",
+        "On conflict, the command fails with a UsageError (exit code 2) whose message is \"Option '{this}' cannot be used together with '{other}'.\" where {this} and {other} are the parameters' display names as shown in other errors (e.g. '--json' and '--csv'). Only the first conflicting name (in declared order) is reported.",
+        "The check is performed once all parameters have been parsed, so it works regardless of declaration order of the two options and regardless of which one appears first on the command line.",
+        "Declaring the conflict on only one of the two options is sufficient; declaring it on both still produces exactly one error.",
+        "Naming a parameter that does not exist on the command raises `TypeError(\"Option '{this}' conflicts with unknown parameter '{name}'.\")` when the command is invoked.",
+        "Option help output is unchanged; `to_info_dict()` of the option contains `\"conflicts_with\": [..names..]` as a list.",
+        "The check is skipped when `ctx.resilient_parsing` is true (e.g. during shell completion)."
+      ],
+      "user_story": "As a CLI author I want to declare that `--json` and `--csv` are mutually exclusive in the decorator instead of writing a custom callback that inspects other params.",
+      "checked_not_present": "Grepped src/click for 'conflicts_with', 'mutually', 'exclusive': no matches in option or parameter code.",
+      "difficulty": "medium"
+    },
+    {
+      "slug": "group-command-aliases",
+      "title": "Support alternative names (aliases) for subcommands in a Group",
+      "category": "command-structure",
+      "primary_file": "src/click/core.py",
+      "area": "Command.__init__, Group.add_command / get_command / format_commands",
+      "summary": "Commands accept an `aliases` list; a Group resolves an alias to the real command, shows aliases in its help listing, and rejects duplicate names.",
+      "behaviours": [
+        "`Command.__init__` accepts `aliases: Sequence[str] | None = None`, stored as a tuple `command.aliases` (empty tuple by default); it can be passed through `@group.command('remove', aliases=['rm', 'del'])`.",
+        "When a command is added to a Group, invoking the group with any alias runs that command exactly as its primary name would; `group.get_command(ctx, 'rm')` returns the same Command object as `get_command(ctx, 'remove')`.",
+        "Within the invoked context, `ctx.info_name` is the alias the user typed (so usage shows e.g. \"Usage: cli rm ...\"), while `ctx.command.name` remains the primary name.",
+        "`group.list_commands(ctx)` still returns only primary names; aliases do not appear as separate entries.",
+        "In the group's help \"Commands\" section, an aliased command is listed as \"remove (rm, del)\" \u2014 the primary name followed by its aliases in declared order, comma-separated in parentheses. Hidden commands remain hidden including their aliases.",
+        "Adding a command whose name or alias equals an existing command name or alias in the same group raises `ValueError(\"Command name or alias {name!r} is already used in group {group!r}.\")`, with {group} being the group's name.",
+        "Shell completion of subcommand names offers aliases as well as primary names that start with the incomplete value.",
+        "Unknown names still produce \"No such command 'x'.\"; aliases are considered as possibilities for the 'Did you mean' suggestion."
+      ],
+      "user_story": "As a CLI author I want `mytool rm` to work as a short form of `mytool remove` and have the help page show it, without registering a duplicate hidden command.",
+      "checked_not_present": "Grepped src/click for 'alias' (case-insensitive): only TypeAlias type annotations and 'Alias for main'; Group.get_command is a plain dict lookup on self.commands.",
+      "difficulty": "medium"
+    },
+    {
+      "slug": "group-prefix-matching",
+      "title": "Allow Groups to resolve unambiguous prefixes of subcommand names",
+      "category": "command-structure",
+      "primary_file": "src/click/core.py",
+      "area": "Group.__init__ and Group.resolve_command",
+      "summary": "A new `allow_prefix_matching` flag on Group lets users type any unique prefix of a subcommand name (e.g. `cli sta` for `status`); ambiguous prefixes produce a clear usage error listing candidates.",
+      "behaviours": [
+        "`Group.__init__` accepts `allow_prefix_matching: bool = False`, stored as `group.allow_prefix_matching`; it can be passed via `@click.group(allow_prefix_matching=True)`.",
+        "When False (default), behaviour is unchanged: only exact names (after token_normalize_func) resolve.",
+        "When True and no command matches the given name exactly, the group collects the names from `list_commands(ctx)` that start with the given (normalized) name, ignoring hidden commands.",
+        "If exactly one name matches, that command is invoked and `ctx.info_name` of the subcommand context is the full command name, not the prefix.",
+        "An exact match always wins over prefix matches (e.g. commands 'run' and 'runall': 'run' resolves to 'run').",
+        "If two or more names match, the command fails with exit code 2 and message \"Ambiguous command {name!r}. Could be: {candidates}.\" where {candidates} is the sorted matching names joined by \", \" (e.g. \"Ambiguous command 'st'. Could be: start, status.\").",
+        "If no name matches, the existing \"No such command\" error is raised unchanged.",
+        "Prefix matching is applied during normal invocation only; shell completion behaviour is unchanged."
+      ],
+      "user_story": "As a power user of a CLI with long subcommand names I want to type `tool depl` instead of `tool deploy` as long as it's unambiguous.",
+      "checked_not_present": "Read Group.resolve_command in core.py (~line 2085-2112): only exact lookup via get_command and token_normalize_func; grepped for 'prefix_match', 'abbrev', 'Ambiguous': none.",
+      "difficulty": "easy"
+    },
+    {
+      "slug": "context-lookup-param",
+      "title": "Add Context.lookup_param to read a parameter value from the nearest ancestor context",
+      "category": "context-and-state",
+      "primary_file": "src/click/core.py",
+      "area": "Context class (core.py)",
+      "summary": "`ctx.lookup_param(name, default=...)` walks from the current context up through its parents and returns the first value found in `ctx.params` for the given name, so subcommands can read options of parent groups without passing objects around.",
+      "behaviours": [
+        "`Context.lookup_param(name: str, default: Any = <missing>) -> Any` is a new public method.",
+        "It checks `self.params`, then `self.parent.params`, and so on up to the root, returning the value from the first context whose `params` contains the key `name` (even if the value is None).",
+        "If no context has the key and `default` was given, `default` is returned.",
+        "If no context has the key and no default was given, it raises `KeyError` whose message (str of args[0]) is \"Parameter {name!r} was not found in this context or any parent context.\".",
+        "A subcommand parameter with the same name shadows the parent group's parameter (closest context wins).",
+        "A new companion method `Context.lookup_param_source(name) -> ParameterSource | None` returns `get_parameter_source(name)` of the same context that `lookup_param` would read from, or None if no context has it.",
+        "Works from within a callback via `click.get_current_context().lookup_param('verbose')` for a `--verbose` option declared on a parent group, as verified with CliRunner."
+      ],
+      "user_story": "As a CLI author I want subcommands to read a `--verbose` flag defined on the top-level group without pushing it into ctx.obj manually.",
+      "checked_not_present": "Grepped core.py Context for 'lookup_param', 'find_param', 'def find_': only find_root and find_object exist; lookup_default reads default_map only.",
+      "difficulty": "easy"
+    },
+    {
+      "slug": "format-table-helper",
+      "title": "Add click.format_table to render rows as an aligned plain-text table",
+      "category": "output-and-formatting",
+      "primary_file": "src/click/formatting.py",
+      "area": "formatting.py helpers and public exports",
+      "summary": "A new function `click.format_table(rows, headers=None, align=None, sep='  ')` returns a string with columns padded to equal width (ANSI-aware), optionally with a header row and dashed separator line.",
+      "behaviours": [
+        "`click.format_table(rows, headers=None, align=None, sep=\"  \")` is exported from `click`; `rows` is an iterable of sequences; every cell is converted with `str()`. It returns a string (does not print) with lines joined by \"\\n\" and no trailing newline.",
+        "Each column's width is the maximum display length of its cells (including the header), where display length ignores ANSI escape sequences (as `click.unstyle` would strip them).",
+        "Cells are left-aligned by default and padded with spaces; columns are joined with `sep`. Trailing whitespace at the end of each line is stripped.",
+        "When `headers` is given, the first line is the headers, the second line is dashes for each column of that column's width joined by `sep`, then the rows. E.g. headers ('Name','Size'), rows [('a','10'),('bbb','2')] produce \"Name  Size\\n----  ----\\na     10\\nbbb   2\".",
+        "`align` is an optional sequence of 'left', 'right' or 'center' per column; 'right' pads on the left; 'center' uses `str.center` semantics. Any other value raises `ValueError(\"Invalid alignment {value!r}, expected 'left', 'right' or 'center'.\")`.",
+        "Rows shorter than the widest row are padded with empty cells; if `align` is shorter than the number of columns, missing columns are left-aligned.",
+        "An empty `rows` with no headers returns \"\"; with headers it returns just the header line and dash line."
+      ],
+      "user_story": "As a CLI author listing resources I want a simple built-in way to print aligned columns, without pulling in a third-party table library.",
+      "checked_not_present": "Grepped src/click for 'table' (case-insensitive) and read formatting.py exports: only HelpFormatter.write_dl/measure_table for two-column help definition lists, no public table rendering.",
+      "difficulty": "medium"
+    },
+    {
+      "slug": "option-help-groups",
+      "title": "Group options into named help sections via a help_group argument",
+      "category": "help-and-usage",
+      "primary_file": "src/click/core.py",
+      "area": "Option.__init__ and Command.format_options",
+      "summary": "Options can declare `help_group='Network'`; the help page then shows ungrouped options under the normal \"Options\" heading followed by one extra section per group name.",
+      "behaviours": [
+        "`Option.__init__` accepts `help_group: str | None = None` stored as `option.help_group`; usable via `@click.option('--host', help_group='Network')`.",
+        "`Command.format_options` writes options whose help_group is None under the existing \"Options\" section, exactly as today (including the --help option).",
+        "After the \"Options\" section, each distinct help_group gets its own section headed \"{group}:\" listing that group's options in declaration order; sections appear in the order in which each group name is first encountered among the command's params.",
+        "If all options have a help_group (and help is disabled with add_help_option=False), no empty \"Options\" section is written.",
+        "Hidden options are excluded from their group; a group whose options are all hidden produces no section.",
+        "For a Group, the \"Commands\" section still follows after all option sections.",
+        "`option.to_info_dict()` includes `\"help_group\"` with the group name or None."
+      ],
+      "user_story": "As an author of a CLI with 30 options I want related options grouped under headings like 'Network' and 'Output' so the help page is scannable.",
+      "checked_not_present": "Read Command.format_options (core.py ~1296): writes a single 'Options' section; grepped for 'help_group', 'section_name', 'panel': no matches.",
+      "difficulty": "medium"
+    },
+    {
+      "slug": "prompt-max-attempts",
+      "title": "Limit the number of invalid answers accepted by click.prompt",
+      "category": "prompts-and-input",
+      "primary_file": "src/click/termui.py",
+      "area": "termui.prompt and Option prompting",
+      "summary": "`click.prompt(..., max_attempts=N)` stops re-asking after N invalid inputs (conversion errors or confirmation mismatches) and raises Abort, so scripted/piped usage cannot loop forever.",
+      "behaviours": [
+        "`click.prompt` accepts a keyword `max_attempts: int | None = None`; None keeps the current unlimited re-prompting behaviour.",
+        "`max_attempts` less than 1 raises `ValueError(\"'max_attempts' must be at least 1.\")` before anything is prompted.",
+        "An attempt counts as failed when value conversion raises UsageError or the confirmation value does not match. Empty input that is re-asked because there is no default does NOT count as an attempt.",
+        "After each failed attempt the existing error message is still echoed (e.g. \"Error: 'x' is not a valid integer.\").",
+        "When the number of failed attempts reaches `max_attempts`, the message \"Error: Too many invalid attempts.\" is echoed (to stderr if err=True) and `click.Abort` is raised.",
+        "A valid answer on the last allowed attempt is returned normally.",
+        "`click.Option` accepts `prompt_max_attempts: int | None = None` and passes it as `max_attempts` when prompting; with CliRunner, three invalid inputs for an option with prompt_max_attempts=3 end with exit code 1 and output containing \"Too many invalid attempts.\" and \"Aborted!\"."
+      ],
+      "user_story": "As a CLI author I want a prompt to give up after 3 bad answers instead of looping forever when input is piped from a broken script.",
+      "checked_not_present": "Read termui.prompt (termui.py:168-286): unbounded 'while True' loops; grepped for 'max_attempts', 'max_tries', 'attempts': none.",
+      "difficulty": "easy"
+    },
+    {
+      "slug": "runner-expected-exit-code",
+      "title": "Let CliRunner.invoke assert the expected exit code",
+      "category": "testing-utilities",
+      "primary_file": "src/click/testing.py",
+      "area": "CliRunner.invoke and Result",
+      "summary": "`runner.invoke(cli, args, expected_exit_code=0)` raises an AssertionError with a diagnostic message (exit code, output, exception) when the command's exit code differs, reducing boilerplate in tests.",
+      "behaviours": [
+        "`CliRunner.invoke` accepts keyword `expected_exit_code: int | None = None`; it is not forwarded to `Command.main`. None means no check (current behaviour).",
+        "After the command finishes and the Result is built, if `expected_exit_code` is not None and `result.exit_code != expected_exit_code`, an `AssertionError` is raised; otherwise the Result is returned as usual.",
+        "The AssertionError message starts with \"Expected exit code {expected}, got {actual}.\" followed by a newline and \"Output:\" and a newline and the full `result.output`.",
+        "If `result.exception` is set and is not a SystemExit, the message additionally ends with a newline and \"Exception: {type_name}: {exception}\" (e.g. \"Exception: ValueError: boom\").",
+        "The raised AssertionError has an attribute `result` referencing the Result object.",
+        "A new method `Result.assert_exit_code(code: int) -> Result` performs the same check with the same message on an existing Result and returns the Result itself when it passes (allowing chaining)."
+      ],
+      "user_story": "As a test author I want `runner.invoke(cli, ['x'], expected_exit_code=0)` to fail loudly with the output shown, instead of writing `assert result.exit_code == 0, result.output` everywhere.",
+      "checked_not_present": "Read CliRunner.invoke (testing.py:595-738) and Result class (testing.py:231-320): no exit-code assertion parameter or assert_* helper; grepped 'expected_exit_code', 'assert_exit': none.",
+      "difficulty": "easy"
+    },
+    {
+      "slug": "defaults-from-json-envvar",
+      "title": "Load the default map from a JSON environment variable via a context setting",
+      "category": "environment-and-config",
+      "primary_file": "src/click/core.py",
+      "area": "Context.__init__ default_map handling",
+      "summary": "A new context setting `default_map_envvar` names an environment variable containing a JSON object; when set, its content is parsed and merged into the context's default_map so users can configure option defaults from the environment.",
+      "behaviours": [
+        "`Context.__init__` accepts `default_map_envvar: str | None = None` (usable via `context_settings={'default_map_envvar': 'MYAPP_DEFAULTS'}`) and stores it as `ctx.default_map_envvar`. Child contexts inherit the value from their parent when not given.",
+        "For the root context only, if the named environment variable is set to a non-empty string, it is parsed with `json.loads`; the resulting dict becomes the default map. Nested dicts for subcommands are picked up by child contexts through the existing default_map lookup by command name.",
+        "If an explicit `default_map` is also supplied, keys from the explicit map take precedence over keys from the environment variable (shallow merge at the top level).",
+        "Values from this mapping report `ParameterSource.DEFAULT_MAP` and are overridden by command-line values and per-option environment variables, like any default_map.",
+        "If the variable is unset or empty, behaviour is unchanged.",
+        "If the content is not valid JSON, or is valid JSON but not an object, the command fails with a UsageError (exit code 2) whose message is \"Environment variable {name!r} must contain a JSON object.\"."
+      ],
+      "user_story": "As an operator running a CLI inside containers I want to set default option values for many subcommands with one environment variable containing JSON, without writing a config file.",
+      "checked_not_present": "Grepped src/click for 'json', 'default_map_envvar', 'defaults_envvar': no matches; default_map is only set from the constructor argument or the parent context's map.",
+      "difficulty": "medium"
+    },
+    {
+      "slug": "complete-hide-deprecated",
+      "title": "Option to omit deprecated options and commands from shell completion",
+      "category": "shell-completion",
+      "primary_file": "src/click/core.py",
+      "area": "Command.shell_complete, Group.shell_complete, _complete_visible_commands, Context settings",
+      "summary": "A new context setting `complete_deprecated` (default True) lets CLI authors stop offering deprecated options and subcommands as shell completion candidates, while they remain fully usable.",
+      "behaviours": [
+        "`Context.__init__` accepts `complete_deprecated: bool | None = None`; None inherits from the parent context, defaulting to True at the root. It is stored as `ctx.complete_deprecated`.",
+        "When `ctx.complete_deprecated` is True, completion results are unchanged from current behaviour.",
+        "When False, options whose `deprecated` attribute is truthy (True or a non-empty string) are not offered when completing an option name (e.g. incomplete \"--\").",
+        "When False, subcommands whose `deprecated` attribute is truthy are not offered when completing a subcommand name in a Group, including sibling commands of chained groups.",
+        "Exception: if the incomplete value exactly equals a deprecated option's flag (e.g. \"--old\") or a deprecated command's name, that item is still offered.",
+        "Hiding only affects completion: deprecated options and commands still parse, run, and emit their deprecation warnings, and appear in --help as before.",
+        "Verified via `click.shell_completion.ShellComplete(cli, ctx_args, prog_name, complete_var).get_completions(args, incomplete)` with `ctx_args={'complete_deprecated': False}` returning CompletionItems without the deprecated names."
+      ],
+      "user_story": "As a CLI author phasing out `--legacy-mode` and the `old-sync` command I want them to stop showing up in tab completion while still working for existing scripts.",
+      "checked_not_present": "Read Command.shell_complete (core.py:1416) and _complete_visible_commands (core.py:63): they filter only 'hidden', not 'deprecated'; grepped for 'complete_deprecated': none.",
+      "difficulty": "easy"
+    }
+  ],
+  "novelty": {
+    "duration-param-type": {
+      "slug": "duration-param-type",
+      "exists_upstream": false,
+      "evidence": "No changelog entry or commit adds a Duration/timedelta ParamType."
+    },
+    "bytesize-param-type": {
+      "slug": "bytesize-param-type",
+      "exists_upstream": false,
+      "evidence": "No changelog entry or commit adds a ByteSize ParamType."
+    },
+    "option-conflicts-with": {
+      "slug": "option-conflicts-with",
+      "exists_upstream": false,
+      "evidence": "No mention of conflicts_with or mutually exclusive options in the changelog or commits."
+    },
+    "group-command-aliases": {
+      "slug": "group-command-aliases",
+      "exists_upstream": false,
+      "evidence": "No command alias support is listed. NoSuchCommand suggestions (8.4.0) are unrelated."
+    },
+    "group-prefix-matching": {
+      "slug": "group-prefix-matching",
+      "exists_upstream": false,
+      "evidence": "No allow_prefix_matching or prefix resolution of subcommands appears in the changelog or commits."
+    },
+    "context-lookup-param": {
+      "slug": "context-lookup-param",
+      "exists_upstream": false,
+      "evidence": "No Context.lookup_param or lookup_param_source is mentioned."
+    },
+    "format-table-helper": {
+      "slug": "format-table-helper",
+      "exists_upstream": false,
+      "evidence": "No format_table helper appears in the changelog or commits."
+    },
+    "option-help-groups": {
+      "slug": "option-help-groups",
+      "exists_upstream": false,
+      "evidence": "Only the Positional arguments help section was added (8.5.0). There are no option help_group sections."
+    },
+    "prompt-max-attempts": {
+      "slug": "prompt-max-attempts",
+      "exists_upstream": false,
+      "evidence": "Prompt changes cover typing, ANSI stripping and hide_input messages. None limits attempts."
+    },
+    "runner-expected-exit-code": {
+      "slug": "runner-expected-exit-code",
+      "exists_upstream": false,
+      "evidence": "CliRunner.invoke gained context_settings (#3896), not expected_exit_code. Result.assert_exit_code is not mentioned anywhere."
+    },
+    "defaults-from-json-envvar": {
+      "slug": "defaults-from-json-envvar",
+      "exists_upstream": false,
+      "evidence": "No default_map_envvar context setting or JSON environment defaults are mentioned."
+    },
+    "complete-hide-deprecated": {
+      "slug": "complete-hide-deprecated",
+      "exists_upstream": false,
+      "evidence": "No complete_deprecated setting. Deprecation changes only affect help labels and warnings."
+    }
+  },
+  "dropped_as_upstream": [],
+  "selected": [
+    "duration-param-type",
+    "option-conflicts-with",
+    "group-command-aliases",
+    "format-table-helper",
+    "prompt-max-attempts"
+  ],
+  "spares": [
+    "runner-expected-exit-code"
+  ],
+  "skipped": [],
+  "variation": {
+    "categories": [
+      "command-structure",
+      "option-behaviour",
+      "output-and-formatting",
+      "parameter-type",
+      "prompts-and-input"
+    ],
+    "primary_files": [
+      "src/click/core.py",
+      "src/click/formatting.py",
+      "src/click/termui.py",
+      "src/click/types.py"
+    ],
+    "max_pair_similarity": 0.149,
+    "pairs": [
+      {
+        "a": "duration-param-type",
+        "b": "option-conflicts-with",
+        "similarity": 0.096
+      },
+      {
+        "a": "duration-param-type",
+        "b": "group-command-aliases",
+        "similarity": 0.057
+      },
+      {
+        "a": "duration-param-type",
+        "b": "format-table-helper",
+        "similarity": 0.079
+      },
+      {
+        "a": "duration-param-type",
+        "b": "prompt-max-attempts",
+        "similarity": 0.075
+      },
+      {
+        "a": "option-conflicts-with",
+        "b": "group-command-aliases",
+        "similarity": 0.149
+      },
+      {
+        "a": "option-conflicts-with",
+        "b": "format-table-helper",
+        "similarity": 0.072
+      },
+      {
+        "a": "option-conflicts-with",
+        "b": "prompt-max-attempts",
+        "similarity": 0.113
+      },
+      {
+        "a": "group-command-aliases",
+        "b": "format-table-helper",
+        "similarity": 0.069
+      },
+      {
+        "a": "group-command-aliases",
+        "b": "prompt-max-attempts",
+        "similarity": 0.053
+      },
+      {
+        "a": "format-table-helper",
+        "b": "prompt-max-attempts",
+        "similarity": 0.062
+      }
+    ]
+  }
+}

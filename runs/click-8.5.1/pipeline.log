@@ -1,0 +1,16 @@
+2026-12-02 18:28:20,217 INFO taskfactory.pipeline base 8.5.1 = cf19179e8e2fd54c601378cec9e0d21bb12b6fb1
+2026-12-02 18:28:20,244 INFO taskfactory.env building environment image taskfactory-click:cf19179e8e2f-3e406d0ae86b
+2026-12-02 18:28:58,160 INFO taskfactory.pipeline environment taskfactory-click:cf19179e8e2f-3e406d0ae86b: 2434 existing tests pass at base (two runs)
+2026-12-02 18:31:04,887 INFO taskfactory.llm ideas: 125.6s, 18 turns, $0.5602964
+2026-12-02 18:31:14,938 INFO taskfactory.llm novelty: 10.0s, 2 turns, $0.177144
+2026-12-02 18:31:14,941 INFO taskfactory.pipeline ideas: 12 proposed, 12 novel, 5 selected, 1 spare
+2026-12-02 18:32:35,414 INFO taskfactory.llm author:duration-param-type: 80.4s, 7 turns, $0.35885160000000005
+2026-12-02 18:33:08,706 INFO taskfactory.llm author:option-conflicts-with: 113.7s, 16 turns, $0.5563734
+2026-12-02 18:33:16,280 INFO taskfactory.llm review:duration-param-type: 14.5s, 2 turns, $0.08623600000000001
+2026-12-02 18:33:20,280 INFO taskfactory.llm author:group-command-aliases: 125.2s, 18 turns, $0.6059654
+2026-12-02 18:33:48,378 INFO taskfactory.llm review:option-conflicts-with: 15.3s, 2 turns, $0.0744186
+2026-12-02 18:34:01,885 INFO taskfactory.llm review:group-command-aliases: 14.2s, 2 turns, $0.0794426
+2026-12-02 18:35:58,475 INFO taskfactory.llm author:format-table-helper: 97.8s, 17 turns, $0.416731
+2026-12-02 18:36:05,534 INFO taskfactory.llm author:prompt-max-attempts: 80.6s, 11 turns, $0.42004720000000006
+2026-12-02 18:36:45,124 INFO taskfactory.llm review:format-table-helper: 16.9s, 2 turns, $0.0700946
+2026-12-02 18:36:45,740 INFO taskfactory.llm review:prompt-max-attempts: 15.2s, 2 turns, $0.0739746

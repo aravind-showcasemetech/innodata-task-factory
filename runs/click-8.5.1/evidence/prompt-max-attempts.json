@@ -1,0 +1,128 @@
+{
+  "slug": "prompt-max-attempts",
+  "accepted": true,
+  "reason": "",
+  "idea": {
+    "slug": "prompt-max-attempts",
+    "title": "Limit the number of invalid answers accepted by click.prompt",
+    "category": "prompts-and-input",
+    "primary_file": "src/click/termui.py",
+    "area": "termui.prompt and Option prompting",
+    "summary": "`click.prompt(..., max_attempts=N)` stops re-asking after N invalid inputs (conversion errors or confirmation mismatches) and raises Abort, so scripted/piped usage cannot loop forever.",
+    "behaviours": [
+      "`click.prompt` accepts a keyword `max_attempts: int | None = None`; None keeps the current unlimited re-prompting behaviour.",
+      "`max_attempts` less than 1 raises `ValueError(\"'max_attempts' must be at least 1.\")` before anything is prompted.",
+      "An attempt counts as failed when value conversion raises UsageError or the confirmation value does not match. Empty input that is re-asked because there is no default does NOT count as an attempt.",
+      "After each failed attempt the existing error message is still echoed (e.g. \"Error: 'x' is not a valid integer.\").",
+      "When the number of failed attempts reaches `max_attempts`, the message \"Error: Too many invalid attempts.\" is echoed (to stderr if err=True) and `click.Abort` is raised.",
+      "A valid answer on the last allowed attempt is returned normally.",
+      "`click.Option` accepts `prompt_max_attempts: int | None = None` and passes it as `max_attempts` when prompting; with CliRunner, three invalid inputs for an option with prompt_max_attempts=3 end with exit code 1 and output containing \"Too many invalid attempts.\" and \"Aborted!\"."
+    ],
+    "user_story": "As a CLI author I want a prompt to give up after 3 bad answers instead of looping forever when input is piped from a broken script.",
+    "checked_not_present": "Read termui.prompt (termui.py:168-286): unbounded 'while True' loops; grepped for 'max_attempts', 'max_tries', 'attempts': none.",
+    "difficulty": "easy"
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "reverted": [],
+      "fail_to_pass": 17,
+      "mutation_score": 0.947,
+      "review_issues": 0
+    }
+  ],
+  "fail_to_pass": 17,
+  "pass_to_pass": 2434,
+  "mutation": {
+    "total": 19,
+    "killed": 18,
+    "score": 0.947,
+    "survived": [
+      {
+        "file": "src/click/termui.py",
+        "line": 310,
+        "operator": "change-message",
+        "original": "fail(_(\"Error: The two entered values do not match.\"))",
+        "mutated": "fail(_(\"Error: The two entered values do not match.!\"))"
+      }
+    ],
+    "invalid": 0
+  },
+  "review": {
+    "issues": [],
+    "summary": "I found no tests that depend on something the requirement leaves unclear, and none that contradict it. Every test checks behaviour the requirement spells out: - the exact ValueError text, and that it is raised before the prompt is shown - which answers count as failed attempts: conversion errors, confirmation mismatches and an invalid default; empty input with no default does not count - that \"Error: Too many invalid attempts.\" is echoed after the last error, then Abort is raised - that this message goes to stderr when err=True - that a valid answer on the last allowed attempt is returned - that None means no limit - the Option parameter, its attribute and the Aborted!/exit-code-1 handling. One test, test_direct_prompt_raises_abort, replaces termui.echo with a stub that accepts only `message` plus keyword arguments. That works as long as the code calls echo the way click already does (message, err=err), so I don't count it as a hidden requirement."
+  },
+  "harbor": {
+    "passed": true,
+    "nop": {
+      "agent": "nop",
+      "command": "/tmp/claude-0/-home-user/1833bdff-8384-5c51-87f2-928c999bb85b/scratchpad/venv-harbor/bin/harbor run -p /home/user/innodata-task-factory/runs/click-8.5.1/tasks/prompt-max-attempts -a nop -k 1 -o /home/user/innodata-task-factory/runs/click-8.5.1/harbor-jobs/prompt-max-attempts --no-delete -y",
+      "exit_code": 0,
+      "reward": 0.0,
+      "seconds": 27.9,
+      "job_dir": "/home/user/innodata-task-factory/runs/click-8.5.1/harbor-jobs/prompt-max-attempts/2026-12-02__18-36-47",
+      "grading": {
+        "reward": 0.0,
+        "fail_to_pass": {
+          "total": 17,
+          "passed": 0,
+          "failing": [
+            "tests/test_feature_prompt_max_attempts.py::test_aborts_after_max_attempts_conversion_errors",
+            "tests/test_feature_prompt_max_attempts.py::test_confirmation_mismatch_counts",
+            "tests/test_feature_prompt_max_attempts.py::test_confirmation_success_on_last_attempt",
+            "tests/test_feature_prompt_max_attempts.py::test_conversion_and_confirmation_failures_combine",
+            "tests/test_feature_prompt_max_attempts.py::test_direct_prompt_raises_abort",
+            "tests/test_feature_prompt_max_attempts.py::test_empty_input_does_not_count",
+            "tests/test_feature_prompt_max_attempts.py::test_err_true_writes_message_to_stderr",
+            "tests/test_feature_prompt_max_attempts.py::test_invalid_default_counts_as_attempt",
+            "tests/test_feature_prompt_max_attempts.py::test_max_attempts_below_one_raises_value_error[-1]",
+            "tests/test_feature_prompt_max_attempts.py::test_max_attempts_below_one_raises_value_error[0]",
+            "tests/test_feature_prompt_max_attempts.py::test_max_attempts_one_aborts_on_first_failure",
+            "tests/test_feature_prompt_max_attempts.py::test_none_is_unlimited_by_default",
+            "tests/test_feature_prompt_max_attempts.py::test_option_attribute_and_default",
+            "tests/test_feature_prompt_max_attempts.py::test_option_prompt_max_attempts_aborts",
+            "tests/test_feature_prompt_max_attempts.py::test_option_prompt_max_attempts_valid_last_answer",
+            "tests/test_feature_prompt_max_attempts.py::test_valid_answer_after_failures_is_returned",
+            "tests/test_feature_prompt_max_attempts.py::test_value_error_before_prompt_text_shown"
+          ]
+        },
+        "pass_to_pass": {
+          "total": 2434,
+          "passed": 2434,
+          "failing": []
+        }
+      },
+      "output_tail": "  1/1 Mean: 0.000 \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 0:00:22 0:00:00\nadhoc \u2022 nop\n\u250f\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2513\n\u2503 Trials \u2503 Exceptions \u2503  Mean \u2503\n\u2521\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2529\n\u2502      1 \u2502          0 \u2502 0.000 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\n\u250f\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2513\n\u2503 Reward \u2503 Count \u2503\n\u2521\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2529\n\u2502 0.0    \u2502     1 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\nJob Info\nTotal runtime: 22s\nResults written to \n/home/user/innodata-task-factory/runs/click-8.5.1/harbor-jobs/prompt-max-attempt\ns/2026-12-02__18-36-47/result.json\nInspect results by running `harbor view \n/home/user/innodata-task-factory/runs/click-8.5.1/harbor-jobs/prompt-max-attempt\ns`\nShare results by running `harbor upload \n/home/user/innodata-task-factory/runs/click-8.5.1/harbor-jobs/prompt-max-attempt\ns/2026-12-02__18-36-47`\n\n"
+    },
+    "oracle": {
+      "agent": "oracle",
+      "command": "/tmp/claude-0/-home-user/1833bdff-8384-5c51-87f2-928c999bb85b/scratchpad/venv-harbor/bin/harbor run -p /home/user/innodata-task-factory/runs/click-8.5.1/tasks/prompt-max-attempts -a oracle -k 1 -o /home/user/innodata-task-factory/runs/click-8.5.1/harbor-jobs/prompt-max-attempts --no-delete -y",
+      "exit_code": 0,
+      "reward": 1.0,
+      "seconds": 28.6,
+      "job_dir": "/home/user/innodata-task-factory/runs/click-8.5.1/harbor-jobs/prompt-max-attempts/2026-12-02__18-37-15",
+      "grading": {
+        "reward": 1.0,
+        "fail_to_pass": {
+          "total": 17,
+          "passed": 17,
+          "failing": []
+        },
+        "pass_to_pass": {
+          "total": 2434,
+          "passed": 2434,
+          "failing": []
+        }
+      },
+      "output_tail": "  1/1 Mean: 1.000 \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 0:00:23 0:00:00\nadhoc \u2022 oracle\n\u250f\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2513\n\u2503 Trials \u2503 Exceptions \u2503  Mean \u2503\n\u2521\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2529\n\u2502      1 \u2502          0 \u2502 1.000 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\n\u250f\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2513\n\u2503 Reward \u2503 Count \u2503\n\u2521\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2529\n\u2502 1.0    \u2502     1 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\nJob Info\nTotal runtime: 23s\nResults written to \n/home/user/innodata-task-factory/runs/click-8.5.1/harbor-jobs/prompt-max-attempt\ns/2026-12-02__18-37-15/result.json\nInspect results by running `harbor view \n/home/user/innodata-task-factory/runs/click-8.5.1/harbor-jobs/prompt-max-attempt\ns`\nShare results by running `harbor upload \n/home/user/innodata-task-factory/runs/click-8.5.1/harbor-jobs/prompt-max-attempt\ns/2026-12-02__18-37-15`\n\n"
+    }
+  },
+  "lint": {
+    "findings": [],
+    "ignored": [
+      "shared-verifier"
+    ]
+  },
+  "seconds": 178.1,
+  "task_dir": "/home/user/innodata-task-factory/runs/click-8.5.1/tasks/prompt-max-attempts"
+}

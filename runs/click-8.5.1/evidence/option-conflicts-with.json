@@ -1,0 +1,129 @@
+{
+  "slug": "option-conflicts-with",
+  "accepted": true,
+  "reason": "",
+  "idea": {
+    "slug": "option-conflicts-with",
+    "title": "Add a conflicts_with argument to Option to reject mutually exclusive options",
+    "category": "option-behaviour",
+    "primary_file": "src/click/core.py",
+    "area": "Option.__init__ and parameter processing (Option.handle_parse_result / process_value)",
+    "summary": "`click.Option(..., conflicts_with=['other'])` declares that this option cannot be given together with the named other parameters; if both are supplied on the command line or via environment variables, a UsageError is raised.",
+    "behaviours": [
+      "`Option` accepts `conflicts_with: Sequence[str] | None = None`, a list of parameter *names* (Python identifiers like \"json_output\", not flags). It is stored as a tuple on `option.conflicts_with` (empty tuple when None).",
+      "A conflict exists when this option's value source (Context.get_parameter_source) is COMMANDLINE or ENVIRONMENT and at least one named parameter's source is also COMMANDLINE or ENVIRONMENT. Values coming from DEFAULT, DEFAULT_MAP or PROMPT never cause a conflict.",
+      "On conflict, the command fails with a UsageError (exit code 2) whose message is \"Option '{this}' cannot be used together with '{other}'.\" where {this} and {other} are the parameters' display names as shown in other errors (e.g. '--json' and '--csv'). Only the first conflicting name (in declared order) is reported.",
+      "The check is performed once all parameters have been parsed, so it works regardless of declaration order of the two options and regardless of which one appears first on the command line.",
+      "Declaring the conflict on only one of the two options is sufficient; declaring it on both still produces exactly one error.",
+      "Naming a parameter that does not exist on the command raises `TypeError(\"Option '{this}' conflicts with unknown parameter '{name}'.\")` when the command is invoked.",
+      "Option help output is unchanged; `to_info_dict()` of the option contains `\"conflicts_with\": [..names..]` as a list.",
+      "The check is skipped when `ctx.resilient_parsing` is true (e.g. during shell completion)."
+    ],
+    "user_story": "As a CLI author I want to declare that `--json` and `--csv` are mutually exclusive in the decorator instead of writing a custom callback that inspects other params.",
+    "checked_not_present": "Grepped src/click for 'conflicts_with', 'mutually', 'exclusive': no matches in option or parameter code.",
+    "difficulty": "medium"
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "reverted": [],
+      "fail_to_pass": 17,
+      "mutation_score": 0.944,
+      "review_issues": 0
+    }
+  ],
+  "fail_to_pass": 17,
+  "pass_to_pass": 2434,
+  "mutation": {
+    "total": 18,
+    "killed": 17,
+    "score": 0.944,
+    "survived": [
+      {
+        "file": "src/click/core.py",
+        "line": 1381,
+        "operator": "swap 'and'",
+        "original": "if isinstance(param, Option) and param.conflicts_with:",
+        "mutated": "if isinstance(param, Option) or param.conflicts_with:"
+      }
+    ],
+    "invalid": 0
+  },
+  "review": {
+    "issues": [],
+    "summary": "The requirement covers every test, so no issues are listed. It states all of the following:\n- The attribute is stored as a tuple, with `()` as the default.\n- Names are parameter names, not flags, so `--csv` counts as an unknown name.\n- The check runs after all parameters are processed, so it works in any declaration or command-line order and the callback never runs.\n- Only COMMANDLINE and ENVIRONMENT sources count as explicitly given. DEFAULT, DEFAULT_MAP and PROMPT do not.\n- Options are checked in `get_params` order, and only the first conflict is reported.\n- Names are tried in declared order, and an argument can be the conflicting parameter.\n- Display names come from `get_error_hint`. Examples are given for `'--json'` and `'-j' / '--json'`; the argument case (`'SRC'`) follows from the same rule.\n- The exact `UsageError` and `TypeError` message templates are given, and the `TypeError` is raised on every parse.\n- The whole check is skipped when `ctx.resilient_parsing` is true.\n- Help output is unchanged.\n- `to_info_dict` includes `conflicts_with` as a list only when it is not empty."
+  },
+  "harbor": {
+    "passed": true,
+    "nop": {
+      "agent": "nop",
+      "command": "/tmp/claude-0/-home-user/1833bdff-8384-5c51-87f2-928c999bb85b/scratchpad/venv-harbor/bin/harbor run -p /home/user/innodata-task-factory/runs/click-8.5.1/tasks/option-conflicts-with -a nop -k 1 -o /home/user/innodata-task-factory/runs/click-8.5.1/harbor-jobs/option-conflicts-with --no-delete -y",
+      "exit_code": 0,
+      "reward": 0.0,
+      "seconds": 28.3,
+      "job_dir": "/home/user/innodata-task-factory/runs/click-8.5.1/harbor-jobs/option-conflicts-with/2026-12-02__18-33-49",
+      "grading": {
+        "reward": 0.0,
+        "fail_to_pass": {
+          "total": 17,
+          "passed": 0,
+          "failing": [
+            "tests/test_feature_option_conflicts_with.py::test_attribute_is_tuple_and_defaults_to_empty",
+            "tests/test_feature_option_conflicts_with.py::test_conflict_any_order[args0-False]",
+            "tests/test_feature_option_conflicts_with.py::test_conflict_any_order[args0-True]",
+            "tests/test_feature_option_conflicts_with.py::test_conflict_any_order[args1-False]",
+            "tests/test_feature_option_conflicts_with.py::test_conflict_any_order[args1-True]",
+            "tests/test_feature_option_conflicts_with.py::test_declared_on_both_reports_one_error",
+            "tests/test_feature_option_conflicts_with.py::test_declared_on_other_option_only",
+            "tests/test_feature_option_conflicts_with.py::test_default_and_default_map_do_not_conflict",
+            "tests/test_feature_option_conflicts_with.py::test_each_option_alone_is_accepted",
+            "tests/test_feature_option_conflicts_with.py::test_environment_variable_counts",
+            "tests/test_feature_option_conflicts_with.py::test_first_conflicting_name_reported_and_argument_target",
+            "tests/test_feature_option_conflicts_with.py::test_flag_name_is_not_a_parameter_name",
+            "tests/test_feature_option_conflicts_with.py::test_help_unchanged_and_info_dict",
+            "tests/test_feature_option_conflicts_with.py::test_prompt_does_not_conflict",
+            "tests/test_feature_option_conflicts_with.py::test_raises_usage_error",
+            "tests/test_feature_option_conflicts_with.py::test_skipped_during_resilient_parsing",
+            "tests/test_feature_option_conflicts_with.py::test_unknown_parameter_raises_type_error"
+          ]
+        },
+        "pass_to_pass": {
+          "total": 2434,
+          "passed": 2434,
+          "failing": []
+        }
+      },
+      "output_tail": "  1/1 Mean: 0.000 \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 0:00:22 0:00:00\nadhoc \u2022 nop\n\u250f\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2513\n\u2503 Trials \u2503 Exceptions \u2503  Mean \u2503\n\u2521\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2529\n\u2502      1 \u2502          0 \u2502 0.000 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\n\u250f\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2513\n\u2503 Reward \u2503 Count \u2503\n\u2521\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2529\n\u2502 0.0    \u2502     1 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\nJob Info\nTotal runtime: 22s\nResults written to \n/home/user/innodata-task-factory/runs/click-8.5.1/harbor-jobs/option-conflicts-w\nith/2026-12-02__18-33-49/result.json\nInspect results by running `harbor view \n/home/user/innodata-task-factory/runs/click-8.5.1/harbor-jobs/option-conflicts-w\nith`\nShare results by running `harbor upload \n/home/user/innodata-task-factory/runs/click-8.5.1/harbor-jobs/option-conflicts-w\nith/2026-12-02__18-33-49`\n\n"
+    },
+    "oracle": {
+      "agent": "oracle",
+      "command": "/tmp/claude-0/-home-user/1833bdff-8384-5c51-87f2-928c999bb85b/scratchpad/venv-harbor/bin/harbor run -p /home/user/innodata-task-factory/runs/click-8.5.1/tasks/option-conflicts-with -a oracle -k 1 -o /home/user/innodata-task-factory/runs/click-8.5.1/harbor-jobs/option-conflicts-with --no-delete -y",
+      "exit_code": 0,
+      "reward": 1.0,
+      "seconds": 27.4,
+      "job_dir": "/home/user/innodata-task-factory/runs/click-8.5.1/harbor-jobs/option-conflicts-with/2026-12-02__18-34-18",
+      "grading": {
+        "reward": 1.0,
+        "fail_to_pass": {
+          "total": 17,
+          "passed": 17,
+          "failing": []
+        },
+        "pass_to_pass": {
+          "total": 2434,
+          "passed": 2434,
+          "failing": []
+        }
+      },
+      "output_tail": "  1/1 Mean: 1.000 \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 0:00:22 0:00:00\nadhoc \u2022 oracle\n\u250f\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2513\n\u2503 Trials \u2503 Exceptions \u2503  Mean \u2503\n\u2521\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2529\n\u2502      1 \u2502          0 \u2502 1.000 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\n\u250f\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2513\n\u2503 Reward \u2503 Count \u2503\n\u2521\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2529\n\u2502 1.0    \u2502     1 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\nJob Info\nTotal runtime: 22s\nResults written to \n/home/user/innodata-task-factory/runs/click-8.5.1/harbor-jobs/option-conflicts-w\nith/2026-12-02__18-34-18/result.json\nInspect results by running `harbor view \n/home/user/innodata-task-factory/runs/click-8.5.1/harbor-jobs/option-conflicts-w\nith`\nShare results by running `harbor upload \n/home/user/innodata-task-factory/runs/click-8.5.1/harbor-jobs/option-conflicts-w\nith/2026-12-02__18-34-18`\n\n"
+    }
+  },
+  "lint": {
+    "findings": [],
+    "ignored": [
+      "shared-verifier"
+    ]
+  },
+  "seconds": 209.9,
+  "task_dir": "/home/user/innodata-task-factory/runs/click-8.5.1/tasks/option-conflicts-with"
+}

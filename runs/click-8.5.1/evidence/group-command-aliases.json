@@ -1,0 +1,123 @@
+{
+  "slug": "group-command-aliases",
+  "accepted": true,
+  "reason": "",
+  "idea": {
+    "slug": "group-command-aliases",
+    "title": "Support alternative names (aliases) for subcommands in a Group",
+    "category": "command-structure",
+    "primary_file": "src/click/core.py",
+    "area": "Command.__init__, Group.add_command / get_command / format_commands",
+    "summary": "Commands accept an `aliases` list; a Group resolves an alias to the real command, shows aliases in its help listing, and rejects duplicate names.",
+    "behaviours": [
+      "`Command.__init__` accepts `aliases: Sequence[str] | None = None`, stored as a tuple `command.aliases` (empty tuple by default); it can be passed through `@group.command('remove', aliases=['rm', 'del'])`.",
+      "When a command is added to a Group, invoking the group with any alias runs that command exactly as its primary name would; `group.get_command(ctx, 'rm')` returns the same Command object as `get_command(ctx, 'remove')`.",
+      "Within the invoked context, `ctx.info_name` is the alias the user typed (so usage shows e.g. \"Usage: cli rm ...\"), while `ctx.command.name` remains the primary name.",
+      "`group.list_commands(ctx)` still returns only primary names; aliases do not appear as separate entries.",
+      "In the group's help \"Commands\" section, an aliased command is listed as \"remove (rm, del)\" \u2014 the primary name followed by its aliases in declared order, comma-separated in parentheses. Hidden commands remain hidden including their aliases.",
+      "Adding a command whose name or alias equals an existing command name or alias in the same group raises `ValueError(\"Command name or alias {name!r} is already used in group {group!r}.\")`, with {group} being the group's name.",
+      "Shell completion of subcommand names offers aliases as well as primary names that start with the incomplete value.",
+      "Unknown names still produce \"No such command 'x'.\"; aliases are considered as possibilities for the 'Did you mean' suggestion."
+    ],
+    "user_story": "As a CLI author I want `mytool rm` to work as a short form of `mytool remove` and have the help page show it, without registering a duplicate hidden command.",
+    "checked_not_present": "Grepped src/click for 'alias' (case-insensitive): only TypeAlias type annotations and 'Alias for main'; Group.get_command is a plain dict lookup on self.commands.",
+    "difficulty": "medium"
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "reverted": [],
+      "fail_to_pass": 19,
+      "mutation_score": 1.0,
+      "review_issues": 0
+    }
+  ],
+  "fail_to_pass": 19,
+  "pass_to_pass": 2434,
+  "mutation": {
+    "total": 22,
+    "killed": 22,
+    "score": 1.0,
+    "survived": [],
+    "invalid": 0
+  },
+  "review": {
+    "issues": [],
+    "summary": "I found no issues: the requirement covers every behaviour the tests check, and no test contradicts it. I checked each test against the requirement text:\n- **Attribute and decorators:** the tuple storage, the `None` \u2192 `()` default and pass-through via the decorators and `Group(...)` are all stated.\n- **Dispatch and `get_command`:** alias lookup returns the same object, and `info_name` is the typed alias while `command.name` stays the primary name. Chained groups are covered too.\n- **Listing and help:** `list_commands` and `commands` hold only primary names. The help row is exactly `remove (rm, del)`, and the `list` row's padding follows from the normal formatter. Hidden commands and their aliases are left out of the listing but can still be invoked.\n- **Duplicate checks:** the error message format, checking order (registration name first, then aliases in order) and the rule that nothing is registered on error are stated. Repeats within one command and replacing a command under its own name are covered.\n- **Completion:** the order is each visible command's name followed by its aliases, filtered by prefix, with the same help text. Hidden commands offer neither.\n- **Suggestions:** with `difflib`'s default cutoff, `rmm` only matches the alias `rm`, which gives the stated message. The unknown-command error is unchanged."
+  },
+  "harbor": {
+    "passed": true,
+    "nop": {
+      "agent": "nop",
+      "command": "/tmp/claude-0/-home-user/1833bdff-8384-5c51-87f2-928c999bb85b/scratchpad/venv-harbor/bin/harbor run -p /home/user/innodata-task-factory/runs/click-8.5.1/tasks/group-command-aliases -a nop -k 1 -o /home/user/innodata-task-factory/runs/click-8.5.1/harbor-jobs/group-command-aliases --no-delete -y",
+      "exit_code": 0,
+      "reward": 0.0,
+      "seconds": 28.0,
+      "job_dir": "/home/user/innodata-task-factory/runs/click-8.5.1/harbor-jobs/group-command-aliases/2026-12-02__18-34-03",
+      "grading": {
+        "reward": 0.0,
+        "fail_to_pass": {
+          "total": 19,
+          "passed": 0,
+          "failing": [
+            "tests/test_feature_group_command_aliases.py::test_alias_in_chained_group",
+            "tests/test_feature_group_command_aliases.py::test_aliases_attribute_default_and_tuple",
+            "tests/test_feature_group_command_aliases.py::test_decorator_passes_aliases",
+            "tests/test_feature_group_command_aliases.py::test_duplicate_alias_of_existing_alias_raises",
+            "tests/test_feature_group_command_aliases.py::test_duplicate_alias_of_existing_name_raises",
+            "tests/test_feature_group_command_aliases.py::test_duplicate_name_equal_to_existing_alias_raises",
+            "tests/test_feature_group_command_aliases.py::test_get_command_returns_same_object",
+            "tests/test_feature_group_command_aliases.py::test_help_lists_aliases_in_parentheses",
+            "tests/test_feature_group_command_aliases.py::test_hidden_command_aliases_not_in_help",
+            "tests/test_feature_group_command_aliases.py::test_invoke_by_primary_name_or_alias[del]",
+            "tests/test_feature_group_command_aliases.py::test_invoke_by_primary_name_or_alias[remove]",
+            "tests/test_feature_group_command_aliases.py::test_invoke_by_primary_name_or_alias[rm]",
+            "tests/test_feature_group_command_aliases.py::test_list_commands_only_primary_names",
+            "tests/test_feature_group_command_aliases.py::test_repeated_names_within_one_command_raise",
+            "tests/test_feature_group_command_aliases.py::test_replacing_same_name_is_still_allowed",
+            "tests/test_feature_group_command_aliases.py::test_shell_completion_hides_hidden_aliases",
+            "tests/test_feature_group_command_aliases.py::test_shell_completion_offers_aliases",
+            "tests/test_feature_group_command_aliases.py::test_unknown_command_suggests_alias",
+            "tests/test_feature_group_command_aliases.py::test_usage_uses_alias_as_info_name"
+          ]
+        },
+        "pass_to_pass": {
+          "total": 2434,
+          "passed": 2434,
+          "failing": []
+        }
+      },
+      "output_tail": "  1/1 Mean: 0.000 \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 0:00:22 0:00:00\nadhoc \u2022 nop\n\u250f\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2513\n\u2503 Trials \u2503 Exceptions \u2503  Mean \u2503\n\u2521\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2529\n\u2502      1 \u2502          0 \u2502 0.000 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\n\u250f\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2513\n\u2503 Reward \u2503 Count \u2503\n\u2521\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2529\n\u2502 0.0    \u2502     1 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\nJob Info\nTotal runtime: 22s\nResults written to \n/home/user/innodata-task-factory/runs/click-8.5.1/harbor-jobs/group-command-alia\nses/2026-12-02__18-34-03/result.json\nInspect results by running `harbor view \n/home/user/innodata-task-factory/runs/click-8.5.1/harbor-jobs/group-command-alia\nses`\nShare results by running `harbor upload \n/home/user/innodata-task-factory/runs/click-8.5.1/harbor-jobs/group-command-alia\nses/2026-12-02__18-34-03`\n\n"
+    },
+    "oracle": {
+      "agent": "oracle",
+      "command": "/tmp/claude-0/-home-user/1833bdff-8384-5c51-87f2-928c999bb85b/scratchpad/venv-harbor/bin/harbor run -p /home/user/innodata-task-factory/runs/click-8.5.1/tasks/group-command-aliases -a oracle -k 1 -o /home/user/innodata-task-factory/runs/click-8.5.1/harbor-jobs/group-command-aliases --no-delete -y",
+      "exit_code": 0,
+      "reward": 1.0,
+      "seconds": 27.0,
+      "job_dir": "/home/user/innodata-task-factory/runs/click-8.5.1/harbor-jobs/group-command-aliases/2026-12-02__18-34-31",
+      "grading": {
+        "reward": 1.0,
+        "fail_to_pass": {
+          "total": 19,
+          "passed": 19,
+          "failing": []
+        },
+        "pass_to_pass": {
+          "total": 2434,
+          "passed": 2434,
+          "failing": []
+        }
+      },
+      "output_tail": "  1/1 Mean: 1.000 \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 0:00:22 0:00:00\nadhoc \u2022 oracle\n\u250f\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2513\n\u2503 Trials \u2503 Exceptions \u2503  Mean \u2503\n\u2521\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2529\n\u2502      1 \u2502          0 \u2502 1.000 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\n\u250f\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2513\n\u2503 Reward \u2503 Count \u2503\n\u2521\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2529\n\u2502 1.0    \u2502     1 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\nJob Info\nTotal runtime: 22s\nResults written to \n/home/user/innodata-task-factory/runs/click-8.5.1/harbor-jobs/group-command-alia\nses/2026-12-02__18-34-31/result.json\nInspect results by running `harbor view \n/home/user/innodata-task-factory/runs/click-8.5.1/harbor-jobs/group-command-alia\nses`\nShare results by running `harbor upload \n/home/user/innodata-task-factory/runs/click-8.5.1/harbor-jobs/group-command-alia\nses/2026-12-02__18-34-31`\n\n"
+    }
+  },
+  "lint": {
+    "findings": [],
+    "ignored": [
+      "shared-verifier"
+    ]
+  },
+  "seconds": 222.8,
+  "task_dir": "/home/user/innodata-task-factory/runs/click-8.5.1/tasks/group-command-aliases"
+}

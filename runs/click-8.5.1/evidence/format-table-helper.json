@@ -1,0 +1,137 @@
+{
+  "slug": "format-table-helper",
+  "accepted": true,
+  "reason": "",
+  "idea": {
+    "slug": "format-table-helper",
+    "title": "Add click.format_table to render rows as an aligned plain-text table",
+    "category": "output-and-formatting",
+    "primary_file": "src/click/formatting.py",
+    "area": "formatting.py helpers and public exports",
+    "summary": "A new function `click.format_table(rows, headers=None, align=None, sep='  ')` returns a string with columns padded to equal width (ANSI-aware), optionally with a header row and dashed separator line.",
+    "behaviours": [
+      "`click.format_table(rows, headers=None, align=None, sep=\"  \")` is exported from `click`; `rows` is an iterable of sequences; every cell is converted with `str()`. It returns a string (does not print) with lines joined by \"\\n\" and no trailing newline.",
+      "Each column's width is the maximum display length of its cells (including the header), where display length ignores ANSI escape sequences (as `click.unstyle` would strip them).",
+      "Cells are left-aligned by default and padded with spaces; columns are joined with `sep`. Trailing whitespace at the end of each line is stripped.",
+      "When `headers` is given, the first line is the headers, the second line is dashes for each column of that column's width joined by `sep`, then the rows. E.g. headers ('Name','Size'), rows [('a','10'),('bbb','2')] produce \"Name  Size\\n----  ----\\na     10\\nbbb   2\".",
+      "`align` is an optional sequence of 'left', 'right' or 'center' per column; 'right' pads on the left; 'center' uses `str.center` semantics. Any other value raises `ValueError(\"Invalid alignment {value!r}, expected 'left', 'right' or 'center'.\")`.",
+      "Rows shorter than the widest row are padded with empty cells; if `align` is shorter than the number of columns, missing columns are left-aligned.",
+      "An empty `rows` with no headers returns \"\"; with headers it returns just the header line and dash line."
+    ],
+    "user_story": "As a CLI author listing resources I want a simple built-in way to print aligned columns, without pulling in a third-party table library.",
+    "checked_not_present": "Grepped src/click for 'table' (case-insensitive) and read formatting.py exports: only HelpFormatter.write_dl/measure_table for two-column help definition lists, no public table rendering.",
+    "difficulty": "medium"
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "reverted": [],
+      "fail_to_pass": 19,
+      "mutation_score": 0.933,
+      "review_issues": 0
+    }
+  ],
+  "fail_to_pass": 19,
+  "pass_to_pass": 2434,
+  "mutation": {
+    "total": 30,
+    "killed": 28,
+    "score": 0.933,
+    "survived": [
+      {
+        "file": "src/click/formatting.py",
+        "line": 121,
+        "operator": "change-constant",
+        "original": "left = (\"x\" * length).center(width).index(\"x\") if length else pad // 2",
+        "mutated": "left = (\"x\" * length).center(width).index(\"x\") if length else pad // 3"
+      },
+      {
+        "file": "src/click/formatting.py",
+        "line": 174,
+        "operator": "change-constant",
+        "original": "widths = [0] * col_count",
+        "mutated": "widths = [1] * col_count"
+      }
+    ],
+    "invalid": 0
+  },
+  "review": {
+    "issues": [],
+    "summary": "I worked through every test by hand against the requirement and found no issues. The column widths, padding, ANSI-aware measuring, centring (including the styled-cell case), trailing-whitespace removal, short rows and headers, alignment validation (message format, None repr, entries beyond the column count), empty input, generator input, and the CLI-wrapped output all follow from the stated rules."
+  },
+  "harbor": {
+    "passed": true,
+    "nop": {
+      "agent": "nop",
+      "command": "/tmp/claude-0/-home-user/1833bdff-8384-5c51-87f2-928c999bb85b/scratchpad/venv-harbor/bin/harbor run -p /home/user/innodata-task-factory/runs/click-8.5.1/tasks/format-table-helper -a nop -k 1 -o /home/user/innodata-task-factory/runs/click-8.5.1/harbor-jobs/format-table-helper --no-delete -y",
+      "exit_code": 0,
+      "reward": 0.0,
+      "seconds": 27.8,
+      "job_dir": "/home/user/innodata-task-factory/runs/click-8.5.1/harbor-jobs/format-table-helper/2026-12-02__18-36-46",
+      "grading": {
+        "reward": 0.0,
+        "fail_to_pass": {
+          "total": 19,
+          "passed": 0,
+          "failing": [
+            "tests/test_feature_format_table_helper.py::test_ansi_sequences_ignored_when_measuring",
+            "tests/test_feature_format_table_helper.py::test_center_alignment_matches_str_center",
+            "tests/test_feature_format_table_helper.py::test_center_alignment_with_ansi_cell",
+            "tests/test_feature_format_table_helper.py::test_column_width_includes_header",
+            "tests/test_feature_format_table_helper.py::test_custom_separator_through_cli",
+            "tests/test_feature_format_table_helper.py::test_empty_rows",
+            "tests/test_feature_format_table_helper.py::test_exported_and_returns_string_without_printing",
+            "tests/test_feature_format_table_helper.py::test_headers_example_through_cli",
+            "tests/test_feature_format_table_helper.py::test_headers_shorter_or_longer_than_rows",
+            "tests/test_feature_format_table_helper.py::test_invalid_alignment_beyond_columns_raises_and_extra_ignored",
+            "tests/test_feature_format_table_helper.py::test_invalid_alignment_raises[align0-'up']",
+            "tests/test_feature_format_table_helper.py::test_invalid_alignment_raises[align1-'Right']",
+            "tests/test_feature_format_table_helper.py::test_invalid_alignment_raises[align2-None]",
+            "tests/test_feature_format_table_helper.py::test_invalid_alignment_reported_from_command",
+            "tests/test_feature_format_table_helper.py::test_no_trailing_newline_and_cells_converted_with_str",
+            "tests/test_feature_format_table_helper.py::test_right_alignment_applies_to_header",
+            "tests/test_feature_format_table_helper.py::test_rows_may_be_a_generator",
+            "tests/test_feature_format_table_helper.py::test_short_rows_padded_and_missing_align_is_left",
+            "tests/test_feature_format_table_helper.py::test_trailing_whitespace_stripped_on_every_line"
+          ]
+        },
+        "pass_to_pass": {
+          "total": 2434,
+          "passed": 2434,
+          "failing": []
+        }
+      },
+      "output_tail": "  1/1 Mean: 0.000 \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 0:00:22 0:00:00\nadhoc \u2022 nop\n\u250f\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2513\n\u2503 Trials \u2503 Exceptions \u2503  Mean \u2503\n\u2521\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2529\n\u2502      1 \u2502          0 \u2502 0.000 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\n\u250f\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2513\n\u2503 Reward \u2503 Count \u2503\n\u2521\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2529\n\u2502 0.0    \u2502     1 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\nJob Info\nTotal runtime: 22s\nResults written to \n/home/user/innodata-task-factory/runs/click-8.5.1/harbor-jobs/format-table-helpe\nr/2026-12-02__18-36-46/result.json\nInspect results by running `harbor view \n/home/user/innodata-task-factory/runs/click-8.5.1/harbor-jobs/format-table-helpe\nr`\nShare results by running `harbor upload \n/home/user/innodata-task-factory/runs/click-8.5.1/harbor-jobs/format-table-helpe\nr/2026-12-02__18-36-46`\n\n"
+    },
+    "oracle": {
+      "agent": "oracle",
+      "command": "/tmp/claude-0/-home-user/1833bdff-8384-5c51-87f2-928c999bb85b/scratchpad/venv-harbor/bin/harbor run -p /home/user/innodata-task-factory/runs/click-8.5.1/tasks/format-table-helper -a oracle -k 1 -o /home/user/innodata-task-factory/runs/click-8.5.1/harbor-jobs/format-table-helper --no-delete -y",
+      "exit_code": 0,
+      "reward": 1.0,
+      "seconds": 28.3,
+      "job_dir": "/home/user/innodata-task-factory/runs/click-8.5.1/harbor-jobs/format-table-helper/2026-12-02__18-37-14",
+      "grading": {
+        "reward": 1.0,
+        "fail_to_pass": {
+          "total": 19,
+          "passed": 19,
+          "failing": []
+        },
+        "pass_to_pass": {
+          "total": 2434,
+          "passed": 2434,
+          "failing": []
+        }
+      },
+      "output_tail": "  1/1 Mean: 1.000 \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 0:00:23 0:00:00\nadhoc \u2022 oracle\n\u250f\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2513\n\u2503 Trials \u2503 Exceptions \u2503  Mean \u2503\n\u2521\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2529\n\u2502      1 \u2502          0 \u2502 1.000 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\n\u250f\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2513\n\u2503 Reward \u2503 Count \u2503\n\u2521\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2529\n\u2502 1.0    \u2502     1 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\nJob Info\nTotal runtime: 23s\nResults written to \n/home/user/innodata-task-factory/runs/click-8.5.1/harbor-jobs/format-table-helpe\nr/2026-12-02__18-37-14/result.json\nInspect results by running `harbor view \n/home/user/innodata-task-factory/runs/click-8.5.1/harbor-jobs/format-table-helpe\nr`\nShare results by running `harbor upload \n/home/user/innodata-task-factory/runs/click-8.5.1/harbor-jobs/format-table-helpe\nr/2026-12-02__18-37-14`\n\n"
+    }
+  },
+  "lint": {
+    "findings": [],
+    "ignored": [
+      "shared-verifier"
+    ]
+  },
+  "seconds": 201.4,
+  "task_dir": "/home/user/innodata-task-factory/runs/click-8.5.1/tasks/format-table-helper"
+}
