@@ -26,7 +26,7 @@ Starting repository: [`pallets/click`](https://github.com/pallets/click) at rele
 
 ## Requirements
 
-- Docker (running), Git, Python 3.11 or later
+- Docker (running), Git, Python 3.12 or later (Harbor 0.25 requires 3.12)
 - Harbor 0.25.x (`pip install "harbor==0.25.*"`, installed with this package)
 - [Claude Code](https://docs.claude.com/en/docs/claude-code) on `PATH`, logged in, or
   `ANTHROPIC_API_KEY` set. Optional: `TASKFACTORY_MODEL` to pick the model,

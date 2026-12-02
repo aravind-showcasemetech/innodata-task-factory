@@ -2,7 +2,7 @@
 name = "innodata-task-factory"
 version = "0.1.0"
 description = "Generates validated feature-development tasks for Harbor from a starting repository."
-requires-python = ">=3.11"
+requires-python = ">=3.12"  # Harbor 0.25 needs 3.12
 dependencies = [
     "harbor==0.25.*",
 ]
@@ -26,3 +26,7 @@ line-length = 100
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B"]
 ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
