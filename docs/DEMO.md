@@ -1,123 +1,185 @@
-# Walkthrough video: recording guide (Windows, about 6 minutes)
+# Walkthrough video: final recording script (Windows, about 6 minutes)
 
-## Before you record (15 minutes)
+## Setup, once before recording
 
-1. Open **Docker Desktop** and wait for "Engine running".
-2. Open **Windows Terminal** (PowerShell) in the project folder, then:
+1. Docker Desktop open, showing "Engine running".
+2. Windows Terminal (PowerShell) in the project folder:
    ```powershell
    .venv\Scripts\Activate.ps1
-   git pull
+   Remove-Item -Recurse -Force jobs -ErrorAction SilentlyContinue
    ```
-3. Warm up once, so nothing downloads on camera (about 2 minutes):
-   ```powershell
-   python scripts\dry_run.py --repo-path ..\click --out runs\warmup
-   ```
-4. Open the project in **VS Code** (`code .`). Markdown files look best in preview (`Ctrl+Shift+V`).
-5. Make text big: terminal and VS Code at about 150% (`Ctrl` + `+`). Turn on Windows "Do not
-   disturb" so no notifications pop up. Close email, chat and anything personal.
-6. Run `cls` in the terminal before each scene.
+3. VS Code open on the project (`code .`). Markdown preview: `Ctrl+Shift+V`.
+4. Browser tab open on the GitHub repo page.
+5. Zoom terminal and VS Code to about 150% (`Ctrl` + `+`). Windows "Do not disturb" on. Email and
+   chat closed.
+6. Recorder: Clipchamp → Record & create → Screen. Record each scene as its own clip. Before each
+   terminal scene, type `cls`.
 
-**Recording tool:** Clipchamp (built into Windows 11): *Record & create* → *Screen*, or OBS
-Studio. Record **each scene as its own clip**; retakes are easy and you can cut the waiting.
-Join the clips, export at 1080p, upload to YouTube as **Unlisted** (or Google Drive with "Anyone
-with the link can view") and put the link in the submission.
+## Scene 1: Introduction (20 s)
 
-## Scene 1: Who and what (20 s)
+**Screen:** the GitHub repo page, README at the top.
 
-**Show:** the GitHub repo page (README at the top).
-
-**Say:** "Hi, I'm Aravind Nethi. This is my Track 1 entry for the Innodata AI Hackathon: a Coding
-Task Factory. It reads a real repository, pallets/click at release 8.5.1, and automatically
-produces feature-development tasks in Harbor's format, each one checked before it is kept."
+**Say:**
+> Hi, I'm Aravind Nethi. This is my entry for Track 1 of the Innodata AI Hackathon: the Coding
+> Task Factory.
+>
+> It takes a real open-source project, pallets/click at release 8.5.1, and automatically creates
+> new feature tasks for testing AI coding systems. Each task is in Harbor's format, and every task
+> is checked before it's kept.
 
 ## Scene 2: How it works (45 s)
 
-**Show:** `docs/TECHNICAL.md`, section 1 (the diagram and the stage table). Scroll slowly.
+**Screen:** VS Code, `docs/TECHNICAL.md` in preview, section 1 (the diagram and the stage table).
+Scroll slowly while you talk.
 
-**Say:** "An AI proposes feature ideas from the code. Ideas already done upstream are dropped,
-and five are picked so they differ in kind and in which file they change. A coding agent writes
-the requirement, the reference code and the tests. Then everything is checked by code, not by the
-AI: in Docker, the new tests must fail without the solution and pass with it, and all 2,434
-existing click tests must still pass. Mutation testing breaks the solution on purpose to prove the
-tests catch it. A separate review checks the requirement explains everything the tests check. If
-anything fails, the agent gets the exact error and repairs it. Finally, Harbor must give 0 without
-the solution and 1 with it."
+**Say:**
+> Here's how the pipeline works.
+>
+> First, an AI reads the click code and proposes twelve feature ideas. Any idea that already
+> exists upstream is dropped. Then five ideas are picked so that each one is a different kind of
+> change, in a different part of the code.
+>
+> For each idea, a coding agent writes three things: the requirement, the reference solution, and
+> the tests.
+>
+> Then the important part: everything is checked by code, not by the AI. Inside Docker, the new
+> tests must fail without the solution and pass with it, and all 2,434 of click's existing tests
+> must still pass. Mutation testing breaks the solution on purpose, to prove the tests actually
+> catch mistakes. And a separate review checks that the requirement clearly explains everything
+> the tests check.
+>
+> If any check fails, the agent gets the exact error and fixes it. Nothing is fixed by hand.
+> Finally, Harbor must score zero without the solution and one with it.
 
-## Scene 3: The pipeline running, live (60 to 90 s, cut the waiting)
+## Scene 3: The pipeline running live (about 60 s)
 
-**Run:**
+**Screen:** terminal. Run (use a new folder name for each retake: `runs\demo2`, `runs\demo3`):
 ```powershell
 python scripts\dry_run.py --repo-path ..\click --out runs\demo
 ```
 
-**Say while it runs:** "This is the whole pipeline running live. To keep the video short, a
-stand-in replays one hand-written task instead of calling the AI, but every check is real: the
-Docker environment, the 2,434 existing tests, the test lists, mutation testing, and Harbor."
+**Say, right after pressing Enter:**
+> Now let's see it run live. To keep this video short, a stand-in replays one hand-written task
+> instead of calling the AI. But every check you see is real.
 
-**Point at:** "2434 existing tests pass at base", then the last line `accepted 1/1`.
+**When "2434 existing tests pass at base" appears:**
+> It has built the Docker environment, and all 2,434 existing click tests pass at the starting
+> commit.
+
+**While it keeps running:**
+> Now it's working out which tests must flip from fail to pass, running mutation testing, and
+> running Harbor.
+
+**When "accepted 1/1" appears:**
+> And the task is accepted.
 
 ## Scene 4: The real AI run (60 s)
 
-**Show:** `runs/click-8.5.1/report.md` in preview.
+**Screen:** VS Code, `runs/click-8.5.1/report.md` in preview, the Tasks table.
 
-**Say:** "This is the real run with the AI. Five of five tasks accepted: a Duration parameter
-type, conflicting options, command aliases, a table formatter, and a retry limit for prompts.
-Five different kinds of change across four files. Every task scores 0 without the solution and 1
-with it in Harbor, and the tests catch 93 to 100 percent of the broken versions. The whole run took
-about ten minutes and three and a half dollars."
+**Say:**
+> This is the real run with the AI.
+>
+> Five out of five tasks were accepted: a Duration type for time values like "1h30m", options
+> that can't be used together, command aliases, a table formatter, and a limit on wrong answers
+> to a prompt.
+>
+> That's five different kinds of change across four different files. Every task scores zero
+> without the solution and one with it. And the tests catch 93 to 100 percent of the deliberately
+> broken versions.
+>
+> The whole run took about ten minutes and cost about three and a half dollars.
 
-**Then show:** `runs/click-8.5.1/ideas.json`, collapsed in VS Code, briefly: "It proposed twelve
-ideas and kept a spare in case a task failed."
+**Screen:** open `runs/click-8.5.1/ideas.json` for a few seconds.
+
+**Say:**
+> The AI proposed twelve ideas, and the pipeline kept a spare in case a task failed.
 
 ## Scene 5: One task up close (60 s)
 
-**Show** these files in `runs/click-8.5.1/tasks/prompt-max-attempts/`, one after another:
+**Screen:** VS Code, folder `runs/click-8.5.1/tasks/prompt-max-attempts`. Open each file as you
+mention it.
 
-1. `instruction.md` (preview): "This is all the AI being tested sees: the requirement, with exact
-   messages, edge cases and an example."
-2. `solution/solution.patch`: "The reference solution: code, changelog and docs."
-3. `tests/test_feature_prompt_max_attempts.py`: "Seventeen tests through click's own test runner."
-4. `tests/fail_to_pass.json` and `task.toml`: "The feature tests that must flip from fail to pass,
-   and the metadata with the full forty-character base commit and the license."
+**Say:**
+> Let's look at one task: the prompt retry limit.
 
-## Scene 6: Harbor, live (90 s, cut the waiting)
+**Open `instruction.md` (preview):**
+> This requirement is the only thing the AI being tested gets to see. It spells out the exact
+> error messages, the edge cases, and an example.
 
-**Run:**
+**Open `solution/solution.patch`:**
+> This is the reference solution: the code change, plus the changelog and docs.
+
+**Open `tests/test_feature_prompt_max_attempts.py`:**
+> These are the seventeen tests, written with click's own test tools.
+
+**Open `tests/fail_to_pass.json`, then `task.toml`:**
+> This file lists the tests that must go from failing to passing. And task.toml records the full
+> forty-character starting commit and the license.
+
+## Scene 6: Harbor, live (about 90 s; cut the waiting)
+
+**Screen:** terminal. Run:
 ```powershell
 harbor run -p runs\click-8.5.1\tasks\prompt-max-attempts -a nop -k 1 -o jobs --no-delete -y
 ```
-**Point at** `Mean: 0.000` and `Reward 0.0`. **Say:** "Without the solution: zero."
+
+**Say, after pressing Enter:**
+> Now let's check this task with Harbor, the same way the judges will. First, without the
+> solution...
+
+**When it finishes, point at `Mean: 0.000`:**
+> ...the score is zero. The new feature doesn't exist yet, so its tests fail.
 
 **Run:**
 ```powershell
 harbor run -p runs\click-8.5.1\tasks\prompt-max-attempts -a oracle -k 1 -o jobs --no-delete -y
 ```
-**Point at** `Mean: 1.000` and `Reward 1.0`. **Say:** "With the reference solution: one."
+
+**Say:**
+> Now with the reference solution...
+
+**When it finishes, point at `Mean: 1.000`:**
+> ...the score is one.
 
 **Run:**
 ```powershell
 Get-ChildItem jobs -Recurse -Filter grading.json | Sort-Object LastWriteTime | Select-Object -Last 1 | Get-Content
 ```
-**Say:** "All 17 feature tests passed and all 2,434 existing tests still pass."
+
+**Point at the two totals and say:**
+> And here are the details: all seventeen feature tests passed, and all 2,434 existing tests
+> still pass.
 
 ## Scene 7: Evidence and repeatability (40 s)
 
-**Show:** `runs/click-8.5.1/evidence/prompt-max-attempts.json`, the `mutation` part: "18 of 19
-broken versions were caught. The one left only changes an error message the requirement never
-fixes."
+**Screen:** VS Code, `runs/click-8.5.1/evidence/prompt-max-attempts.json`. Scroll to `"mutation"`.
 
-**Then show:** `runs/click-8.5.1/revalidation/revalidation.json`: "I re-ran every check from
-scratch with no AI at all. The test lists came out identical and Harbor gave the same scores."
+**Say:**
+> Every task comes with evidence. Here, eighteen out of nineteen broken versions of the solution
+> were caught. The one that got through only changes an error message the requirement never
+> specifies.
 
-**Then run:**
-```powershell
-pytest tests
-```
-"And the pipeline's own unit tests pass."
+**Open `runs/click-8.5.1/revalidation/revalidation.json`:**
+> I also re-ran every check from scratch, without the AI. The test lists came out exactly the
+> same, and Harbor gave the same scores.
 
-## Scene 8: Close (15 s)
+**Terminal, run `pytest tests`:**
+> And the pipeline's own unit tests all pass.
 
-**Show:** the README section "Models and tools".
+## Scene 8: Closing (15 s)
 
-**Say:** "Models and tools: Claude Code for ideas, writing and review; Harbor 0.25; Docker; and
-pytest. The code, all five tasks and the full evidence are in the repository. Thank you."
+**Screen:** the GitHub repo page, scrolled to "Models and tools" in the README.
+
+**Say:**
+> To sum up: the tools are Claude Code for ideas, writing and review; Harbor 0.25 for scoring;
+> Docker; and pytest.
+>
+> The code, all five tasks, and the full evidence are in the repository. Thank you for watching.
+
+## After recording
+
+1. Clipchamp: put the 8 clips in order, trim the waiting in scenes 3 and 6.
+2. Export at 1080p.
+3. Upload to YouTube as **Unlisted** (or Google Drive, "Anyone with the link can view").
+4. Paste the link into the submission.
