@@ -7,3 +7,7 @@ __pycache__/
 runs/*/work/
 runs/*/revalidation/.work/
 .env
+
+# Local check output (the sample run keeps its own under runs/)
+/harbor-jobs/
+/jobs/
