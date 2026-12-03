@@ -11,3 +11,6 @@ runs/*/revalidation/.work/
 # Local check output (the sample run keeps its own under runs/)
 /harbor-jobs/
 /jobs/
+/runs/warmup/
+/runs/demo/
+/runs/dry-run/
