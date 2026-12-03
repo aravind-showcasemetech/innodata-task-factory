@@ -1,0 +1,7 @@
+pytest exit code: 1
+FAILED tests/test_feature_prompt_max_attempts.py::test_none_is_unlimited_by_default
+FAILED tests/test_feature_prompt_max_attempts.py::test_option_prompt_max_attempts_aborts
+FAILED tests/test_feature_prompt_max_attempts.py::test_option_prompt_max_attempts_valid_last_answer
+FAILED tests/test_feature_prompt_max_attempts.py::test_option_attribute_and_default
+17 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 8.04s
+reward=0.0 feature=0/17 regression=2434/2434

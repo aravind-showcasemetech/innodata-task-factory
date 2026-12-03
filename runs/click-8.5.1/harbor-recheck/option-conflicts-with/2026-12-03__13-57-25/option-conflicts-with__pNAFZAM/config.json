@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "runs/click-8.5.1/tasks/option-conflicts-with"
+    },
+    "trial_name": "option-conflicts-with__pNAFZAM",
+    "trials_dir": "runs/click-8.5.1/harbor-recheck/option-conflicts-with/2026-12-03__13-57-25",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "890ac12f-f59e-4f2d-b47a-058b0c98b262"
+}

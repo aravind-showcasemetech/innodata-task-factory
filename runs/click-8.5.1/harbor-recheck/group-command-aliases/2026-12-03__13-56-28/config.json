@@ -1,0 +1,12 @@
+{
+    "jobs_dir": "runs/click-8.5.1/harbor-recheck/group-command-aliases",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "runs/click-8.5.1/tasks/group-command-aliases"
+        }
+    ]
+}

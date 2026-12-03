@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "runs/click-8.5.1/tasks/prompt-max-attempts"
+    },
+    "trial_name": "prompt-max-attempts__gPBWsXs",
+    "trials_dir": "runs/click-8.5.1/harbor-recheck/prompt-max-attempts/2026-12-03__13-58-22",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "5012e3ed-c51a-4cc3-84f8-808b2f600871"
+}

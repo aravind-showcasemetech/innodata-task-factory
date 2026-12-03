@@ -66,6 +66,13 @@ grading, `test.sh` first restores the repository's own `tests/` folder (includin
 to the base commit (tagged `task-base` in the image), then copies the feature tests over any file
 of the same name. Tests are uploaded by Harbor only after the solver finishes.
 
+**Windows hosts.** On a Windows host, Harbor converts CRLF line endings back to LF after
+uploading, but only in `.sh` and `.py` files, so a patch checked out with CRLF endings would make
+the oracle fail (nop 0.0, oracle 0.0). `.gitattributes` keeps every file LF on checkout, and
+`solve.sh` also strips carriage returns before `git apply`. Tested by giving a task's patch CRLF
+endings: the old `solve.sh` scored oracle 0.0, the new one 1.0; all 5 tasks were then re-checked
+(`runs/click-8.5.1/harbor-recheck/`).
+
 **History not visible.** The image fetches only the base commit (`git fetch --depth 1`), so the
 solver cannot read later upstream commits.
 

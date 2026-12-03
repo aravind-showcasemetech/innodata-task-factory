@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "runs/click-8.5.1/tasks/format-table-helper"
+    },
+    "trial_name": "format-table-helper__Uj3vVsS",
+    "trials_dir": "runs/click-8.5.1/harbor-recheck/format-table-helper/2026-12-03__13-55-29",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "4381cbce-dd25-4289-a922-773de6005999"
+}

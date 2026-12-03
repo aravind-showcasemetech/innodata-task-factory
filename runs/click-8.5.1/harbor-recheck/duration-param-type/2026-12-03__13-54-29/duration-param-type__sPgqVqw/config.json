@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "runs/click-8.5.1/tasks/duration-param-type"
+    },
+    "trial_name": "duration-param-type__sPgqVqw",
+    "trials_dir": "runs/click-8.5.1/harbor-recheck/duration-param-type/2026-12-03__13-54-29",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "6006a9ee-6eff-4f05-b69e-35af041d34ec"
+}

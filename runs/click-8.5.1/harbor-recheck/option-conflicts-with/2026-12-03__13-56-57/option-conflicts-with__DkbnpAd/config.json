@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "runs/click-8.5.1/tasks/option-conflicts-with"
+    },
+    "trial_name": "option-conflicts-with__DkbnpAd",
+    "trials_dir": "runs/click-8.5.1/harbor-recheck/option-conflicts-with/2026-12-03__13-56-57",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "64212d7e-5ad4-4dc1-b7fe-64123700f5e5"
+}

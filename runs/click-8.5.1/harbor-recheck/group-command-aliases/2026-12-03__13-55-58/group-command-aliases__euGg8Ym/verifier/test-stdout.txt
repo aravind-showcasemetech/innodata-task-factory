@@ -1,0 +1,7 @@
+pytest exit code: 1
+FAILED tests/test_feature_group_command_aliases.py::test_shell_completion_offers_aliases
+FAILED tests/test_feature_group_command_aliases.py::test_shell_completion_hides_hidden_aliases
+FAILED tests/test_feature_group_command_aliases.py::test_unknown_command_suggests_alias
+FAILED tests/test_feature_group_command_aliases.py::test_alias_in_chained_group
+19 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 8.96s
+reward=0.0 feature=0/19 regression=2434/2434
