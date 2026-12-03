@@ -14,3 +14,6 @@ runs/*/revalidation/.work/
 /runs/warmup/
 /runs/demo/
 /runs/dry-run/
+# AI solve test: Harbor job folders and scratch workspaces (verifier logs are kept)
+runs/*/ai-solve/harbor-jobs/
+runs/*/ai-solve/work/

@@ -39,6 +39,18 @@ def main(argv: list[str] | None = None) -> int:
     check.add_argument("task_dirs", type=Path, nargs="+")
     check.add_argument("--out", type=Path, default=Path("harbor-jobs"))
 
+    solve = sub.add_parser("solve", help="AI solve test: an agent solves tasks from their "
+                           "instruction alone; Harbor grades its patch")
+    solve.add_argument("task_dirs", type=Path, nargs="+")
+    solve.add_argument("--repo-path", type=Path, required=True)
+    solve.add_argument("--profile", default="click")
+    solve.add_argument("--model", action="append", default=None,
+                       help="Claude Code model to solve with (repeatable; 'default' = "
+                       "Claude Code's default)")
+    solve.add_argument("--attempts", type=int, default=1)
+    solve.add_argument("--jobs", type=int, default=3)
+    solve.add_argument("--out", type=Path, default=Path("ai-solve"))
+
     seed = sub.add_parser("seed", help="package a hand-written candidate folder as a task")
     seed.add_argument("candidate", type=Path)
     seed.add_argument("--repo-path", type=Path, required=True)
@@ -82,6 +94,18 @@ def main(argv: list[str] | None = None) -> int:
                               "nop": result["nop"]["reward"],
                               "oracle": result["oracle"]["reward"]}))
         return 0 if all_ok else 1
+
+    if args.command == "solve":
+        from .solve import run_solve
+
+        models = [None if m == "default" else m for m in (args.model or ["default"])]
+        out = args.out.resolve()
+        out.mkdir(parents=True, exist_ok=True)
+        logging.getLogger().addHandler(_file_handler(out / "solve.log"))
+        results = run_solve([t.resolve() for t in args.task_dirs], args.repo_path.resolve(),
+                            get_profile(args.profile), models, args.attempts, out, args.jobs)
+        print((out / "solve-report.md").read_text(encoding="utf-8"))
+        return 0 if all(r.get("reward") is not None for r in results) else 1
 
     if args.command == "seed":
         from .seed import package_candidate

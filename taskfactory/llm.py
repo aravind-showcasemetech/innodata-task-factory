@@ -58,10 +58,15 @@ class ClaudeCode:
             )
 
     def _run(self, stage: str, prompt: str, cwd: Path, tools: list[str], timeout: int,
-             schema: dict | None = None, system: str | None = None) -> dict:
+             schema: dict | None = None, system: str | None = None,
+             transcript: Path | None = None) -> dict:
+        """transcript: also save every event of the session (tool calls included) as JSON
+        lines, for auditing what the model did."""
         # The full path also finds claude.cmd on Windows, which a bare name does not.
         binary = shutil.which(self.binary) or self.binary
-        cmd = [binary, "-p", "--output-format", "json", "--no-session-persistence",
+        output = ["--output-format", "stream-json", "--verbose"] if transcript else \
+            ["--output-format", "json"]
+        cmd = [binary, "-p", *output, "--no-session-persistence",
                "--strict-mcp-config", "--permission-mode", "dontAsk",
                "--tools", ",".join(tools)]
         if tools:
@@ -86,8 +91,14 @@ class ClaudeCode:
             raise ModelError(f"{stage}: Claude Code timed out after {timeout}s") from exc
         seconds = round(time.monotonic() - started, 1)
         try:
-            out = json.loads(proc.stdout)
-        except ValueError as exc:
+            if transcript:
+                transcript.parent.mkdir(parents=True, exist_ok=True)
+                transcript.write_text(proc.stdout, encoding="utf-8", newline="\n")
+                events = [json.loads(line) for line in proc.stdout.splitlines() if line.strip()]
+                out = next(e for e in reversed(events) if e.get("type") == "result")
+            else:
+                out = json.loads(proc.stdout)
+        except (ValueError, StopIteration) as exc:
             self.calls.append(CallRecord(stage, seconds, None, None, False))
             raise ModelError(f"{stage}: Claude Code returned no JSON (exit {proc.returncode}): "
                              f"{(proc.stderr or proc.stdout)[-1500:]}") from exc
@@ -111,8 +122,9 @@ class ClaudeCode:
         return parse_json_text(str(out.get("result", "")))
 
     def run_agent(self, stage: str, prompt: str, cwd: Path, timeout: int = 2400,
-                  system: str | None = None) -> str:
-        out = self._run(stage, prompt, cwd, EDIT_TOOLS, timeout, system=system)
+                  system: str | None = None, transcript: Path | None = None) -> str:
+        out = self._run(stage, prompt, cwd, EDIT_TOOLS, timeout, system=system,
+                        transcript=transcript)
         return str(out.get("result", ""))
 
     def usage(self) -> dict:

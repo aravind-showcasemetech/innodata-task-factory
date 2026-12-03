@@ -174,7 +174,9 @@ def test_every_file_and_subprocess_call_states_its_encoding():
             name = getattr(node.func, "attr", getattr(node.func, "id", ""))
             keys = {k.arg for k in node.keywords}
             where = f"{path.name}:{node.lineno} {name}"
-            if name in ("read_text", "NamedTemporaryFile", "open") and "encoding" not in keys:
+            builtin_open = isinstance(node.func, ast.Name) and node.func.id == "open"
+            if (name in ("read_text", "NamedTemporaryFile") or builtin_open) \
+                    and "encoding" not in keys:
                 problems.append(where)
             if name == "write_text" and not {"encoding", "newline"} <= keys:
                 problems.append(where)
