@@ -158,3 +158,27 @@ def test_agent_test_command_uses_forward_slashes_and_quotes():
     cmd = pytest_command(CLICK)
     assert cmd.startswith('PYTHONPATH=src "') and cmd.endswith('" -m pytest')
     assert "\\" not in cmd
+
+
+def test_every_file_and_subprocess_call_states_its_encoding():
+    """On Windows the default encoding is the ANSI code page (cp1252) and text writes use CRLF;
+    both break patches and click's UTF-8 sources. Every call must say UTF-8 (and LF on write)."""
+    import ast
+
+    root = Path(__file__).resolve().parent.parent
+    problems = []
+    for path in [*root.glob("taskfactory/*.py"), *root.glob("scripts/*.py")]:
+        for node in ast.walk(ast.parse(path.read_text(encoding="utf-8"))):
+            if not isinstance(node, ast.Call):
+                continue
+            name = getattr(node.func, "attr", getattr(node.func, "id", ""))
+            keys = {k.arg for k in node.keywords}
+            where = f"{path.name}:{node.lineno} {name}"
+            if name in ("read_text", "NamedTemporaryFile", "open") and "encoding" not in keys:
+                problems.append(where)
+            if name == "write_text" and not {"encoding", "newline"} <= keys:
+                problems.append(where)
+            if name == "run" and any(k.arg == "text" for k in node.keywords) \
+                    and "encoding" not in keys:
+                problems.append(where)
+    assert problems == []

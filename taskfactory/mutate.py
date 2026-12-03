@@ -123,7 +123,8 @@ def make_mutants(repo: Path, profile: RepoProfile, commit: str, patch: str, work
     """Build mutant patches in a scratch working copy with the solution applied."""
     worktree = add_worktree(repo, work_root / "mutants-worktree", commit)
     try:
-        with tempfile.NamedTemporaryFile("w", suffix=".patch", delete=False) as f:
+        with tempfile.NamedTemporaryFile("w", suffix=".patch", delete=False, encoding="utf-8",
+                                         newline="\n") as f:
             f.write(patch)
         git(worktree, "apply", "--whitespace=nowarn", f.name)
         Path(f.name).unlink()
@@ -131,7 +132,7 @@ def make_mutants(repo: Path, profile: RepoProfile, commit: str, patch: str, work
         candidates: list[Mutant] = []
         for rel, numbers in targets.items():
             path = worktree / rel
-            text = path.read_text()
+            text = path.read_text(encoding="utf-8")
             lines = text.splitlines(keepends=True)
             starts = statement_lines(text)
             for number in numbers:
@@ -153,12 +154,12 @@ def make_mutants(repo: Path, profile: RepoProfile, commit: str, patch: str, work
         paths = list(profile.source_dirs + profile.docs_paths)
         for mutant in chosen:
             path = worktree / mutant.file
-            original_text = path.read_text()
+            original_text = path.read_text(encoding="utf-8")
             lines = original_text.splitlines(keepends=True)
             lines[mutant.line - 1] = mutant.mutated + "\n"
-            path.write_text("".join(lines))
+            path.write_text("".join(lines), encoding="utf-8", newline="\n")
             mutant.patch = diff_against_base(worktree, commit, paths)
-            path.write_text(original_text)
+            path.write_text(original_text, encoding="utf-8", newline="\n")
         return chosen
     finally:
         remove_worktree(repo, worktree)
@@ -179,16 +180,16 @@ def run_mutants(image: str, mutants: list[Mutant], feature_file: str, feature_so
     """Run the feature tests against every mutant in one container. Returns the score."""
     if not mutants:
         return {"total": 0, "killed": 0, "score": None, "survived": [], "invalid": 0}
-    plugin = (Path(__file__).parent / "templates" / "tests" / "outcomes.py").read_text()
+    plugin = (Path(__file__).parent / "templates" / "tests" / "outcomes.py").read_text(encoding="utf-8")
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(tmp)
         (work / "plugin").mkdir()
-        (work / "plugin" / "outcomes.py").write_text(plugin)
-        (work / feature_file).write_text(feature_source)
+        (work / "plugin" / "outcomes.py").write_text(plugin, encoding="utf-8", newline="\n")
+        (work / feature_file).write_text(feature_source, encoding="utf-8", newline="\n")
         (work / "mutants").mkdir()
         (work / "out").mkdir()
         for m in mutants:
-            (work / "mutants" / f"{m.id}.patch").write_text(m.patch)
+            (work / "mutants" / f"{m.id}.patch").write_text(m.patch, encoding="utf-8", newline="\n")
         script = f"""
 cd /app
 for p in /work/mutants/*.patch; do
@@ -206,12 +207,12 @@ done
 chmod -R a+rwX /work
 """
         subprocess.run(["docker", "run", "--rm", "--network", "none", "-v", f"{work}:/work",
-                        image, "bash", "-c", script], capture_output=True, text=True,
+                        image, "bash", "-c", script], capture_output=True, text=True, encoding="utf-8", errors="replace",
                        timeout=timeout)
         killed, survived, invalid = 0, [], 0
         for m in mutants:
             out_file = work / "out" / f"{m.id}.json"
-            outcomes = json.loads(out_file.read_text()) if out_file.exists() else {}
+            outcomes = json.loads(out_file.read_text(encoding="utf-8")) if out_file.exists() else {}
             if "<patch>" in outcomes:
                 invalid += 1
                 continue

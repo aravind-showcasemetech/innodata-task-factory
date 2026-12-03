@@ -8,9 +8,9 @@ from .ideas import variation_matrix
 
 
 def write_report(out: Path, accepted: list, dropped: list, usage: dict) -> dict:
-    run = json.loads((out / "run.json").read_text())
+    run = json.loads((out / "run.json").read_text(encoding="utf-8"))
     ideas_file = out / "ideas.json"
-    ideas = json.loads(ideas_file.read_text()) if ideas_file.exists() else {}
+    ideas = json.loads(ideas_file.read_text(encoding="utf-8")) if ideas_file.exists() else {}
     variation = variation_matrix([o.idea for o in accepted]) if accepted else {}
     summary = {
         "repository": run["repository"],
@@ -28,8 +28,8 @@ def write_report(out: Path, accepted: list, dropped: list, usage: dict) -> dict:
         "model_usage": usage,
         "outcomes": [asdict(o) for o in accepted + dropped],
     }
-    (out / "report.json").write_text(json.dumps(summary, indent=2, default=str))
-    (out / "report.md").write_text(_markdown(summary, run))
+    (out / "report.json").write_text(json.dumps(summary, indent=2, default=str), encoding="utf-8", newline="\n")
+    (out / "report.md").write_text(_markdown(summary, run), encoding="utf-8", newline="\n")
     return summary
 
 

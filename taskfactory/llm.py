@@ -78,7 +78,7 @@ class ClaudeCode:
         try:
             # CLAUDECODE marks a parent Claude Code session; the pipeline's calls are separate.
             env = {k: v for k, v in os.environ.items() if k != "CLAUDECODE"}
-            proc = subprocess.run(cmd, input=prompt, cwd=cwd, capture_output=True, text=True,
+            proc = subprocess.run(cmd, input=prompt, cwd=cwd, capture_output=True, text=True, encoding="utf-8", errors="replace",
                                   timeout=timeout, env=env)
         except subprocess.TimeoutExpired as exc:
             self.calls.append(CallRecord(stage, round(time.monotonic() - started, 1), None, None,

@@ -180,7 +180,7 @@ class Run:
             outcome.reason = str(exc)[:3000]
             log.warning("%s dropped: %s", slug, outcome.reason.splitlines()[0])
             if outcome.task_dir:
-                (Path(outcome.task_dir) / "REJECTED").write_text(outcome.reason)
+                (Path(outcome.task_dir) / "REJECTED").write_text(outcome.reason, encoding="utf-8", newline="\n")
         finally:
             outcome.seconds = round(time.monotonic() - started, 1)
             with _git_lock:
@@ -279,7 +279,7 @@ def harbor_lint(task_dir: Path) -> dict:
     """Harbor's static checks. shared-verifier is expected: the tests must run in the solver's
     container to test its changes (see docs/TECHNICAL.md)."""
     proc = subprocess.run([harbor_bin(), "lint", "--json", "--ignore", "shared-verifier",
-                           str(task_dir)], capture_output=True, text=True)
+                           str(task_dir)], capture_output=True, text=True, encoding="utf-8", errors="replace")
     try:
         findings = json.loads(proc.stdout or "[]")
     except ValueError:
@@ -299,11 +299,11 @@ def weak_tests_problem(mutation: dict) -> str:
 
 def load_seed() -> dict:
     test_file = next(SEED_DIR.glob("test_feature_*.py"))
-    meta = json.loads((SEED_DIR / "meta.json").read_text())
-    return {"title": meta["title"], "instruction": (SEED_DIR / "instruction.md").read_text(),
-            "test_file": test_file.name, "tests": test_file.read_text()}
+    meta = json.loads((SEED_DIR / "meta.json").read_text(encoding="utf-8"))
+    return {"title": meta["title"], "instruction": (SEED_DIR / "instruction.md").read_text(encoding="utf-8"),
+            "test_file": test_file.name, "tests": test_file.read_text(encoding="utf-8")}
 
 
 def write_json(path: Path, value) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(value, indent=2, default=str))
+    path.write_text(json.dumps(value, indent=2, default=str), encoding="utf-8", newline="\n")

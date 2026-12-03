@@ -26,7 +26,7 @@ class RepoProfile:
     def dockerfile(self, base_commit: str) -> str:
         template = resources.files("taskfactory.templates").joinpath(self.dockerfile_template)
         return (
-            template.read_text()
+            template.read_text(encoding="utf-8")
             .replace("{repo}", self.repo)
             .replace("{repo_url}", self.url)
             .replace("{base_commit}", base_commit)

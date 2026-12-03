@@ -20,7 +20,7 @@ log = logging.getLogger(__name__)
 
 
 def revalidate(run_dir: Path, repo_path: Path, run_harbor: bool = True) -> bool:
-    run = json.loads((run_dir / "run.json").read_text())
+    run = json.loads((run_dir / "run.json").read_text(encoding="utf-8"))
     profile = get_profile(run.get("profile", "click"))
     commit = run["base_commit"]
     image = build_image(profile, commit)
@@ -36,8 +36,8 @@ def revalidate(run_dir: Path, repo_path: Path, run_harbor: bool = True) -> bool:
         try:
             lists = derive_test_lists(image, cand.solution_patch, cand.feature_test_file,
                                       cand.feature_test_source, base_passing)
-            old_f2p = json.loads((task_dir / "tests" / "fail_to_pass.json").read_text())
-            old_p2p = json.loads((task_dir / "tests" / "pass_to_pass.json").read_text())
+            old_f2p = json.loads((task_dir / "tests" / "fail_to_pass.json").read_text(encoding="utf-8"))
+            old_p2p = json.loads((task_dir / "tests" / "pass_to_pass.json").read_text(encoding="utf-8"))
             entry["fail_to_pass_identical"] = lists.fail_to_pass == old_f2p
             entry["pass_to_pass_identical"] = lists.pass_to_pass == old_p2p
             mutants = make_mutants(repo_path, profile, commit, cand.solution_patch,
@@ -63,5 +63,5 @@ def revalidate(run_dir: Path, repo_path: Path, run_harbor: bool = True) -> bool:
         log.info("revalidated %s: %s", cand.slug, entry)
         results.append(entry)
     out.mkdir(parents=True, exist_ok=True)
-    (out / "revalidation.json").write_text(json.dumps(results, indent=2))
+    (out / "revalidation.json").write_text(json.dumps(results, indent=2), encoding="utf-8", newline="\n")
     return bool(results) and all(r["ok"] for r in results)

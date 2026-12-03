@@ -100,14 +100,14 @@ def harbor_run(task_dir: Path, agent: str, out_dir: Path, timeout: int = 1800) -
     cmd = [harbor_bin(), "run", "-p", str(task_dir), "-a", agent, "-k", "1",
            "-o", str(out_dir), "--no-delete", "-y"]
     started = time.monotonic()
-    proc = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
+    proc = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=timeout)
     elapsed = round(time.monotonic() - started, 1)
     new_dirs = sorted(set(out_dir.iterdir()) - before)
     reward = None
     reward_files = [p for d in new_dirs for p in d.rglob("verifier/reward.txt")]
     if reward_files:
         try:
-            reward = float(reward_files[0].read_text().strip())
+            reward = float(reward_files[0].read_text(encoding="utf-8").strip())
         except ValueError:
             reward = None
     grading = [p for d in new_dirs for p in d.rglob("verifier/grading.json")]
@@ -118,7 +118,7 @@ def harbor_run(task_dir: Path, agent: str, out_dir: Path, timeout: int = 1800) -
         "reward": reward,
         "seconds": elapsed,
         "job_dir": str(new_dirs[0]) if new_dirs else None,
-        "grading": json.loads(grading[0].read_text()) if grading else None,
+        "grading": json.loads(grading[0].read_text(encoding="utf-8")) if grading else None,
         "output_tail": (proc.stdout + proc.stderr)[-3000:],
     }
 
@@ -147,4 +147,4 @@ def copy_verifier_logs(run: dict, dest: Path) -> None:
             for name in ("pytest.log", "grading.json", "reward.txt", "test-stdout.txt"):
                 if (verifier / name).exists():
                     shutil.copy(verifier / name, dest / name)
-    (dest / "command.txt").write_text(run["command"] + "\n")
+    (dest / "command.txt").write_text(run["command"] + "\n", encoding="utf-8", newline="\n")

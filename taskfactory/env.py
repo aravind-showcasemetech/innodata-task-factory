@@ -31,7 +31,7 @@ def build_image(profile: RepoProfile, base_commit: str) -> str:
     if exists.returncode == 0:
         return tag
     with tempfile.TemporaryDirectory() as ctx:
-        (Path(ctx) / "Dockerfile").write_text(profile.dockerfile(base_commit))
+        (Path(ctx) / "Dockerfile").write_text(profile.dockerfile(base_commit), encoding="utf-8", newline="\n")
         log.info("building environment image %s", tag)
         subprocess.run(["docker", "build", "-q", "-t", tag, ctx], check=True,
                        stdout=subprocess.DEVNULL)
@@ -57,17 +57,18 @@ def run_tests(
         work = Path(tmp)
         plugin_dir = work / "plugin"
         plugin_dir.mkdir()
-        (plugin_dir / "outcomes.py").write_text(TEMPLATE_TESTS.joinpath("outcomes.py").read_text())
+        plugin = TEMPLATE_TESTS.joinpath("outcomes.py").read_text(encoding="utf-8")
+        (plugin_dir / "outcomes.py").write_text(plugin, encoding="utf-8", newline="\n")
         script = ["set -u", "cd /app"]
         if patch is not None:
-            (work / "solution.patch").write_text(patch if patch.endswith("\n") else patch + "\n")
+            (work / "solution.patch").write_text(patch if patch.endswith("\n") else patch + "\n", encoding="utf-8", newline="\n")
             script.append(
                 "git apply --whitespace=nowarn /work/solution.patch "
                 "|| { echo PATCH_DID_NOT_APPLY; exit 97; }"
             )
         if feature_test is not None:
             name, source = feature_test
-            (work / name).write_text(source)
+            (work / name).write_text(source, encoding="utf-8", newline="\n")
             script.append(f"cp /work/{name} tests/{name}")
         paths = " ".join(test_paths or ["tests/"])
         script.append(
@@ -80,13 +81,13 @@ def run_tests(
         proc = subprocess.run(
             ["docker", "run", "--rm", "--network", "none", "-v", f"{work}:/work", image,
              "bash", "-c", "\n".join(script)],
-            capture_output=True, text=True, timeout=timeout,
+            capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=timeout,
         )
         if proc.returncode == 97:
             return {"<patch>": "error"}, "patch did not apply: " + proc.stderr[-2000:]
-        log_text = (work / "pytest.log").read_text() if (work / "pytest.log").exists() else ""
+        log_text = (work / "pytest.log").read_text(encoding="utf-8") if (work / "pytest.log").exists() else ""
         outcomes_file = work / "outcomes.json"
-        outcomes = json.loads(outcomes_file.read_text()) if outcomes_file.exists() else {}
+        outcomes = json.loads(outcomes_file.read_text(encoding="utf-8")) if outcomes_file.exists() else {}
         tail = "\n".join(log_text.splitlines()[-40:]) or proc.stderr[-2000:]
         return outcomes, tail
 

@@ -38,21 +38,21 @@ class Candidate:
 
     def save(self, folder: Path) -> None:
         folder.mkdir(parents=True, exist_ok=True)
-        (folder / "instruction.md").write_text(self.instruction)
-        (folder / "solution.patch").write_text(self.solution_patch)
-        (folder / self.feature_test_file).write_text(self.feature_test_source)
+        (folder / "instruction.md").write_text(self.instruction, encoding="utf-8", newline="\n")
+        (folder / "solution.patch").write_text(self.solution_patch, encoding="utf-8", newline="\n")
+        (folder / self.feature_test_file).write_text(self.feature_test_source, encoding="utf-8", newline="\n")
         (folder / "meta.json").write_text(json.dumps(
             {"slug": self.slug, "idea": self.idea, "feature_test_file": self.feature_test_file,
-             "reverted_changes": self.reverted}, indent=2))
+             "reverted_changes": self.reverted}, indent=2), encoding="utf-8", newline="\n")
 
     @classmethod
     def load(cls, folder: Path) -> "Candidate":
-        meta = json.loads((folder / "meta.json").read_text())
+        meta = json.loads((folder / "meta.json").read_text(encoding="utf-8"))
         name = meta["feature_test_file"]
         return cls(slug=meta["slug"], idea=meta["idea"],
-                   instruction=(folder / "instruction.md").read_text(),
-                   solution_patch=(folder / "solution.patch").read_text(),
-                   feature_test_file=name, feature_test_source=(folder / name).read_text(),
+                   instruction=(folder / "instruction.md").read_text(encoding="utf-8"),
+                   solution_patch=(folder / "solution.patch").read_text(encoding="utf-8"),
+                   feature_test_file=name, feature_test_source=(folder / name).read_text(encoding="utf-8"),
                    reverted=meta.get("reverted_changes", []))
 
 
@@ -160,7 +160,7 @@ def collect(worktree: Path, profile: RepoProfile, commit: str, idea: dict) -> Ca
     test_file = feature_test_name(slug)
     test_rel = f"{profile.tests_dir}/{test_file}"
     instruction_path = worktree / INSTRUCTION_FILE
-    if not instruction_path.exists() or len(instruction_path.read_text().strip()) < 400:
+    if not instruction_path.exists() or len(instruction_path.read_text(encoding="utf-8").strip()) < 400:
         raise AuthoringFailed(f"{INSTRUCTION_FILE} is missing or too short")
     if not (worktree / test_rel).exists():
         raise AuthoringFailed(f"the feature test file {test_rel} is missing")
@@ -186,8 +186,8 @@ def collect(worktree: Path, profile: RepoProfile, commit: str, idea: dict) -> Ca
                for line in patch.splitlines()):
         raise AuthoringFailed("the solution does not change any source file")
     return Candidate(
-        slug=slug, idea=idea, instruction=instruction_path.read_text(), solution_patch=patch,
-        feature_test_file=test_file, feature_test_source=(worktree / test_rel).read_text(),
+        slug=slug, idea=idea, instruction=instruction_path.read_text(encoding="utf-8"), solution_patch=patch,
+        feature_test_file=test_file, feature_test_source=(worktree / test_rel).read_text(encoding="utf-8"),
         reverted=reverted,
     )
 

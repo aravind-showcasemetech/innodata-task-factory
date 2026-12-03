@@ -95,20 +95,20 @@ def write_task(
     (task_dir / "tests").mkdir()
     (task_dir / "environment").mkdir()
 
-    (task_dir / "instruction.md").write_text(spec.instruction.rstrip() + "\n")
-    (task_dir / "task.toml").write_text(task_toml(profile, base_commit, base_ref, spec))
-    (task_dir / "environment" / "Dockerfile").write_text(profile.dockerfile(base_commit))
+    (task_dir / "instruction.md").write_text(spec.instruction.rstrip() + "\n", encoding="utf-8", newline="\n")
+    (task_dir / "task.toml").write_text(task_toml(profile, base_commit, base_ref, spec), encoding="utf-8", newline="\n")
+    (task_dir / "environment" / "Dockerfile").write_text(profile.dockerfile(base_commit), encoding="utf-8", newline="\n")
 
     patch = spec.solution_patch if spec.solution_patch.endswith("\n") else spec.solution_patch + "\n"
-    (task_dir / "solution" / "solution.patch").write_text(patch)
+    (task_dir / "solution" / "solution.patch").write_text(patch, encoding="utf-8", newline="\n")
     _copy_template("solve.sh", task_dir / "solution" / "solve.sh", executable=True)
 
     tests = task_dir / "tests"
-    (tests / spec.feature_test_file).write_text(spec.feature_test_source)
-    (tests / "fail_to_pass.json").write_text(json.dumps(spec.fail_to_pass, indent=1) + "\n")
-    (tests / "pass_to_pass.json").write_text(json.dumps(spec.pass_to_pass, indent=1) + "\n")
-    test_sh = TEMPLATES.joinpath("tests/test.sh").read_text()
-    (tests / "test.sh").write_text(test_sh.replace("{feature_test_file}", spec.feature_test_file))
+    (tests / spec.feature_test_file).write_text(spec.feature_test_source, encoding="utf-8", newline="\n")
+    (tests / "fail_to_pass.json").write_text(json.dumps(spec.fail_to_pass, indent=1) + "\n", encoding="utf-8", newline="\n")
+    (tests / "pass_to_pass.json").write_text(json.dumps(spec.pass_to_pass, indent=1) + "\n", encoding="utf-8", newline="\n")
+    test_sh = TEMPLATES.joinpath("tests/test.sh").read_text(encoding="utf-8")
+    (tests / "test.sh").write_text(test_sh.replace("{feature_test_file}", spec.feature_test_file), encoding="utf-8", newline="\n")
     (tests / "test.sh").chmod(0o755)
     _copy_template("tests/grade.py", tests / "grade.py")
     _copy_template("tests/outcomes.py", tests / "outcomes.py")
@@ -116,6 +116,7 @@ def write_task(
 
 
 def _copy_template(name: str, dest: Path, executable: bool = False) -> None:
-    dest.write_text(TEMPLATES.joinpath(name).read_text())
+    dest.write_text(TEMPLATES.joinpath(name).read_text(encoding="utf-8"), encoding="utf-8",
+                    newline="\n")
     if executable:
         dest.chmod(0o755)

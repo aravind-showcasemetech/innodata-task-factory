@@ -13,7 +13,7 @@ log = logging.getLogger(__name__)
 
 
 def git(repo: Path, *args: str, check: bool = True) -> str:
-    proc = subprocess.run(["git", "-C", str(repo), *args], capture_output=True, text=True)
+    proc = subprocess.run(["git", "-C", str(repo), *args], capture_output=True, text=True, encoding="utf-8", errors="replace")
     if check and proc.returncode != 0:
         raise RuntimeError(f"git {' '.join(args)} failed: {proc.stderr.strip()}")
     return proc.stdout
@@ -78,7 +78,7 @@ def survey(worktree: Path, profile: RepoProfile) -> dict:
         for path in sorted((worktree / src).rglob("*.py")):
             rel = path.relative_to(worktree).as_posix()
             try:
-                tree = ast.parse(path.read_text())
+                tree = ast.parse(path.read_text(encoding="utf-8"))
             except SyntaxError:
                 continue
             items = []
@@ -93,11 +93,11 @@ def survey(worktree: Path, profile: RepoProfile) -> dict:
                             if isinstance(n, ast.FunctionDef) and not n.name.startswith("_")
                         ][:25]
                     items.append(entry)
-            modules.append({"path": rel, "lines": len(path.read_text().splitlines()),
+            modules.append({"path": rel, "lines": len(path.read_text(encoding="utf-8").splitlines()),
                             "public": items})
     tests = []
     for path in sorted((worktree / profile.tests_dir).rglob("test_*.py")):
-        text = path.read_text()
+        text = path.read_text(encoding="utf-8")
         tests.append({"path": path.relative_to(worktree).as_posix(),
                       "tests": text.count("\ndef test_")})
     return {"modules": modules, "test_files": tests}
