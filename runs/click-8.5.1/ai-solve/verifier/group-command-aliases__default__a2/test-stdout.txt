@@ -1,0 +1,7 @@
+pytest exit code: 0
+SKIPPED [2] tests/test_termui.py:412: Tests user-input using the msvcrt module.
+SKIPPED [2] tests/test_termui.py:569: Windows-specific editor paths
+SKIPPED [1] tests/test_testing.py:628: Windows-only test
+XFAIL tests/test_chain.py::test_group_chaining
+2453 passed, 24 skipped, 31000 deselected, 1 xfailed in 8.35s
+reward=1.0 feature=19/19 regression=2434/2434

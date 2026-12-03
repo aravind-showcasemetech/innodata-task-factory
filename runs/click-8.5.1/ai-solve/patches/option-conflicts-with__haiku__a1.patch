@@ -1,0 +1,109 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..2fb7334 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1364,6 +1364,47 @@ class Command:
+             self.parse_args(ctx, args)
+         return ctx
+ 
++    def _check_option_conflicts(self, ctx: Context) -> None:
++        """Validate ``conflicts_with`` declared on the command's options.
++
++        Runs after all parameters have been processed. Raises :exc:`TypeError`
++        for unknown parameter names and :exc:`UsageError` when two explicitly
++        given parameters conflict.
++        """
++        if ctx.resilient_parsing:
++            return
++
++        params = self.get_params(ctx)
++        by_name = {param.name: param for param in params if param.name is not None}
++        explicit = (ParameterSource.COMMANDLINE, ParameterSource.ENVIRONMENT)
++
++        for param in params:
++            if not isinstance(param, Option) or not param.conflicts_with:
++                continue
++
++            this = param.get_error_hint(ctx)
++
++            for other_name in param.conflicts_with:
++                if other_name not in by_name:
++                    raise TypeError(
++                        f"Option {this} conflicts with unknown parameter"
++                        f" '{other_name}'."
++                    )
++
++            if param.name is None:
++                continue
++
++            if ctx.get_parameter_source(param.name) not in explicit:
++                continue
++
++            for other_name in param.conflicts_with:
++                if ctx.get_parameter_source(other_name) in explicit:
++                    other = by_name[other_name].get_error_hint(ctx)
++                    raise UsageError(
++                        f"Option {this} cannot be used together with {other}.",
++                        ctx=ctx,
++                    )
++
+     def parse_args(self, ctx: Context, args: list[str]) -> list[str]:
+         if not args and self.no_args_is_help and not ctx.resilient_parsing:
+             raise NoArgsIsHelpError(ctx)
+@@ -1374,6 +1415,8 @@ class Command:
+         for param in iter_params_for_processing(param_order, self.get_params(ctx)):
+             _, args = param.handle_parse_result(ctx, opts, args)
+ 
++        self._check_option_conflicts(ctx)
++
+         # We now have all parameters' values into `ctx.params`, but the data may contain
+         # the `UNSET` sentinel.
+         # Convert `UNSET` to `None` to ensure that the user doesn't see `UNSET`.
+@@ -2932,8 +2975,14 @@ class Option(Parameter):
+                                context.
+     :param help: the help string.
+     :param hidden: hide this option from help outputs.
++    :param conflicts_with: names of other parameters (the identifiers they
++        are stored under in ``ctx.params``) that must not be given together
++        with this option. Checked after all parameters are processed.
+     :param attrs: Other command arguments described in :class:`Parameter`.
+ 
++    .. versionadded:: 8.6.0
++        ``conflicts_with`` declares mutually exclusive parameters.
++
+     .. versionchanged:: 8.4.0
+         Non-basic ``flag_value`` types (not ``str``, ``int``, ``float``, or
+         ``bool``) are passed through unchanged instead of being stringified.
+@@ -2979,6 +3028,7 @@ class Option(Parameter):
+     show_default: bool | str | None
+     show_choices: bool
+     show_envvar: bool
++    conflicts_with: tuple[str, ...]
+ 
+     def __init__(
+         self,
+@@ -2999,6 +3049,7 @@ class Option(Parameter):
+         show_choices: bool = True,
+         show_envvar: bool = False,
+         deprecated: bool | str = False,
++        conflicts_with: cabc.Sequence[str] | None = None,
+         **attrs: t.Any,
+     ) -> None:
+         super().__init__(
+@@ -3053,6 +3104,7 @@ class Option(Parameter):
+         self.show_default = show_default
+         self.show_choices = show_choices
+         self.show_envvar = show_envvar
++        self.conflicts_with = tuple(conflicts_with) if conflicts_with else ()
+ 
+         # Phase 5: validate. Raises on illegal kwarg combinations.
+         self._validate(prompt, deprecated)
+@@ -3217,6 +3269,8 @@ class Option(Parameter):
+             count=self.count,
+             hidden=self.hidden,
+         )
++        if self.conflicts_with:
++            info_dict["conflicts_with"] = list(self.conflicts_with)
+         return info_dict
+ 
+     def get_default(

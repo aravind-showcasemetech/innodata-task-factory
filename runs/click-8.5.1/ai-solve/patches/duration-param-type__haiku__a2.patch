@@ -1,0 +1,191 @@
+diff --git a/CHANGES.md b/CHANGES.md
+index 9fdc700..e48d26e 100644
+--- a/CHANGES.md
++++ b/CHANGES.md
+@@ -1,3 +1,11 @@
++## Version 8.6.0
++
++Unreleased
++
++- Add {class}`Duration`, a parameter type that converts a length of time such as
++  `1h30m` into a {class}`datetime.timedelta`. It accepts optional inclusive `min` and
++  `max` bounds.
++
+ ## Version 8.5.1
+ 
+ Released 2026-11-09
+diff --git a/docs/api.md b/docs/api.md
+index df62cf5..23c0d94 100644
+--- a/docs/api.md
++++ b/docs/api.md
+@@ -256,6 +256,10 @@ classes and functions.
+ .. autoclass:: DateTime
+ ```
+ 
++```{eval-rst}
++.. autoclass:: Duration
++```
++
+ ```{eval-rst}
+ .. autoclass:: Tuple
+ ```
+diff --git a/docs/parameter-types.md b/docs/parameter-types.md
+index 470eb07..c663395 100644
+--- a/docs/parameter-types.md
++++ b/docs/parameter-types.md
+@@ -120,6 +120,10 @@ The supported parameter {ref}`click-api-types` are
+   The string values "1", "true", "t", "yes", "y", and "on" convert to `True`. "0", "false", "f", "no", "n", and "off"
+   convert to `False`.
+ 
++- {class}`click.Duration`: A parameter that accepts a length of time such as `1h30m` and converts it to a
++  {class}`datetime.timedelta`. Units are `d`, `h`, `m`, and `s`, and a bare integer means seconds. Optional
++  `min` and `max` bounds are inclusive.
++
+ - {data}`click.UUID`: A parameter that accepts UUID values. This is not automatically guessed but represented as
+   {class}`uuid.UUID`.
+ 
+@@ -133,6 +137,11 @@ The supported parameter {ref}`click-api-types` are
+        :noindex:
+ ```
+ 
++```{eval-rst}
++*   .. autoclass:: Duration
++       :noindex:
++```
++
+ ```{eval-rst}
+ *   .. autoclass:: File
+        :noindex:
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..61f8c42 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -56,6 +56,7 @@ from .termui import unstyle as unstyle
+ from .types import BOOL as BOOL
+ from .types import Choice as Choice
+ from .types import DateTime as DateTime
++from .types import Duration as Duration
+ from .types import File as File
+ from .types import FLOAT as FLOAT
+ from .types import FloatRange as FloatRange
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..c6ca862 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -4,11 +4,13 @@ import abc
+ import collections.abc as cabc
+ import enum
+ import os
++import re
+ import stat
+ import sys
+ import typing as t
+ import uuid
+ from datetime import datetime
++from datetime import timedelta
+ from gettext import gettext as _
+ from gettext import ngettext
+ 
+@@ -590,6 +592,102 @@ class DateTime(ParamType[datetime]):
+         return "DateTime"
+ 
+ 
++class DurationInfoDict(ParamTypeInfoDict):
++    min: timedelta | None
++    max: timedelta | None
++
++
++_DURATION_RE = re.compile(
++    r"(?:([0-9]+)d)?(?:([0-9]+)h)?(?:([0-9]+)m)?(?:([0-9]+)s)?",
++    re.IGNORECASE,
++)
++
++
++class Duration(ParamType[timedelta]):
++    """Convert a duration string into a :class:`datetime.timedelta`.
++
++    A duration is one or more parts written one after another, each a
++    non-negative integer followed by a unit: ``d`` (days), ``h`` (hours),
++    ``m`` (minutes), or ``s`` (seconds). Units are case-insensitive, may
++    appear at most once, and must appear in that order, e.g. ``1h30m``.
++    A bare non-negative integer is a number of seconds, e.g. ``90``.
++
++    A :class:`datetime.timedelta` value is returned unchanged.
++
++    :param min: The minimum allowed duration, inclusive. ``None`` for no bound.
++    :param max: The maximum allowed duration, inclusive. ``None`` for no bound.
++
++    .. versionadded:: 8.6
++    """
++
++    name = "duration"
++
++    def __init__(
++        self, min: timedelta | None = None, max: timedelta | None = None
++    ) -> None:
++        self.min = min
++        self.max = max
++
++    def to_info_dict(self) -> DurationInfoDict:
++        return {**super().to_info_dict(), "min": self.min, "max": self.max}
++
++    def _parse(self, value: str) -> timedelta | None:
++        if value.isdigit() and value.isascii():
++            return timedelta(seconds=int(value))
++
++        match = _DURATION_RE.fullmatch(value)
++
++        if match is None or not any(match.groups()):
++            return None
++
++        days, hours, minutes, seconds = (int(g) if g else 0 for g in match.groups())
++
++        try:
++            return timedelta(
++                days=days, hours=hours, minutes=minutes, seconds=seconds
++            )
++        except OverflowError:
++            return None
++
++    def convert(
++        self, value: t.Any, param: Parameter | None, ctx: Context | None
++    ) -> timedelta:
++        if isinstance(value, timedelta):
++            return value
++
++        result = self._parse(value) if isinstance(value, str) else None
++
++        if result is None:
++            self.fail(
++                _("{value!r} is not a valid duration.").format(value=value),
++                param,
++                ctx,
++            )
++
++        if self.min is not None and result < self.min:
++            self.fail(
++                _("{value!r} is shorter than the minimum duration {min}.").format(
++                    value=value, min=self.min
++                ),
++                param,
++                ctx,
++            )
++
++        if self.max is not None and result > self.max:
++            self.fail(
++                _("{value!r} is longer than the maximum duration {max}.").format(
++                    value=value, max=self.max
++                ),
++                param,
++                ctx,
++            )
++
++        return result
++
++    def __repr__(self) -> str:
++        return "DURATION"
++
++
+ class _NumberParamTypeBase(
+     ParamType[_ValueT_co], t.Generic[_ValueT_contra, _ValueT_co]
+ ):

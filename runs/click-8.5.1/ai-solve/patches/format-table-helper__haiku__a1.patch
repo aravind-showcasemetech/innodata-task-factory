@@ -1,0 +1,107 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..0602fd5 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -37,6 +37,7 @@ from .exceptions import MissingParameter as MissingParameter
+ from .exceptions import NoSuchCommand as NoSuchCommand
+ from .exceptions import NoSuchOption as NoSuchOption
+ from .exceptions import UsageError as UsageError
++from .formatting import format_table as format_table
+ from .formatting import HelpFormatter as HelpFormatter
+ from .formatting import wrap_text as wrap_text
+ from .globals import get_current_context as get_current_context
+diff --git a/src/click/formatting.py b/src/click/formatting.py
+index c4aa2de..b56a260 100644
+--- a/src/click/formatting.py
++++ b/src/click/formatting.py
+@@ -1,6 +1,7 @@
+ from __future__ import annotations
+ 
+ import collections.abc as cabc
++import typing as t
+ from contextlib import contextmanager
+ from gettext import gettext as _
+ 
+@@ -318,3 +319,82 @@ def join_options(options: cabc.Iterable[str]) -> tuple[str, bool]:
+ 
+     rv.sort(key=lambda x: x[0])
+     return ", ".join(x[1] for x in rv), any_prefix_is_slash
++
++
++def format_table(
++    rows: cabc.Iterable[cabc.Sequence[t.Any]],
++    headers: cabc.Sequence[t.Any] | None = None,
++    align: cabc.Sequence[str] | None = None,
++    sep: str = "  ",
++) -> str:
++    """Render rows as an aligned plain-text table and return it as a string.
++
++    Cells are converted with :func:`str`. Column widths are computed from the
++    display length of each cell, which ignores ANSI style escape sequences.
++
++    :param rows: The rows of the table, each a sequence of cell values.
++    :param headers: Optional header cells. When given, a header line and a
++        dash separator line are emitted before the rows.
++    :param align: Per-column alignment, each ``"left"``, ``"right"`` or
++        ``"center"``. Missing columns are left-aligned.
++    :param sep: The string placed between columns.
++
++    .. versionadded:: 8.6
++    """
++    if align is not None:
++        for value in align:
++            if value not in ("left", "right", "center"):
++                raise ValueError(
++                    f"Invalid alignment {value!r}, expected 'left', 'right' or"
++                    " 'center'."
++                )
++
++    str_rows: list[list[str]] = [[str(cell) for cell in row] for row in rows]
++    str_headers: list[str] | None = (
++        None if headers is None else [str(cell) for cell in headers]
++    )
++
++    if not str_rows and str_headers is None:
++        return ""
++
++    all_lines = str_rows if str_headers is None else [str_headers, *str_rows]
++    ncols = max(
++        [len(line) for line in all_lines] + [len(str_headers or [])]
++    )
++
++    def pad_row(cells: list[str]) -> list[str]:
++        return cells + [""] * (ncols - len(cells))
++
++    str_rows = [pad_row(row) for row in str_rows]
++    if str_headers is not None:
++        str_headers = pad_row(str_headers)
++
++    widths = [0] * ncols
++    for line in ([str_headers] if str_headers is not None else []) + str_rows:
++        for i, cell in enumerate(line):
++            widths[i] = max(widths[i], term_len(cell))
++
++    col_align = list(align or [])
++    col_align += ["left"] * (ncols - len(col_align))
++
++    def layout(cells: list[str]) -> str:
++        parts: list[str] = []
++        for i, cell in enumerate(cells):
++            width = widths[i]
++            pad = width - term_len(cell)
++            mode = col_align[i]
++            if mode == "right":
++                parts.append(" " * pad + cell)
++            elif mode == "center":
++                left = pad // 2 + (pad & width & 1)
++                parts.append(" " * left + cell + " " * (pad - left))
++            else:
++                parts.append(cell + " " * pad)
++        return sep.join(parts).rstrip()
++
++    lines: list[str] = []
++    if str_headers is not None:
++        lines.append(layout(str_headers))
++        lines.append(sep.join("-" * w for w in widths).rstrip())
++    lines.extend(layout(row) for row in str_rows)
++    return "\n".join(lines)

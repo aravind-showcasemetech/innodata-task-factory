@@ -1,0 +1,90 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..74dbc0c 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1364,6 +1364,49 @@ class Command:
+             self.parse_args(ctx, args)
+         return ctx
+ 
++    def _check_option_conflicts(self, ctx: Context) -> None:
++        """Fail if options declared with ``conflicts_with`` were explicitly given
++        together with a conflicting parameter. Skipped during resilient parsing.
++        """
++        if ctx.resilient_parsing:
++            return
++
++        params = self.get_params(ctx)
++        by_name: dict[str, Parameter] = {}
++        for p in params:
++            if p.name is not None:
++                by_name.setdefault(p.name, p)
++
++        explicit_sources = (ParameterSource.COMMANDLINE, ParameterSource.ENVIRONMENT)
++
++        def is_explicit(name: str) -> bool:
++            return ctx.get_parameter_source(name) in explicit_sources
++
++        for param in params:
++            conflicts = getattr(param, "conflicts_with", None)
++            if not isinstance(param, Option) or not conflicts:
++                continue
++
++            for name in conflicts:
++                if name not in by_name:
++                    raise TypeError(
++                        f"Option {param.get_error_hint(ctx)} conflicts with"
++                        f" unknown parameter '{name}'."
++                    )
++
++            if param.name is None or not is_explicit(param.name):
++                continue
++
++            for name in conflicts:
++                if is_explicit(name):
++                    raise UsageError(
++                        _("Option {this} cannot be used together with {other}.").format(
++                            this=param.get_error_hint(ctx),
++                            other=by_name[name].get_error_hint(ctx),
++                        ),
++                        ctx=ctx,
++                    )
++
+     def parse_args(self, ctx: Context, args: list[str]) -> list[str]:
+         if not args and self.no_args_is_help and not ctx.resilient_parsing:
+             raise NoArgsIsHelpError(ctx)
+@@ -1374,6 +1417,8 @@ class Command:
+         for param in iter_params_for_processing(param_order, self.get_params(ctx)):
+             _, args = param.handle_parse_result(ctx, opts, args)
+ 
++        self._check_option_conflicts(ctx)
++
+         # We now have all parameters' values into `ctx.params`, but the data may contain
+         # the `UNSET` sentinel.
+         # Convert `UNSET` to `None` to ensure that the user doesn't see `UNSET`.
+@@ -2999,6 +3044,7 @@ class Option(Parameter):
+         show_choices: bool = True,
+         show_envvar: bool = False,
+         deprecated: bool | str = False,
++        conflicts_with: cabc.Sequence[str] | None = None,
+         **attrs: t.Any,
+     ) -> None:
+         super().__init__(
+@@ -3053,6 +3099,9 @@ class Option(Parameter):
+         self.show_default = show_default
+         self.show_choices = show_choices
+         self.show_envvar = show_envvar
++        self.conflicts_with: tuple[str, ...] = (
++            tuple(conflicts_with) if conflicts_with is not None else ()
++        )
+ 
+         # Phase 5: validate. Raises on illegal kwarg combinations.
+         self._validate(prompt, deprecated)
+@@ -3217,6 +3266,8 @@ class Option(Parameter):
+             count=self.count,
+             hidden=self.hidden,
+         )
++        if self.conflicts_with:
++            info_dict["conflicts_with"] = list(self.conflicts_with)
+         return info_dict
+ 
+     def get_default(

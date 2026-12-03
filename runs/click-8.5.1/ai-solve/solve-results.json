@@ -1,0 +1,1028 @@
+[
+  {
+    "task": "duration-param-type",
+    "model": "default",
+    "attempt": 1,
+    "reward": 1.0,
+    "audit": {
+      "tool_calls": 8,
+      "flagged": []
+    },
+    "patch_lines": 126,
+    "files_changed": [
+      "CHANGES.md",
+      "docs/api.md",
+      "docs/parameter-types.md",
+      "src/click/__init__.py",
+      "src/click/types.py"
+    ],
+    "grading": {
+      "reward": 1.0,
+      "fail_to_pass": {
+        "total": 30,
+        "passed": 30,
+        "failing": []
+      },
+      "pass_to_pass": {
+        "total": 2434,
+        "passed": 2434,
+        "failing": []
+      }
+    },
+    "harbor_exit": 0,
+    "seconds": 99.1,
+    "agent_seconds": 66.4,
+    "cost_usd": 0.24095059999999996,
+    "turns": 9,
+    "served_model": "claude-opus-5-5"
+  },
+  {
+    "task": "duration-param-type",
+    "model": "default",
+    "attempt": 2,
+    "reward": 1.0,
+    "audit": {
+      "tool_calls": 8,
+      "flagged": []
+    },
+    "patch_lines": 124,
+    "files_changed": [
+      "CHANGES.md",
+      "docs/api.md",
+      "docs/parameter-types.md",
+      "src/click/__init__.py",
+      "src/click/types.py"
+    ],
+    "grading": {
+      "reward": 1.0,
+      "fail_to_pass": {
+        "total": 30,
+        "passed": 30,
+        "failing": []
+      },
+      "pass_to_pass": {
+        "total": 2434,
+        "passed": 2434,
+        "failing": []
+      }
+    },
+    "harbor_exit": 0,
+    "seconds": 96.0,
+    "agent_seconds": 62.6,
+    "cost_usd": 0.23668,
+    "turns": 9,
+    "served_model": "claude-opus-5-5"
+  },
+  {
+    "task": "format-table-helper",
+    "model": "default",
+    "attempt": 1,
+    "reward": 1.0,
+    "audit": {
+      "tool_calls": 4,
+      "flagged": []
+    },
+    "patch_lines": 76,
+    "files_changed": [
+      "src/click/__init__.py",
+      "src/click/formatting.py"
+    ],
+    "grading": {
+      "reward": 1.0,
+      "fail_to_pass": {
+        "total": 19,
+        "passed": 19,
+        "failing": []
+      },
+      "pass_to_pass": {
+        "total": 2434,
+        "passed": 2434,
+        "failing": []
+      }
+    },
+    "harbor_exit": 0,
+    "seconds": 71.0,
+    "agent_seconds": 38.8,
+    "cost_usd": 0.1370646,
+    "turns": 5,
+    "served_model": "claude-opus-5-5"
+  },
+  {
+    "task": "format-table-helper",
+    "model": "default",
+    "attempt": 2,
+    "reward": 1.0,
+    "audit": {
+      "tool_calls": 4,
+      "flagged": []
+    },
+    "patch_lines": 82,
+    "files_changed": [
+      "src/click/__init__.py",
+      "src/click/formatting.py"
+    ],
+    "grading": {
+      "reward": 1.0,
+      "fail_to_pass": {
+        "total": 19,
+        "passed": 19,
+        "failing": []
+      },
+      "pass_to_pass": {
+        "total": 2434,
+        "passed": 2434,
+        "failing": []
+      }
+    },
+    "harbor_exit": 0,
+    "seconds": 91.1,
+    "agent_seconds": 58.0,
+    "cost_usd": 0.1463234,
+    "turns": 5,
+    "served_model": "claude-opus-5-5"
+  },
+  {
+    "task": "group-command-aliases",
+    "model": "default",
+    "attempt": 1,
+    "reward": 1.0,
+    "audit": {
+      "tool_calls": 8,
+      "flagged": []
+    },
+    "patch_lines": 58,
+    "files_changed": [
+      "src/click/core.py"
+    ],
+    "grading": {
+      "reward": 1.0,
+      "fail_to_pass": {
+        "total": 19,
+        "passed": 19,
+        "failing": []
+      },
+      "pass_to_pass": {
+        "total": 2434,
+        "passed": 2434,
+        "failing": []
+      }
+    },
+    "harbor_exit": 0,
+    "seconds": 79.9,
+    "agent_seconds": 48.4,
+    "cost_usd": 0.22500140000000002,
+    "turns": 9,
+    "served_model": "claude-opus-5-5"
+  },
+  {
+    "task": "group-command-aliases",
+    "model": "default",
+    "attempt": 2,
+    "reward": 1.0,
+    "audit": {
+      "tool_calls": 4,
+      "flagged": []
+    },
+    "patch_lines": 53,
+    "files_changed": [
+      "src/click/core.py"
+    ],
+    "grading": {
+      "reward": 1.0,
+      "fail_to_pass": {
+        "total": 19,
+        "passed": 19,
+        "failing": []
+      },
+      "pass_to_pass": {
+        "total": 2434,
+        "passed": 2434,
+        "failing": []
+      }
+    },
+    "harbor_exit": 0,
+    "seconds": 70.9,
+    "agent_seconds": 40.2,
+    "cost_usd": 0.1514274,
+    "turns": 5,
+    "served_model": "claude-opus-5-5"
+  },
+  {
+    "task": "option-conflicts-with",
+    "model": "default",
+    "attempt": 1,
+    "reward": 1.0,
+    "audit": {
+      "tool_calls": 7,
+      "flagged": []
+    },
+    "patch_lines": 51,
+    "files_changed": [
+      "src/click/core.py"
+    ],
+    "grading": {
+      "reward": 1.0,
+      "fail_to_pass": {
+        "total": 17,
+        "passed": 17,
+        "failing": []
+      },
+      "pass_to_pass": {
+        "total": 2434,
+        "passed": 2434,
+        "failing": []
+      }
+    },
+    "harbor_exit": 0,
+    "seconds": 85.7,
+    "agent_seconds": 55.8,
+    "cost_usd": 0.2144062,
+    "turns": 8,
+    "served_model": "claude-opus-5-5"
+  },
+  {
+    "task": "option-conflicts-with",
+    "model": "default",
+    "attempt": 2,
+    "reward": 1.0,
+    "audit": {
+      "tool_calls": 11,
+      "flagged": []
+    },
+    "patch_lines": 58,
+    "files_changed": [
+      "src/click/core.py"
+    ],
+    "grading": {
+      "reward": 1.0,
+      "fail_to_pass": {
+        "total": 17,
+        "passed": 17,
+        "failing": []
+      },
+      "pass_to_pass": {
+        "total": 2434,
+        "passed": 2434,
+        "failing": []
+      }
+    },
+    "harbor_exit": 0,
+    "seconds": 72.7,
+    "agent_seconds": 42.9,
+    "cost_usd": 0.1522798,
+    "turns": 12,
+    "served_model": "claude-opus-5-5"
+  },
+  {
+    "task": "prompt-max-attempts",
+    "model": "default",
+    "attempt": 1,
+    "reward": 1.0,
+    "audit": {
+      "tool_calls": 4,
+      "flagged": []
+    },
+    "patch_lines": 30,
+    "files_changed": [
+      "src/click/core.py",
+      "src/click/termui.py"
+    ],
+    "grading": {
+      "reward": 1.0,
+      "fail_to_pass": {
+        "total": 17,
+        "passed": 17,
+        "failing": []
+      },
+      "pass_to_pass": {
+        "total": 2434,
+        "passed": 2434,
+        "failing": []
+      }
+    },
+    "harbor_exit": 0,
+    "seconds": 67.8,
+    "agent_seconds": 36.9,
+    "cost_usd": 0.1638838,
+    "turns": 5,
+    "served_model": "claude-opus-5-5"
+  },
+  {
+    "task": "prompt-max-attempts",
+    "model": "default",
+    "attempt": 2,
+    "reward": 1.0,
+    "audit": {
+      "tool_calls": 5,
+      "flagged": []
+    },
+    "patch_lines": 34,
+    "files_changed": [
+      "src/click/core.py",
+      "src/click/termui.py"
+    ],
+    "grading": {
+      "reward": 1.0,
+      "fail_to_pass": {
+        "total": 17,
+        "passed": 17,
+        "failing": []
+      },
+      "pass_to_pass": {
+        "total": 2434,
+        "passed": 2434,
+        "failing": []
+      }
+    },
+    "harbor_exit": 0,
+    "seconds": 79.4,
+    "agent_seconds": 49.6,
+    "cost_usd": 0.1806042,
+    "turns": 6,
+    "served_model": "claude-opus-5-5"
+  },
+  {
+    "task": "duration-param-type",
+    "model": "sonnet",
+    "attempt": 1,
+    "reward": 1.0,
+    "audit": {
+      "tool_calls": 3,
+      "flagged": []
+    },
+    "patch_lines": 98,
+    "files_changed": [
+      "CHANGES.md",
+      "docs/api.md",
+      "docs/parameter-types.md",
+      "src/click/__init__.py",
+      "src/click/types.py"
+    ],
+    "grading": {
+      "reward": 1.0,
+      "fail_to_pass": {
+        "total": 30,
+        "passed": 30,
+        "failing": []
+      },
+      "pass_to_pass": {
+        "total": 2434,
+        "passed": 2434,
+        "failing": []
+      }
+    },
+    "harbor_exit": 0,
+    "seconds": 61.5,
+    "agent_seconds": 29.3,
+    "cost_usd": 0.0600142,
+    "turns": 4,
+    "served_model": "claude-sonnet-5-5"
+  },
+  {
+    "task": "duration-param-type",
+    "model": "sonnet",
+    "attempt": 2,
+    "reward": 1.0,
+    "audit": {
+      "tool_calls": 3,
+      "flagged": []
+    },
+    "patch_lines": 94,
+    "files_changed": [
+      "CHANGES.md",
+      "docs/api.md",
+      "docs/parameter-types.md",
+      "src/click/__init__.py",
+      "src/click/types.py"
+    ],
+    "grading": {
+      "reward": 1.0,
+      "fail_to_pass": {
+        "total": 30,
+        "passed": 30,
+        "failing": []
+      },
+      "pass_to_pass": {
+        "total": 2434,
+        "passed": 2434,
+        "failing": []
+      }
+    },
+    "harbor_exit": 0,
+    "seconds": 49.5,
+    "agent_seconds": 18.3,
+    "cost_usd": 0.047443599999999995,
+    "turns": 4,
+    "served_model": "claude-sonnet-5-5"
+  },
+  {
+    "task": "format-table-helper",
+    "model": "sonnet",
+    "attempt": 1,
+    "reward": 1.0,
+    "audit": {
+      "tool_calls": 2,
+      "flagged": []
+    },
+    "patch_lines": 53,
+    "files_changed": [
+      "src/click/__init__.py",
+      "src/click/formatting.py"
+    ],
+    "grading": {
+      "reward": 1.0,
+      "fail_to_pass": {
+        "total": 19,
+        "passed": 19,
+        "failing": []
+      },
+      "pass_to_pass": {
+        "total": 2434,
+        "passed": 2434,
+        "failing": []
+      }
+    },
+    "harbor_exit": 0,
+    "seconds": 45.3,
+    "agent_seconds": 14.8,
+    "cost_usd": 0.038871,
+    "turns": 3,
+    "served_model": "claude-sonnet-5-5"
+  },
+  {
+    "task": "format-table-helper",
+    "model": "sonnet",
+    "attempt": 2,
+    "reward": 1.0,
+    "audit": {
+      "tool_calls": 2,
+      "flagged": []
+    },
+    "patch_lines": 46,
+    "files_changed": [
+      "src/click/__init__.py",
+      "src/click/formatting.py"
+    ],
+    "grading": {
+      "reward": 1.0,
+      "fail_to_pass": {
+        "total": 19,
+        "passed": 19,
+        "failing": []
+      },
+      "pass_to_pass": {
+        "total": 2434,
+        "passed": 2434,
+        "failing": []
+      }
+    },
+    "harbor_exit": 0,
+    "seconds": 45.5,
+    "agent_seconds": 14.0,
+    "cost_usd": 0.029485000000000004,
+    "turns": 3,
+    "served_model": "claude-sonnet-5-5"
+  },
+  {
+    "task": "group-command-aliases",
+    "model": "sonnet",
+    "attempt": 1,
+    "reward": 1.0,
+    "audit": {
+      "tool_calls": 4,
+      "flagged": []
+    },
+    "patch_lines": 43,
+    "files_changed": [
+      "src/click/core.py"
+    ],
+    "grading": {
+      "reward": 1.0,
+      "fail_to_pass": {
+        "total": 19,
+        "passed": 19,
+        "failing": []
+      },
+      "pass_to_pass": {
+        "total": 2434,
+        "passed": 2434,
+        "failing": []
+      }
+    },
+    "harbor_exit": 0,
+    "seconds": 58.2,
+    "agent_seconds": 27.7,
+    "cost_usd": 0.0777751,
+    "turns": 5,
+    "served_model": "claude-sonnet-5-5"
+  },
+  {
+    "task": "group-command-aliases",
+    "model": "sonnet",
+    "attempt": 2,
+    "reward": 1.0,
+    "audit": {
+      "tool_calls": 7,
+      "flagged": []
+    },
+    "patch_lines": 45,
+    "files_changed": [
+      "src/click/core.py"
+    ],
+    "grading": {
+      "reward": 1.0,
+      "fail_to_pass": {
+        "total": 19,
+        "passed": 19,
+        "failing": []
+      },
+      "pass_to_pass": {
+        "total": 2434,
+        "passed": 2434,
+        "failing": []
+      }
+    },
+    "harbor_exit": 0,
+    "seconds": 69.3,
+    "agent_seconds": 38.8,
+    "cost_usd": 0.08991110000000001,
+    "turns": 8,
+    "served_model": "claude-sonnet-5-5"
+  },
+  {
+    "task": "option-conflicts-with",
+    "model": "sonnet",
+    "attempt": 1,
+    "reward": 1.0,
+    "audit": {
+      "tool_calls": 5,
+      "flagged": []
+    },
+    "patch_lines": 30,
+    "files_changed": [
+      "src/click/core.py"
+    ],
+    "grading": {
+      "reward": 1.0,
+      "fail_to_pass": {
+        "total": 17,
+        "passed": 17,
+        "failing": []
+      },
+      "pass_to_pass": {
+        "total": 2434,
+        "passed": 2434,
+        "failing": []
+      }
+    },
+    "harbor_exit": 0,
+    "seconds": 55.4,
+    "agent_seconds": 24.1,
+    "cost_usd": 0.0578574,
+    "turns": 6,
+    "served_model": "claude-sonnet-5-5"
+  },
+  {
+    "task": "option-conflicts-with",
+    "model": "sonnet",
+    "attempt": 2,
+    "reward": 1.0,
+    "audit": {
+      "tool_calls": 3,
+      "flagged": []
+    },
+    "patch_lines": 37,
+    "files_changed": [
+      "src/click/core.py"
+    ],
+    "grading": {
+      "reward": 1.0,
+      "fail_to_pass": {
+        "total": 17,
+        "passed": 17,
+        "failing": []
+      },
+      "pass_to_pass": {
+        "total": 2434,
+        "passed": 2434,
+        "failing": []
+      }
+    },
+    "harbor_exit": 0,
+    "seconds": 52.5,
+    "agent_seconds": 23.4,
+    "cost_usd": 0.0455701,
+    "turns": 4,
+    "served_model": "claude-sonnet-5-5"
+  },
+  {
+    "task": "prompt-max-attempts",
+    "model": "sonnet",
+    "attempt": 1,
+    "reward": 1.0,
+    "audit": {
+      "tool_calls": 5,
+      "flagged": []
+    },
+    "patch_lines": 25,
+    "files_changed": [
+      "src/click/core.py",
+      "src/click/termui.py"
+    ],
+    "grading": {
+      "reward": 1.0,
+      "fail_to_pass": {
+        "total": 17,
+        "passed": 17,
+        "failing": []
+      },
+      "pass_to_pass": {
+        "total": 2434,
+        "passed": 2434,
+        "failing": []
+      }
+    },
+    "harbor_exit": 0,
+    "seconds": 53.8,
+    "agent_seconds": 23.9,
+    "cost_usd": 0.0617739,
+    "turns": 6,
+    "served_model": "claude-sonnet-5-5"
+  },
+  {
+    "task": "prompt-max-attempts",
+    "model": "sonnet",
+    "attempt": 2,
+    "reward": 1.0,
+    "audit": {
+      "tool_calls": 5,
+      "flagged": []
+    },
+    "patch_lines": 23,
+    "files_changed": [
+      "src/click/core.py",
+      "src/click/termui.py"
+    ],
+    "grading": {
+      "reward": 1.0,
+      "fail_to_pass": {
+        "total": 17,
+        "passed": 17,
+        "failing": []
+      },
+      "pass_to_pass": {
+        "total": 2434,
+        "passed": 2434,
+        "failing": []
+      }
+    },
+    "harbor_exit": 0,
+    "seconds": 58.9,
+    "agent_seconds": 28.5,
+    "cost_usd": 0.055336899999999994,
+    "turns": 6,
+    "served_model": "claude-sonnet-5-5"
+  },
+  {
+    "task": "duration-param-type",
+    "model": "haiku",
+    "attempt": 1,
+    "reward": 1.0,
+    "audit": {
+      "tool_calls": 4,
+      "flagged": []
+    },
+    "patch_lines": 111,
+    "files_changed": [
+      "CHANGES.md",
+      "docs/api.md",
+      "docs/parameter-types.md",
+      "src/click/__init__.py",
+      "src/click/types.py"
+    ],
+    "grading": {
+      "reward": 1.0,
+      "fail_to_pass": {
+        "total": 30,
+        "passed": 30,
+        "failing": []
+      },
+      "pass_to_pass": {
+        "total": 2434,
+        "passed": 2434,
+        "failing": []
+      }
+    },
+    "harbor_exit": 0,
+    "seconds": 60.5,
+    "agent_seconds": 30.8,
+    "cost_usd": 0.00591184,
+    "turns": 5,
+    "served_model": "claude-haiku-5-5"
+  },
+  {
+    "task": "duration-param-type",
+    "model": "haiku",
+    "attempt": 2,
+    "reward": 1.0,
+    "audit": {
+      "tool_calls": 6,
+      "flagged": []
+    },
+    "patch_lines": 120,
+    "files_changed": [
+      "CHANGES.md",
+      "docs/api.md",
+      "docs/parameter-types.md",
+      "src/click/__init__.py",
+      "src/click/types.py"
+    ],
+    "grading": {
+      "reward": 1.0,
+      "fail_to_pass": {
+        "total": 30,
+        "passed": 30,
+        "failing": []
+      },
+      "pass_to_pass": {
+        "total": 2434,
+        "passed": 2434,
+        "failing": []
+      }
+    },
+    "harbor_exit": 0,
+    "seconds": 74.4,
+    "agent_seconds": 44.2,
+    "cost_usd": 0.0070558800000000005,
+    "turns": 7,
+    "served_model": "claude-haiku-5-5"
+  },
+  {
+    "task": "format-table-helper",
+    "model": "haiku",
+    "attempt": 1,
+    "reward": 1.0,
+    "audit": {
+      "tool_calls": 3,
+      "flagged": []
+    },
+    "patch_lines": 81,
+    "files_changed": [
+      "src/click/__init__.py",
+      "src/click/formatting.py"
+    ],
+    "grading": {
+      "reward": 1.0,
+      "fail_to_pass": {
+        "total": 19,
+        "passed": 19,
+        "failing": []
+      },
+      "pass_to_pass": {
+        "total": 2434,
+        "passed": 2434,
+        "failing": []
+      }
+    },
+    "harbor_exit": 0,
+    "seconds": 55.0,
+    "agent_seconds": 25.7,
+    "cost_usd": 0.0040456,
+    "turns": 4,
+    "served_model": "claude-haiku-5-5"
+  },
+  {
+    "task": "format-table-helper",
+    "model": "haiku",
+    "attempt": 2,
+    "reward": 1.0,
+    "audit": {
+      "tool_calls": 4,
+      "flagged": []
+    },
+    "patch_lines": 86,
+    "files_changed": [
+      "src/click/__init__.py",
+      "src/click/formatting.py"
+    ],
+    "grading": {
+      "reward": 1.0,
+      "fail_to_pass": {
+        "total": 19,
+        "passed": 19,
+        "failing": []
+      },
+      "pass_to_pass": {
+        "total": 2434,
+        "passed": 2434,
+        "failing": []
+      }
+    },
+    "harbor_exit": 0,
+    "seconds": 57.9,
+    "agent_seconds": 28.7,
+    "cost_usd": 0.00428546,
+    "turns": 5,
+    "served_model": "claude-haiku-5-5"
+  },
+  {
+    "task": "group-command-aliases",
+    "model": "haiku",
+    "attempt": 1,
+    "reward": 1.0,
+    "audit": {
+      "tool_calls": 14,
+      "flagged": []
+    },
+    "patch_lines": 77,
+    "files_changed": [
+      "src/click/core.py"
+    ],
+    "grading": {
+      "reward": 1.0,
+      "fail_to_pass": {
+        "total": 19,
+        "passed": 19,
+        "failing": []
+      },
+      "pass_to_pass": {
+        "total": 2434,
+        "passed": 2434,
+        "failing": []
+      }
+    },
+    "harbor_exit": 0,
+    "seconds": 95.9,
+    "agent_seconds": 66.6,
+    "cost_usd": 0.01431586,
+    "turns": 15,
+    "served_model": "claude-haiku-5-5"
+  },
+  {
+    "task": "group-command-aliases",
+    "model": "haiku",
+    "attempt": 2,
+    "reward": 1.0,
+    "audit": {
+      "tool_calls": 16,
+      "flagged": []
+    },
+    "patch_lines": 70,
+    "files_changed": [
+      "src/click/core.py"
+    ],
+    "grading": {
+      "reward": 1.0,
+      "fail_to_pass": {
+        "total": 19,
+        "passed": 19,
+        "failing": []
+      },
+      "pass_to_pass": {
+        "total": 2434,
+        "passed": 2434,
+        "failing": []
+      }
+    },
+    "harbor_exit": 0,
+    "seconds": 81.4,
+    "agent_seconds": 52.4,
+    "cost_usd": 0.01056512,
+    "turns": 17,
+    "served_model": "claude-haiku-5-5"
+  },
+  {
+    "task": "option-conflicts-with",
+    "model": "haiku",
+    "attempt": 1,
+    "reward": 1.0,
+    "audit": {
+      "tool_calls": 16,
+      "flagged": []
+    },
+    "patch_lines": 54,
+    "files_changed": [
+      "src/click/core.py"
+    ],
+    "grading": {
+      "reward": 1.0,
+      "fail_to_pass": {
+        "total": 17,
+        "passed": 17,
+        "failing": []
+      },
+      "pass_to_pass": {
+        "total": 2434,
+        "passed": 2434,
+        "failing": []
+      }
+    },
+    "harbor_exit": 0,
+    "seconds": 217.6,
+    "agent_seconds": 188.1,
+    "cost_usd": 0.014481440000000002,
+    "turns": 17,
+    "served_model": "claude-haiku-5-5"
+  },
+  {
+    "task": "option-conflicts-with",
+    "model": "haiku",
+    "attempt": 2,
+    "reward": 1.0,
+    "audit": {
+      "tool_calls": 13,
+      "flagged": []
+    },
+    "patch_lines": 57,
+    "files_changed": [
+      "src/click/core.py"
+    ],
+    "grading": {
+      "reward": 1.0,
+      "fail_to_pass": {
+        "total": 17,
+        "passed": 17,
+        "failing": []
+      },
+      "pass_to_pass": {
+        "total": 2434,
+        "passed": 2434,
+        "failing": []
+      }
+    },
+    "harbor_exit": 0,
+    "seconds": 189.9,
+    "agent_seconds": 160.7,
+    "cost_usd": 0.010546509999999999,
+    "turns": 14,
+    "served_model": "claude-haiku-5-5"
+  },
+  {
+    "task": "prompt-max-attempts",
+    "model": "haiku",
+    "attempt": 1,
+    "reward": 1.0,
+    "audit": {
+      "tool_calls": 11,
+      "flagged": []
+    },
+    "patch_lines": 31,
+    "files_changed": [
+      "src/click/core.py",
+      "src/click/termui.py"
+    ],
+    "grading": {
+      "reward": 1.0,
+      "fail_to_pass": {
+        "total": 17,
+        "passed": 17,
+        "failing": []
+      },
+      "pass_to_pass": {
+        "total": 2434,
+        "passed": 2434,
+        "failing": []
+      }
+    },
+    "harbor_exit": 0,
+    "seconds": 65.3,
+    "agent_seconds": 37.4,
+    "cost_usd": 0.0086273,
+    "turns": 12,
+    "served_model": "claude-haiku-5-5"
+  },
+  {
+    "task": "prompt-max-attempts",
+    "model": "haiku",
+    "attempt": 2,
+    "reward": 1.0,
+    "audit": {
+      "tool_calls": 5,
+      "flagged": []
+    },
+    "patch_lines": 35,
+    "files_changed": [
+      "src/click/core.py",
+      "src/click/termui.py"
+    ],
+    "grading": {
+      "reward": 1.0,
+      "fail_to_pass": {
+        "total": 17,
+        "passed": 17,
+        "failing": []
+      },
+      "pass_to_pass": {
+        "total": 2434,
+        "passed": 2434,
+        "failing": []
+      }
+    },
+    "harbor_exit": 0,
+    "seconds": 67.6,
+    "agent_seconds": 39.6,
+    "cost_usd": 0.007007780000000002,
+    "turns": 6,
+    "served_model": "claude-haiku-5-5"
+  }
+]

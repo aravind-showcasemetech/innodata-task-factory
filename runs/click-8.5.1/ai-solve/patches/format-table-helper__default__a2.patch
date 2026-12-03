@@ -1,0 +1,108 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..0602fd5 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -37,6 +37,7 @@ from .exceptions import MissingParameter as MissingParameter
+ from .exceptions import NoSuchCommand as NoSuchCommand
+ from .exceptions import NoSuchOption as NoSuchOption
+ from .exceptions import UsageError as UsageError
++from .formatting import format_table as format_table
+ from .formatting import HelpFormatter as HelpFormatter
+ from .formatting import wrap_text as wrap_text
+ from .globals import get_current_context as get_current_context
+diff --git a/src/click/formatting.py b/src/click/formatting.py
+index c4aa2de..f657b85 100644
+--- a/src/click/formatting.py
++++ b/src/click/formatting.py
+@@ -1,6 +1,7 @@
+ from __future__ import annotations
+ 
+ import collections.abc as cabc
++import typing as t
+ from contextlib import contextmanager
+ from gettext import gettext as _
+ 
+@@ -318,3 +319,83 @@ def join_options(options: cabc.Iterable[str]) -> tuple[str, bool]:
+ 
+     rv.sort(key=lambda x: x[0])
+     return ", ".join(x[1] for x in rv), any_prefix_is_slash
++
++
++_TABLE_ALIGNMENTS = ("left", "right", "center")
++
++
++def format_table(
++    rows: cabc.Iterable[cabc.Sequence[t.Any]],
++    headers: cabc.Sequence[t.Any] | None = None,
++    align: cabc.Sequence[str] | None = None,
++    sep: str = "  ",
++) -> str:
++    """Render rows as an aligned plain-text table and return it.
++
++    Every cell is converted with :func:`str`. Column widths ignore ANSI
++    escape sequences, so styled cells line up correctly. Trailing
++    whitespace is removed from every line.
++
++    :param rows: An iterable of row sequences.
++    :param headers: Optional header cells. If given, a header line and a
++        line of dashes are emitted before the rows.
++    :param align: Optional per-column alignment, each one of ``"left"``,
++        ``"right"`` or ``"center"``. Missing entries default to left.
++    :param sep: The string placed between columns.
++
++    .. versionadded:: 8.5
++    """
++    aligns: list[str] = []
++
++    if align is not None:
++        for value in align:
++            if value not in _TABLE_ALIGNMENTS:
++                raise ValueError(
++                    f"Invalid alignment {value!r}, expected 'left', 'right'"
++                    " or 'center'."
++                )
++
++            aligns.append(value)
++
++    str_rows = [[str(cell) for cell in row] for row in rows]
++    str_headers = [str(cell) for cell in headers] if headers is not None else None
++    all_rows = ([str_headers] if str_headers is not None else []) + str_rows
++
++    if not all_rows:
++        return ""
++
++    col_count = max(len(row) for row in all_rows)
++    widths = [0] * col_count
++
++    for row in all_rows:
++        for idx, cell in enumerate(row):
++            widths[idx] = max(widths[idx], term_len(cell))
++
++    def render(row: list[str]) -> str:
++        parts = []
++
++        for idx in range(col_count):
++            cell = row[idx] if idx < len(row) else ""
++            pad = widths[idx] - term_len(cell)
++            mode = aligns[idx] if idx < len(aligns) else "left"
++
++            if mode == "right":
++                parts.append(" " * pad + cell)
++            elif mode == "center":
++                # Match str.center: extra space goes left when the pad and
++                # the column width are both odd.
++                left = pad // 2 + (pad & widths[idx] & 1)
++                parts.append(" " * left + cell + " " * (pad - left))
++            else:
++                parts.append(cell + " " * pad)
++
++        return sep.join(parts).rstrip()
++
++    lines = []
++
++    if str_headers is not None:
++        lines.append(render(str_headers))
++        lines.append(sep.join("-" * w for w in widths).rstrip())
++
++    lines.extend(render(row) for row in str_rows)
++    return "\n".join(lines)

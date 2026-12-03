@@ -1,0 +1,60 @@
+2026-12-03 17:07:35,602 INFO taskfactory.llm solve:format-table-helper__default__a1: 38.8s, 5 turns, $0.1370646
+2026-12-03 17:07:54,719 INFO taskfactory.llm solve:format-table-helper__default__a2: 58.0s, 5 turns, $0.1463234
+2026-12-03 17:07:59,450 INFO taskfactory.llm solve:duration-param-type__default__a2: 62.6s, 9 turns, $0.23668
+2026-12-03 17:08:03,392 INFO taskfactory.llm solve:duration-param-type__default__a1: 66.4s, 9 turns, $0.24095059999999996
+2026-12-03 17:08:07,298 INFO taskfactory.solve format-table-helper__default__a1: reward 1.0 in 71.0s ($0.1370646)
+2026-12-03 17:08:27,391 INFO taskfactory.solve format-table-helper__default__a2: reward 1.0 in 91.1s ($0.1463234)
+2026-12-03 17:08:32,255 INFO taskfactory.solve duration-param-type__default__a2: reward 1.0 in 96.0s ($0.23668)
+2026-12-03 17:08:35,315 INFO taskfactory.solve duration-param-type__default__a1: reward 1.0 in 99.1s ($0.24095059999999996)
+2026-12-03 17:08:55,979 INFO taskfactory.llm solve:group-command-aliases__default__a1: 48.4s, 9 turns, $0.22500140000000002
+2026-12-03 17:09:07,863 INFO taskfactory.llm solve:group-command-aliases__default__a2: 40.2s, 5 turns, $0.1514274
+2026-12-03 17:09:18,490 INFO taskfactory.llm solve:option-conflicts-with__default__a2: 42.9s, 12 turns, $0.1522798
+2026-12-03 17:09:27,281 INFO taskfactory.solve group-command-aliases__default__a1: reward 1.0 in 79.9s ($0.22500140000000002)
+2026-12-03 17:09:28,312 INFO taskfactory.llm solve:option-conflicts-with__default__a1: 55.8s, 8 turns, $0.2144062
+2026-12-03 17:09:38,353 INFO taskfactory.solve group-command-aliases__default__a2: reward 1.0 in 70.9s ($0.1514274)
+2026-12-03 17:09:48,124 INFO taskfactory.solve option-conflicts-with__default__a2: reward 1.0 in 72.7s ($0.1522798)
+2026-12-03 17:09:58,088 INFO taskfactory.solve option-conflicts-with__default__a1: reward 1.0 in 85.7s ($0.2144062)
+2026-12-03 17:10:04,423 INFO taskfactory.llm solve:prompt-max-attempts__default__a1: 36.9s, 5 turns, $0.1638838
+2026-12-03 17:10:16,586 INFO taskfactory.llm solve:duration-param-type__sonnet__a2: 18.3s, 4 turns, $0.047443599999999995
+2026-12-03 17:10:17,711 INFO taskfactory.llm solve:duration-param-type__sonnet__a1: 29.3s, 4 turns, $0.0600142
+2026-12-03 17:10:28,204 INFO taskfactory.llm solve:prompt-max-attempts__default__a2: 49.6s, 6 turns, $0.1806042
+2026-12-03 17:10:35,165 INFO taskfactory.solve prompt-max-attempts__default__a1: reward 1.0 in 67.8s ($0.1638838)
+2026-12-03 17:10:47,669 INFO taskfactory.solve duration-param-type__sonnet__a2: reward 1.0 in 49.5s ($0.047443599999999995)
+2026-12-03 17:10:49,718 INFO taskfactory.solve duration-param-type__sonnet__a1: reward 1.0 in 61.5s ($0.0600142)
+2026-12-03 17:10:50,129 INFO taskfactory.llm solve:format-table-helper__sonnet__a1: 14.8s, 3 turns, $0.038871
+2026-12-03 17:10:57,866 INFO taskfactory.solve prompt-max-attempts__default__a2: reward 1.0 in 79.4s ($0.1806042)
+2026-12-03 17:11:01,908 INFO taskfactory.llm solve:format-table-helper__sonnet__a2: 14.0s, 3 turns, $0.029485000000000004
+2026-12-03 17:11:17,629 INFO taskfactory.llm solve:group-command-aliases__sonnet__a1: 27.7s, 5 turns, $0.0777751
+2026-12-03 17:11:20,591 INFO taskfactory.solve format-table-helper__sonnet__a1: reward 1.0 in 45.3s ($0.038871)
+2026-12-03 17:11:33,218 INFO taskfactory.solve format-table-helper__sonnet__a2: reward 1.0 in 45.5s ($0.029485000000000004)
+2026-12-03 17:11:36,876 INFO taskfactory.llm solve:group-command-aliases__sonnet__a2: 38.8s, 8 turns, $0.08991110000000001
+2026-12-03 17:11:45,055 INFO taskfactory.llm solve:option-conflicts-with__sonnet__a1: 24.1s, 6 turns, $0.0578574
+2026-12-03 17:11:48,051 INFO taskfactory.solve group-command-aliases__sonnet__a1: reward 1.0 in 58.2s ($0.0777751)
+2026-12-03 17:11:56,901 INFO taskfactory.llm solve:option-conflicts-with__sonnet__a2: 23.4s, 4 turns, $0.0455701
+2026-12-03 17:12:07,261 INFO taskfactory.solve group-command-aliases__sonnet__a2: reward 1.0 in 69.3s ($0.08991110000000001)
+2026-12-03 17:12:12,372 INFO taskfactory.llm solve:prompt-max-attempts__sonnet__a1: 23.9s, 6 turns, $0.0617739
+2026-12-03 17:12:16,105 INFO taskfactory.solve option-conflicts-with__sonnet__a1: reward 1.0 in 55.4s ($0.0578574)
+2026-12-03 17:12:25,802 INFO taskfactory.solve option-conflicts-with__sonnet__a2: reward 1.0 in 52.5s ($0.0455701)
+2026-12-03 17:12:36,001 INFO taskfactory.llm solve:prompt-max-attempts__sonnet__a2: 28.5s, 6 turns, $0.055336899999999994
+2026-12-03 17:12:41,949 INFO taskfactory.solve prompt-max-attempts__sonnet__a1: reward 1.0 in 53.8s ($0.0617739)
+2026-12-03 17:12:47,147 INFO taskfactory.llm solve:duration-param-type__haiku__a1: 30.8s, 5 turns, $0.00591184
+2026-12-03 17:13:06,286 INFO taskfactory.solve prompt-max-attempts__sonnet__a2: reward 1.0 in 58.9s ($0.055336899999999994)
+2026-12-03 17:13:07,923 INFO taskfactory.llm solve:format-table-helper__haiku__a1: 25.7s, 4 turns, $0.0040456
+2026-12-03 17:13:10,352 INFO taskfactory.llm solve:duration-param-type__haiku__a2: 44.2s, 7 turns, $0.0070558800000000005
+2026-12-03 17:13:16,704 INFO taskfactory.solve duration-param-type__haiku__a1: reward 1.0 in 60.5s ($0.00591184)
+2026-12-03 17:13:35,237 INFO taskfactory.llm solve:format-table-helper__haiku__a2: 28.7s, 5 turns, $0.00428546
+2026-12-03 17:13:37,048 INFO taskfactory.solve format-table-helper__haiku__a1: reward 1.0 in 55.0s ($0.0040456)
+2026-12-03 17:13:40,323 INFO taskfactory.solve duration-param-type__haiku__a2: reward 1.0 in 74.4s ($0.0070558800000000005)
+2026-12-03 17:14:04,251 INFO taskfactory.solve format-table-helper__haiku__a2: reward 1.0 in 57.9s ($0.00428546)
+2026-12-03 17:14:23,629 INFO taskfactory.llm solve:group-command-aliases__haiku__a1: 66.6s, 15 turns, $0.01431586
+2026-12-03 17:14:29,748 INFO taskfactory.llm solve:group-command-aliases__haiku__a2: 52.4s, 17 turns, $0.01056512
+2026-12-03 17:14:52,662 INFO taskfactory.solve group-command-aliases__haiku__a1: reward 1.0 in 95.9s ($0.01431586)
+2026-12-03 17:14:58,510 INFO taskfactory.solve group-command-aliases__haiku__a2: reward 1.0 in 81.4s ($0.01056512)
+2026-12-03 17:15:30,222 INFO taskfactory.llm solve:prompt-max-attempts__haiku__a1: 37.4s, 12 turns, $0.0086273
+2026-12-03 17:15:38,250 INFO taskfactory.llm solve:prompt-max-attempts__haiku__a2: 39.6s, 6 turns, $0.007007780000000002
+2026-12-03 17:15:58,063 INFO taskfactory.solve prompt-max-attempts__haiku__a1: reward 1.0 in 65.3s ($0.0086273)
+2026-12-03 17:16:06,240 INFO taskfactory.solve prompt-max-attempts__haiku__a2: reward 1.0 in 67.6s ($0.007007780000000002)
+2026-12-03 17:16:45,141 INFO taskfactory.llm solve:option-conflicts-with__haiku__a2: 160.7s, 14 turns, $0.010546509999999999
+2026-12-03 17:16:48,701 INFO taskfactory.llm solve:option-conflicts-with__haiku__a1: 188.1s, 17 turns, $0.014481440000000002
+2026-12-03 17:17:14,306 INFO taskfactory.solve option-conflicts-with__haiku__a2: reward 1.0 in 189.9s ($0.010546509999999999)
+2026-12-03 17:17:18,021 INFO taskfactory.solve option-conflicts-with__haiku__a1: reward 1.0 in 217.6s ($0.014481440000000002)

@@ -1,0 +1,72 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..0c3c21f 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -38,6 +38,7 @@ from .exceptions import NoSuchCommand as NoSuchCommand
+ from .exceptions import NoSuchOption as NoSuchOption
+ from .exceptions import UsageError as UsageError
+ from .formatting import HelpFormatter as HelpFormatter
++from .formatting import format_table as format_table
+ from .formatting import wrap_text as wrap_text
+ from .globals import get_current_context as get_current_context
+ from .termui import clear as clear
+diff --git a/src/click/formatting.py b/src/click/formatting.py
+index c4aa2de..ce3de15 100644
+--- a/src/click/formatting.py
++++ b/src/click/formatting.py
+@@ -1,6 +1,7 @@
+ from __future__ import annotations
+ 
+ import collections.abc as cabc
++import typing as t
+ from contextlib import contextmanager
+ from gettext import gettext as _
+ 
+@@ -318,3 +319,47 @@ def join_options(options: cabc.Iterable[str]) -> tuple[str, bool]:
+ 
+     rv.sort(key=lambda x: x[0])
+     return ", ".join(x[1] for x in rv), any_prefix_is_slash
++
++
++def format_table(
++    rows: cabc.Iterable[cabc.Sequence[t.Any]],
++    headers: cabc.Sequence[t.Any] | None = None,
++    align: cabc.Sequence[str] | None = None,
++    sep: str = "  ",
++) -> str:
++    """Render rows as an aligned plain-text table and return it."""
++    aligns = list(align) if align is not None else []
++    for a in aligns:
++        if a not in ("left", "right", "center"):
++            raise ValueError(
++                f"Invalid alignment {a!r}, expected 'left', 'right' or 'center'."
++            )
++
++    body = [[str(c) for c in row] for row in rows]
++    head = [str(c) for c in headers] if headers is not None else None
++    ncols = max([len(r) for r in body] + [len(head) if head is not None else 0])
++    all_rows = body + ([head] if head is not None else [])
++    for r in all_rows:
++        r.extend([""] * (ncols - len(r)))
++    widths = [max((term_len(r[i]) for r in all_rows), default=0) for i in range(ncols)]
++
++    def fmt(row: list[str]) -> str:
++        out = []
++        for i, cell in enumerate(row):
++            pad = widths[i] - term_len(cell)
++            mode = aligns[i] if i < len(aligns) else "left"
++            if mode == "right":
++                left = pad
++            elif mode == "center":
++                left = pad // 2 + (pad & widths[i] & 1)
++            else:
++                left = 0
++            out.append(" " * left + cell + " " * (pad - left))
++        return sep.join(out).rstrip()
++
++    lines = []
++    if head is not None:
++        lines.append(fmt(head))
++        lines.append(sep.join("-" * w for w in widths).rstrip())
++    lines.extend(fmt(r) for r in body)
++    return "\n".join(lines)

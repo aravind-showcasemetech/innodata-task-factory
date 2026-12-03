@@ -1,6 +1,7 @@
 """Fast tests for the pipeline's deterministic parts (no Docker, no model)."""
 
 import importlib.util
+import json
 import tomllib
 from pathlib import Path
 
@@ -184,3 +185,48 @@ def test_every_file_and_subprocess_call_states_its_encoding():
                     and "encoding" not in keys:
                 problems.append(where)
     assert problems == []
+
+
+def _raw_session(ws):
+    return "\n".join(json.dumps(e) for e in [
+        {"type": "system", "subtype": "init", "slash_commands": ["private-skill"],
+         "cwd": f"{ws}/repo"},
+        {"type": "system", "subtype": "hook_response", "output": "/root/.claude/plugins/x"},
+        {"type": "rate_limit_event", "rate_limit_info": {"status": "allowed"}},
+        {"type": "assistant", "message": {"model": "m", "content": [
+            {"type": "thinking", "thinking": "secret thoughts"},
+            {"type": "tool_use", "name": "Bash",
+             "input": {"command": f"cd {ws}/repo && cat /tmp/claude-0/abc/scratchpad/t.py"}}]}},
+        {"type": "user", "message": {"content": [{"type": "tool_result", "content": "ok"}]}},
+        {"type": "result", "subtype": "success", "num_turns": 2, "total_cost_usd": 0.01,
+         "modelUsage": {"m": {}}, "session_id": "s"},
+    ])
+
+
+def test_sanitize_transcript_keeps_the_work_and_drops_the_machine(tmp_path):
+    from taskfactory.solve import sanitize_transcript
+
+    ws = tmp_path / "attempt"
+    clean = sanitize_transcript(_raw_session(ws.as_posix()), ws)
+    for private in ("private-skill", "/root/.claude", "rate_limit", "secret thoughts",
+                    "/tmp/claude-0", ws.as_posix(), "session_id"):
+        assert private not in clean
+    events = [json.loads(line) for line in clean.splitlines()]
+    assert [e["type"] for e in events] == ["assistant", "user", "result"]
+    assert "cd <workspace> && cat <agent-scratch>" in events[0]["content"][0]["input"]["command"]
+
+
+def test_audit_reads_raw_and_cleaned_logs_and_flags_task_files(tmp_path):
+    from taskfactory.solve import audit, sanitize_transcript
+
+    ws = tmp_path / "attempt"
+    factory = tmp_path / "factory"
+    raw = _raw_session(ws.as_posix()).replace(
+        "&& cat", f"&& cat {factory}/runs/x/tasks/t/solution/solution.patch &&")
+    raw_file, clean_file = tmp_path / "raw.jsonl", tmp_path / "clean.jsonl"
+    raw_file.write_text(raw, encoding="utf-8")
+    clean_file.write_text(sanitize_transcript(raw, ws), encoding="utf-8")
+    for f in (raw_file, clean_file):
+        result = audit(f, ws, [factory])
+        assert result["tool_calls"] == 1
+        assert result["flagged"] and "solution.patch" in result["flagged"][0]["matched"]

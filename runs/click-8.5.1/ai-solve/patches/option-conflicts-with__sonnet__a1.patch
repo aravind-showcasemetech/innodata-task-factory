@@ -1,0 +1,59 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..1f6fe1c 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1371,9 +1371,33 @@ class Command:
+         parser = self.make_parser(ctx)
+         opts, args, param_order = parser.parse_args(args=args)
+ 
+-        for param in iter_params_for_processing(param_order, self.get_params(ctx)):
++        all_params = self.get_params(ctx)
++        for param in iter_params_for_processing(param_order, all_params):
+             _, args = param.handle_parse_result(ctx, opts, args)
+ 
++        if not ctx.resilient_parsing:
++            by_name = {p.name: p for p in all_params}
++            explicit = (ParameterSource.COMMANDLINE, ParameterSource.ENVIRONMENT)
++            for param in all_params:
++                names = getattr(param, "conflicts_with", ())
++                if not names:
++                    continue
++                for name in names:
++                    if name not in by_name:
++                        raise TypeError(
++                            f"Option {param.get_error_hint(ctx)} conflicts with"
++                            f" unknown parameter '{name}'."
++                        )
++                if param.name is None or ctx.get_parameter_source(param.name) not in explicit:
++                    continue
++                for name in names:
++                    if ctx.get_parameter_source(name) in explicit:
++                        raise UsageError(
++                            f"Option {param.get_error_hint(ctx)} cannot be used"
++                            f" together with {by_name[name].get_error_hint(ctx)}.",
++                            ctx=ctx,
++                        )
++
+         # We now have all parameters' values into `ctx.params`, but the data may contain
+         # the `UNSET` sentinel.
+         # Convert `UNSET` to `None` to ensure that the user doesn't see `UNSET`.
+@@ -2999,8 +3023,10 @@ class Option(Parameter):
+         show_choices: bool = True,
+         show_envvar: bool = False,
+         deprecated: bool | str = False,
++        conflicts_with: cabc.Sequence[str] | None = None,
+         **attrs: t.Any,
+     ) -> None:
++        self.conflicts_with: tuple[str, ...] = tuple(conflicts_with or ())
+         super().__init__(
+             param_decls,
+             type=type,
+@@ -3217,6 +3243,8 @@ class Option(Parameter):
+             count=self.count,
+             hidden=self.hidden,
+         )
++        if self.conflicts_with:
++            info_dict["conflicts_with"] = list(self.conflicts_with)
+         return info_dict
+ 
+     def get_default(

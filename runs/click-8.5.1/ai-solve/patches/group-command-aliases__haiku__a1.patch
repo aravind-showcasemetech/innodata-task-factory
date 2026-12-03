@@ -1,0 +1,142 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..e29d167 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -64,7 +64,8 @@ def _complete_visible_commands(
+     ctx: Context, incomplete: str
+ ) -> cabc.Iterator[tuple[str, Command]]:
+     """List all the subcommands of a group that start with the
+-    incomplete value and aren't hidden.
++    incomplete value and aren't hidden. Each command's aliases are
++    yielded after its primary name.
+ 
+     :param ctx: Invocation context for the group.
+     :param incomplete: Value being completed. May be empty.
+@@ -72,11 +73,24 @@ def _complete_visible_commands(
+     multi = t.cast(Group, ctx.command)
+ 
+     for name in multi.list_commands(ctx):
+-        if name.startswith(incomplete):
+-            command = multi.get_command(ctx, name)
++        command = multi.get_command(ctx, name)
+ 
+-            if command is not None and not command.hidden:
+-                yield name, command
++        if command is None or command.hidden:
++            continue
++
++        for candidate in (name, *command.aliases):
++            if candidate.startswith(incomplete):
++                yield candidate, command
++
++
++def _format_command_label(name: str, command: Command) -> str:
++    """The name shown in a group's help listing, followed by the
++    command's aliases in parentheses if it has any.
++    """
++    if not command.aliases:
++        return name
++
++    return f"{name} ({', '.join(command.aliases)})"
+ 
+ 
+ def _check_nested_chain(
+@@ -1047,6 +1061,7 @@ class Command:
+         no_args_is_help: bool = False,
+         hidden: bool = False,
+         deprecated: bool | str = False,
++        aliases: cabc.Sequence[str] | None = None,
+     ) -> None:
+         #: the name the command thinks it has.  Upon registering a command
+         #: on a :class:`Group` the group will default the command name
+@@ -1054,6 +1069,10 @@ class Command:
+         #: :class:`Context`\'s :attr:`~Context.info_name` attribute.
+         self.name = name
+ 
++        #: Alternative names the command can be invoked with when it is
++        #: registered on a :class:`Group`, in declared order.
++        self.aliases: tuple[str, ...] = tuple(aliases) if aliases is not None else ()
++
+         if context_settings is None:
+             context_settings = {}
+ 
+@@ -1808,6 +1827,24 @@ class Group(Command):
+         if name is None:
+             raise TypeError("Command has no name.")
+         _check_nested_chain(self, name, cmd, register=True)
++
++        # The entry being replaced under ``name`` is not considered in use.
++        taken: set[str] = set()
++
++        for key, other in self.commands.items():
++            if key != name:
++                taken.add(key)
++                taken.update(other.aliases)
++
++        for candidate in (name, *cmd.aliases):
++            if candidate in taken:
++                raise ValueError(
++                    f"Command name or alias {candidate!r} is already used"
++                    f" in group {self.name!r}."
++                )
++
++            taken.add(candidate)
++
+         self.commands[name] = cmd
+ 
+     @t.overload
+@@ -1958,9 +1995,19 @@ class Group(Command):
+ 
+     def get_command(self, ctx: Context, cmd_name: str) -> Command | None:
+         """Given a context and a command name, this returns a :class:`Command`
+-        object if it exists or returns ``None``.
++        object if it exists or returns ``None``. A command's aliases are
++        also matched, returning the same command as its primary name.
+         """
+-        return self.commands.get(cmd_name)
++        cmd = self.commands.get(cmd_name)
++
++        if cmd is not None:
++            return cmd
++
++        for command in self.commands.values():
++            if cmd_name in command.aliases:
++                return command
++
++        return None
+ 
+     def list_commands(self, ctx: Context) -> list[str]:
+         """Returns a list of subcommand names in the order they should appear."""
+@@ -1992,12 +2039,15 @@ class Group(Command):
+ 
+         # allow for 3 times the default spacing
+         if len(commands):
+-            limit = formatter.width - 6 - max(len(cmd[0]) for cmd in commands)
++            labels = [
++                _format_command_label(subcommand, cmd) for subcommand, cmd in commands
++            ]
++            limit = formatter.width - 6 - max(len(label) for label in labels)
+ 
+             rows = []
+-            for subcommand, cmd in commands:
++            for label, (_subcommand, cmd) in zip(labels, commands, strict=True):
+                 help = cmd.get_short_help_str(limit)
+-                rows.append((subcommand, help))
++                rows.append((label, help))
+ 
+             if rows:
+                 with formatter.section(_("Commands")):
+@@ -2108,7 +2158,12 @@ class Group(Command):
+         if cmd is None and not ctx.resilient_parsing:
+             if _split_opt(cmd_name)[0]:
+                 self.parse_args(ctx, args)
+-            raise NoSuchCommand(cmd_name, possibilities=self.commands, ctx=ctx)
++            possibilities = [
++                possibility
++                for name, command in self.commands.items()
++                for possibility in (name, *command.aliases)
++            ]
++            raise NoSuchCommand(cmd_name, possibilities=possibilities, ctx=ctx)
+         return cmd_name if cmd else None, cmd, args[1:]
+ 
+     def shell_complete(self, ctx: Context, incomplete: str) -> list[CompletionItem]:

@@ -1,0 +1,155 @@
+diff --git a/CHANGES.md b/CHANGES.md
+index 9fdc700..1ac0c39 100644
+--- a/CHANGES.md
++++ b/CHANGES.md
+@@ -1,3 +1,7 @@
++## Unreleased
++
++- Add {class}`Duration` parameter type, which converts strings like `1h30m` into `datetime.timedelta`.
++
+ ## Version 8.5.1
+ 
+ Released 2026-11-09
+diff --git a/docs/api.md b/docs/api.md
+index df62cf5..23c0d94 100644
+--- a/docs/api.md
++++ b/docs/api.md
+@@ -256,6 +256,10 @@ classes and functions.
+ .. autoclass:: DateTime
+ ```
+ 
++```{eval-rst}
++.. autoclass:: Duration
++```
++
+ ```{eval-rst}
+ .. autoclass:: Tuple
+ ```
+diff --git a/docs/parameter-types.md b/docs/parameter-types.md
+index 470eb07..8a92b06 100644
+--- a/docs/parameter-types.md
++++ b/docs/parameter-types.md
+@@ -133,6 +133,11 @@ The supported parameter {ref}`click-api-types` are
+        :noindex:
+ ```
+ 
++```{eval-rst}
++*   .. autoclass:: Duration
++       :noindex:
++```
++
+ ```{eval-rst}
+ *   .. autoclass:: File
+        :noindex:
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..61f8c42 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -56,6 +56,7 @@ from .termui import unstyle as unstyle
+ from .types import BOOL as BOOL
+ from .types import Choice as Choice
+ from .types import DateTime as DateTime
++from .types import Duration as Duration
+ from .types import File as File
+ from .types import FLOAT as FLOAT
+ from .types import FloatRange as FloatRange
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..ef886d1 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -7,8 +7,10 @@ import os
+ import stat
+ import sys
+ import typing as t
++import re
+ import uuid
+ from datetime import datetime
++from datetime import timedelta
+ from gettext import gettext as _
+ from gettext import ngettext
+ 
+@@ -515,6 +517,84 @@ class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):
+         return [CompletionItem(c) for c in matched]
+ 
+ 
++class DurationInfoDict(ParamTypeInfoDict):
++    min: timedelta | None
++    max: timedelta | None
++
++
++class Duration(ParamType[timedelta]):
++    """Converts strings like ``1h30m`` into :class:`datetime.timedelta`.
++
++    Parts use the units ``d``, ``h``, ``m``, ``s`` (case-insensitive), each at
++    most once and in that order. A bare integer is a number of seconds.
++
++    :param min: Inclusive lower bound, or ``None``.
++    :param max: Inclusive upper bound, or ``None``.
++    """
++
++    name = "duration"
++
++    _pattern = re.compile(
++        r"(?:([0-9]+)[dD])?(?:([0-9]+)[hH])?(?:([0-9]+)[mM])?(?:([0-9]+)[sS])?"
++    )
++
++    def __init__(self, min: timedelta | None = None, max: timedelta | None = None):
++        self.min = min
++        self.max = max
++
++    def to_info_dict(self) -> DurationInfoDict:  # type: ignore[override]
++        info_dict = super().to_info_dict()
++        info_dict.update(min=self.min, max=self.max)  # type: ignore[typeddict-item]
++        return info_dict  # type: ignore[return-value]
++
++    def convert(
++        self, value: t.Any, param: Parameter | None, ctx: Context | None
++    ) -> timedelta:
++        if isinstance(value, timedelta):
++            return value
++
++        result = None
++        if isinstance(value, str) and value.isascii():
++            try:
++                if re.fullmatch(r"[0-9]+", value):
++                    result = timedelta(seconds=int(value))
++                else:
++                    m = self._pattern.fullmatch(value)
++                    if m is not None and value:
++                        d, h, mi, s = (int(g) if g else 0 for g in m.groups())
++                        result = timedelta(days=d, hours=h, minutes=mi, seconds=s)
++            except (OverflowError, ValueError):
++                result = None
++
++        if result is None:
++            self.fail(
++                _("{value!r} is not a valid duration.").format(value=value),
++                param,
++                ctx,
++            )
++
++        if self.min is not None and result < self.min:
++            self.fail(
++                _("{value!r} is shorter than the minimum duration {min}.").format(
++                    value=value, min=self.min
++                ),
++                param,
++                ctx,
++            )
++        if self.max is not None and result > self.max:
++            self.fail(
++                _("{value!r} is longer than the maximum duration {max}.").format(
++                    value=value, max=self.max
++                ),
++                param,
++                ctx,
++            )
++        return result
++
++    def __repr__(self) -> str:
++        return "DURATION"
++
++
+ class DateTimeInfoDict(ParamTypeInfoDict):
+     formats: cabc.Sequence[str]
+ 

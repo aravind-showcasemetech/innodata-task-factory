@@ -1,0 +1,97 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..a364ab0 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -72,11 +72,14 @@ def _complete_visible_commands(
+     multi = t.cast(Group, ctx.command)
+ 
+     for name in multi.list_commands(ctx):
+-        if name.startswith(incomplete):
+-            command = multi.get_command(ctx, name)
++        command = multi.get_command(ctx, name)
+ 
+-            if command is not None and not command.hidden:
+-                yield name, command
++        if command is None or command.hidden:
++            continue
++
++        for n in (name, *command.aliases):
++            if n.startswith(incomplete):
++                yield n, command
+ 
+ 
+ def _check_nested_chain(
+@@ -1047,6 +1050,7 @@ class Command:
+         no_args_is_help: bool = False,
+         hidden: bool = False,
+         deprecated: bool | str = False,
++        aliases: cabc.Sequence[str] | None = None,
+     ) -> None:
+         #: the name the command thinks it has.  Upon registering a command
+         #: on a :class:`Group` the group will default the command name
+@@ -1076,6 +1080,8 @@ class Command:
+         self.no_args_is_help = no_args_is_help
+         self.hidden = hidden
+         self.deprecated = deprecated
++        #: alternative names for this command, used by :class:`Group`.
++        self.aliases: tuple[str, ...] = tuple(aliases) if aliases else ()
+ 
+     def to_info_dict(self, ctx: Context) -> dict[str, t.Any]:
+         return {
+@@ -1808,6 +1814,20 @@ class Group(Command):
+         if name is None:
+             raise TypeError("Command has no name.")
+         _check_nested_chain(self, name, cmd, register=True)
++        used: set[str] = set()
++        for key, other in self.commands.items():
++            if key == name:
++                continue
++            used.add(key)
++            used.update(other.aliases)
++        seen: set[str] = set()
++        for n in (name, *cmd.aliases):
++            if n in used or n in seen:
++                raise ValueError(
++                    f"Command name or alias {n!r} is already used in group"
++                    f" {self.name!r}."
++                )
++            seen.add(n)
+         self.commands[name] = cmd
+ 
+     @t.overload
+@@ -1960,7 +1980,13 @@ class Group(Command):
+         """Given a context and a command name, this returns a :class:`Command`
+         object if it exists or returns ``None``.
+         """
+-        return self.commands.get(cmd_name)
++        rv = self.commands.get(cmd_name)
++        if rv is not None:
++            return rv
++        for cmd in self.commands.values():
++            if cmd_name in cmd.aliases:
++                return cmd
++        return None
+ 
+     def list_commands(self, ctx: Context) -> list[str]:
+         """Returns a list of subcommand names in the order they should appear."""
+@@ -1988,6 +2014,8 @@ class Group(Command):
+             if cmd.hidden:
+                 continue
+ 
++            if cmd.aliases:
++                subcommand = f"{subcommand} ({', '.join(cmd.aliases)})"
+             commands.append((subcommand, cmd))
+ 
+         # allow for 3 times the default spacing
+@@ -2108,7 +2136,10 @@ class Group(Command):
+         if cmd is None and not ctx.resilient_parsing:
+             if _split_opt(cmd_name)[0]:
+                 self.parse_args(ctx, args)
+-            raise NoSuchCommand(cmd_name, possibilities=self.commands, ctx=ctx)
++            possibilities = list(self.commands)
++            for c in self.commands.values():
++                possibilities.extend(c.aliases)
++            raise NoSuchCommand(cmd_name, possibilities=possibilities, ctx=ctx)
+         return cmd_name if cmd else None, cmd, args[1:]
+ 
+     def shell_complete(self, ctx: Context, incomplete: str) -> list[CompletionItem]:

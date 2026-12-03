@@ -68,6 +68,14 @@ stage runs for real):
 python scripts/dry_run.py --repo-path ../click --out runs/dry-run
 ```
 
+AI solve test: a coding agent solves each task from its `instruction.md` alone (fresh copy of
+the repository, no history, no tests or solution), and the task's own Harbor verifier grades its
+patch. Session logs are audited for any look at the task's files:
+
+```bash
+taskfactory solve runs/click-8.5.1/tasks/* --repo-path ../click --model default --model haiku --attempts 2 --out ai-solve
+```
+
 Unit tests: `pip install pytest && pytest tests`.
 
 ## What a task looks like
@@ -97,6 +105,11 @@ contains `report.md` (summary table), `tasks/` (the Harbor task
 packages), `evidence/` (per task: test lists, mutation survivors, review, Harbor rewards),
 `ideas.json` (every idea proposed, the novelty verdicts and why ideas were skipped),
 `candidates/` (what the authoring agent produced), and `pipeline.log`.
+
+`runs/click-8.5.1/ai-solve/` is the AI solve test of those tasks: three Claude models (Opus,
+Sonnet, Haiku), two attempts each, solved all 30 attempts from the requirement alone with no
+regressions, and the audit found no look at any task's tests or solution. See
+`solve-report.md` and `docs/TECHNICAL.md` section 8 for what this does and does not show.
 
 `examples/seed/path-extensions/` is the one hand-written task. It is the pattern shown to the
 model and is not counted among the generated tasks.

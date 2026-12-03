@@ -1,0 +1,112 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..0602fd5 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -37,6 +37,7 @@ from .exceptions import MissingParameter as MissingParameter
+ from .exceptions import NoSuchCommand as NoSuchCommand
+ from .exceptions import NoSuchOption as NoSuchOption
+ from .exceptions import UsageError as UsageError
++from .formatting import format_table as format_table
+ from .formatting import HelpFormatter as HelpFormatter
+ from .formatting import wrap_text as wrap_text
+ from .globals import get_current_context as get_current_context
+diff --git a/src/click/formatting.py b/src/click/formatting.py
+index c4aa2de..f127fdf 100644
+--- a/src/click/formatting.py
++++ b/src/click/formatting.py
+@@ -3,6 +3,7 @@ from __future__ import annotations
+ import collections.abc as cabc
+ from contextlib import contextmanager
+ from gettext import gettext as _
++import typing as t
+ 
+ from ._compat import term_len
+ from .parser import _split_opt
+@@ -318,3 +319,87 @@ def join_options(options: cabc.Iterable[str]) -> tuple[str, bool]:
+ 
+     rv.sort(key=lambda x: x[0])
+     return ", ".join(x[1] for x in rv), any_prefix_is_slash
++
++
++_TABLE_ALIGNS = ("left", "right", "center")
++
++
++def format_table(
++    rows: cabc.Iterable[cabc.Sequence[t.Any]],
++    headers: cabc.Sequence[t.Any] | None = None,
++    align: cabc.Sequence[str] | None = None,
++    sep: str = "  ",
++) -> str:
++    """Render rows as an aligned plain-text table and return it as a string.
++
++    Cells are converted with :func:`str`. Column widths are computed from the
++    display length of each cell, so ANSI styling does not affect padding.
++
++    :param rows: the rows of the table, each a sequence of cells.
++    :param headers: optional header cells. If given, a header line and a
++        dash separator line are placed above the rows.
++    :param align: optional per-column alignment, each ``"left"``,
++        ``"right"`` or ``"center"``. Missing entries default to ``"left"``.
++    :param sep: the string placed between columns.
++
++    .. versionadded:: 8.6
++    """
++    if align is not None:
++        align_list = list(align)
++        for value in align_list:
++            if value not in _TABLE_ALIGNS:
++                raise ValueError(
++                    f"Invalid alignment {value!r}, expected 'left', 'right' or 'center'."
++                )
++    else:
++        align_list = []
++
++    str_rows = [[str(cell) for cell in row] for row in rows]
++    header_cells = (
++        [str(cell) for cell in headers] if headers is not None else None
++    )
++
++    if not str_rows and header_cells is None:
++        return ""
++
++    ncols = max(
++        [len(row) for row in str_rows]
++        + ([len(header_cells)] if header_cells is not None else [])
++    )
++
++    def pad_row(cells: list[str]) -> list[str]:
++        return cells + [""] * (ncols - len(cells))
++
++    str_rows = [pad_row(row) for row in str_rows]
++    if header_cells is not None:
++        header_cells = pad_row(header_cells)
++
++    widths = [0] * ncols
++    all_rows = str_rows + ([header_cells] if header_cells is not None else [])
++    for row in all_rows:
++        for i, cell in enumerate(row):
++            widths[i] = max(widths[i], term_len(cell))
++
++    aligns = align_list + ["left"] * (ncols - len(align_list))
++
++    def format_line(cells: list[str]) -> str:
++        parts = []
++        for i, cell in enumerate(cells):
++            fill = widths[i] - term_len(cell)
++            how = aligns[i]
++            if how == "right":
++                parts.append(" " * fill + cell)
++            elif how == "center":
++                # Same split as str.center(), computed on the display length.
++                left = fill // 2 + (fill & widths[i] & 1)
++                parts.append(" " * left + cell + " " * (fill - left))
++            else:
++                parts.append(cell + " " * fill)
++        return sep.join(parts).rstrip()
++
++    lines: list[str] = []
++    if header_cells is not None:
++        lines.append(format_line(header_cells))
++        lines.append(sep.join("-" * w for w in widths).rstrip())
++    lines.extend(format_line(row) for row in str_rows)
++    return "\n".join(lines)

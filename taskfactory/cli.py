@@ -50,6 +50,9 @@ def main(argv: list[str] | None = None) -> int:
     solve.add_argument("--attempts", type=int, default=1)
     solve.add_argument("--jobs", type=int, default=3)
     solve.add_argument("--out", type=Path, default=Path("ai-solve"))
+    solve.add_argument("--reaudit", action="store_true",
+                       help="only re-check the session logs of the run in --out and rewrite "
+                       "its report")
 
     seed = sub.add_parser("seed", help="package a hand-written candidate folder as a task")
     seed.add_argument("candidate", type=Path)
@@ -96,10 +99,14 @@ def main(argv: list[str] | None = None) -> int:
         return 0 if all_ok else 1
 
     if args.command == "solve":
-        from .solve import run_solve
+        from .solve import reaudit, run_solve
 
         models = [None if m == "default" else m for m in (args.model or ["default"])]
         out = args.out.resolve()
+        if args.reaudit:
+            reaudit(out, args.repo_path.resolve(), args.task_dirs[0].resolve().parent)
+            print((out / "solve-report.md").read_text(encoding="utf-8"))
+            return 0
         out.mkdir(parents=True, exist_ok=True)
         logging.getLogger().addHandler(_file_handler(out / "solve.log"))
         results = run_solve([t.resolve() for t in args.task_dirs], args.repo_path.resolve(),

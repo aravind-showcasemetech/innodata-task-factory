@@ -167,6 +167,38 @@ What manual inspection found (left as generated, recorded here rather than fixed
 - The other surviving mutants change an error message the requirement does not fix, or a
   constant with no visible effect (equivalent mutants).
 
+### AI solve test
+
+`taskfactory solve` checks the tasks from the solver's side. For each task, a Claude Code agent
+gets only `instruction.md` and a fresh copy of click at the base commit (exported with
+`git archive`: no history, none of the task's tests or solution, in a temporary folder outside
+the factory). Its changes outside `tests/` replace the reference patch in a scratch copy of the
+task, and the task's own Harbor verifier grades them, so each score is the Harbor reward for that
+agent's work. Every session log is audited: no tool call may name the factory's tasks or
+candidates, the task's folder, the original clone (which has upstream history), or a task-only
+file (`solution.patch`, `fail_to_pass`, `pass_to_pass`, `grading.json`). The published logs keep
+the agent's messages and tool calls and drop everything about the machine and account.
+
+Result (`runs/click-8.5.1/ai-solve/`), 3 models x 5 tasks x 2 attempts:
+
+| Model | Fully solved | Mean reward | Median turns | Agent time | Cost |
+|---|---|---|---|---|---|
+| claude-opus-5-5 | 10/10 | 1.00 | 7 | 8.3 min | $1.85 |
+| claude-sonnet-5-5 | 10/10 | 1.00 | 4.5 | 4.0 min | $0.56 |
+| claude-haiku-5-5 | 10/10 | 1.00 | 9.5 | 11.2 min | $0.09 |
+
+No attempt broke an existing test, and the audit found no call that looked at a task's tests or
+solution (194 tool calls). What this shows, and what it does not:
+
+- **The requirements are complete and fair.** Every model reached 1.0 from the requirement
+  alone, so nothing the tests check is missing from `instruction.md`. This confirms the clarity
+  review independently.
+- **These five tasks are easy for current models.** They do not separate a small model from a
+  large one; the smaller model needs more turns and more time, not more luck. Telling models apart
+  needs harder tasks (changes across several modules, behaviour stated at the user level rather
+  than rule by rule). The solve test is built to serve as that filter: keep the tasks a small
+  model fails and a large one passes.
+
 ## 9. Limitations
 
 - Only `pallets/click` is implemented. `profiles.py` has the shape another repository needs
@@ -177,3 +209,5 @@ What manual inspection found (left as generated, recorded here rather than fixed
 - The clarity review is a model's judgement. Its findings drive a repair round; remaining
   findings are reported, not hidden.
 - Mutation survivors are listed but not classified; some are equivalent mutants.
+- The sample tasks are solved by all three models tested (section 8, AI solve test), so they
+  measure correctness on clearly specified features rather than separating model strength.

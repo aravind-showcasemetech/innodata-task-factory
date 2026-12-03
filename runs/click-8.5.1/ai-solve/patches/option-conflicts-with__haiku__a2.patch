@@ -1,0 +1,117 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..a11d45f 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -957,6 +957,14 @@ class Context:
+         return self._parameter_source.get(name)
+ 
+ 
++def _is_explicit(ctx: Context, name: str | None) -> bool:
++    """Whether a parameter was given on the command line or in the environment."""
++    if name is None:
++        return False
++    source = ctx.get_parameter_source(name)
++    return source in (ParameterSource.COMMANDLINE, ParameterSource.ENVIRONMENT)
++
++
+ class Command:
+     """Commands are the basic building block of command line interfaces in
+     Click.  A basic command handles command line parsing and might dispatch
+@@ -1374,6 +1382,8 @@ class Command:
+         for param in iter_params_for_processing(param_order, self.get_params(ctx)):
+             _, args = param.handle_parse_result(ctx, opts, args)
+ 
++        self._check_conflicts(ctx)
++
+         # We now have all parameters' values into `ctx.params`, but the data may contain
+         # the `UNSET` sentinel.
+         # Convert `UNSET` to `None` to ensure that the user doesn't see `UNSET`.
+@@ -1397,6 +1407,42 @@ class Command:
+         ctx._opt_prefixes.update(parser._opt_prefixes)
+         return args
+ 
++    def _check_conflicts(self, ctx: Context) -> None:
++        """Check ``conflicts_with`` declarations of the options of this command.
++
++        Runs after all parameters have been processed. Raises :exc:`TypeError`
++        for unknown parameter names and :exc:`UsageError` when two explicitly
++        given parameters conflict.
++        """
++        if ctx.resilient_parsing:
++            return
++
++        params = self.get_params(ctx)
++        names = {param.name for param in params}
++
++        for param in params:
++            if not isinstance(param, Option) or not param.conflicts_with:
++                continue
++
++            for other_name in param.conflicts_with:
++                if other_name not in names:
++                    raise TypeError(
++                        f"Option {param.get_error_hint(ctx)} conflicts with"
++                        f" unknown parameter '{other_name}'."
++                    )
++
++            if not _is_explicit(ctx, param.name):
++                continue
++
++            for other_name in param.conflicts_with:
++                other = next(p for p in params if p.name == other_name)
++                if _is_explicit(ctx, other_name):
++                    raise UsageError(
++                        f"Option {param.get_error_hint(ctx)} cannot be used"
++                        f" together with {other.get_error_hint(ctx)}.",
++                        ctx,
++                    )
++
+     def invoke(self, ctx: Context) -> t.Any:
+         """Given a context, this invokes the attached callback (if it exists)
+         in the right way.
+@@ -2932,6 +2978,9 @@ class Option(Parameter):
+                                context.
+     :param help: the help string.
+     :param hidden: hide this option from help outputs.
++    :param conflicts_with: names of other parameters of the same command
++        that cannot be given together with this option. Only explicitly
++        given values (command line or environment) count.
+     :param attrs: Other command arguments described in :class:`Parameter`.
+ 
+     .. versionchanged:: 8.4.0
+@@ -2979,6 +3028,7 @@ class Option(Parameter):
+     show_default: bool | str | None
+     show_choices: bool
+     show_envvar: bool
++    conflicts_with: tuple[str, ...]
+ 
+     def __init__(
+         self,
+@@ -2999,6 +3049,7 @@ class Option(Parameter):
+         show_choices: bool = True,
+         show_envvar: bool = False,
+         deprecated: bool | str = False,
++        conflicts_with: cabc.Sequence[str] | None = None,
+         **attrs: t.Any,
+     ) -> None:
+         super().__init__(
+@@ -3010,6 +3061,10 @@ class Option(Parameter):
+             **attrs,
+         )
+ 
++        self.conflicts_with: tuple[str, ...] = (
++            tuple(conflicts_with) if conflicts_with is not None else ()
++        )
++
+         # Phase 1: prompt-related attributes. ``_infer_flag_kind`` reads ``self.prompt``
+         # and ``self.prompt_required`` so this must run first.
+         if prompt is True:
+@@ -3217,6 +3272,8 @@ class Option(Parameter):
+             count=self.count,
+             hidden=self.hidden,
+         )
++        if self.conflicts_with:
++            info_dict["conflicts_with"] = list(self.conflicts_with)
+         return info_dict
+ 
+     def get_default(

@@ -1,0 +1,1 @@
+/tmp/claude-0/-home-user/1833bdff-8384-5c51-87f2-928c999bb85b/scratchpad/venv-harbor/bin/harbor run -p /home/user/innodata-task-factory/runs/click-8.5.1/ai-solve/work/prompt-max-attempts__haiku__a1/task -a oracle -k 1 -o /home/user/innodata-task-factory/runs/click-8.5.1/ai-solve/harbor-jobs/prompt-max-attempts__haiku__a1 --no-delete -y
