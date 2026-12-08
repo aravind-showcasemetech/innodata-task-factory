@@ -1,0 +1,86 @@
+# Live verification of the prototype, then publish the prototype site.
+#
+# On every push to main, once a day and on demand, a fresh GitHub runner installs the project,
+# runs the unit tests, runs the Harbor matrix (nop 0.0, oracle 1.0) on all 5 tasks in Docker, and
+# runs the whole pipeline end to end with a stand-in model. The site (site/, data built from the
+# committed run by scripts/build_site.py) is then published to the gh-pages branch with these live
+# results, so the deployed prototype always shows when it was last verified and links to this run.
+name: Prototype
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: "41 2 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: prototype
+  cancel-in-progress: false
+
+jobs:
+  verify-and-publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install the pipeline (includes Harbor 0.25)
+        run: pip install -e . pytest
+
+      - name: Unit tests
+        continue-on-error: true
+        run: pytest tests -q 2>&1 | tee unit.log
+
+      - name: Harbor matrix on all 5 tasks (nop 0.0, oracle 1.0)
+        continue-on-error: true
+        run: taskfactory check runs/click-8.5.1/tasks/* --out ci-harbor-jobs 2>&1 | tee harbor.log
+
+      - name: Clone the starting repository
+        run: git clone --quiet https://github.com/pallets/click.git ../click
+
+      - name: Whole pipeline, end to end, with a stand-in model
+        continue-on-error: true
+        run: python scripts/dry_run.py --repo-path ../click --out ci-dry-run 2>&1 | tee dry.log
+
+      - name: Collect results
+        run: python scripts/ci_results.py --unit unit.log --harbor harbor.log --dry dry.log --out ci-results.json
+
+      - name: Build the site with the live results
+        run: python scripts/build_site.py --ci ci-results.json
+
+      - name: Publish the site to gh-pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd site
+          git init -q
+          git checkout -q -b gh-pages
+          git add -A
+          git -c user.name="Aravind Nethi" -c user.email="205362164+aravind-showcasemetech@users.noreply.github.com" \
+            commit -q -m "Publish the prototype site from ${GITHUB_SHA::12}"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" gh-pages
+
+      - name: Keep the Harbor and dry-run outputs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: verification-outputs
+          path: |
+            unit.log
+            harbor.log
+            dry.log
+            ci-results.json
+            ci-harbor-jobs/
+            ci-dry-run/report.md
+          if-no-files-found: ignore
+
+      - name: Fail the run if any check failed
+        run: python -c "import json,sys; sys.exit(0 if json.load(open('ci-results.json'))['ok'] else 1)"

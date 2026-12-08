@@ -24,6 +24,21 @@ by hand.
 Starting repository: [`pallets/click`](https://github.com/pallets/click) at release `8.5.1`
 (`cf19179e8e2fd54c601378cec9e0d21bb12b6fb1`).
 
+## Live prototype
+
+- **Explorer:** https://aravind-showcasemetech.github.io/innodata-task-factory/ shows the 5
+  generated tasks (requirement, reference solution, tests, validation evidence, AI solve
+  results), the full run report and how to reproduce it. Built from `runs/click-8.5.1` by
+  `scripts/build_site.py`; the page is static (`site/`).
+- **Live check:** the `Prototype` workflow (`.github/workflows/prototype.yml`) runs on every
+  push to `main`, daily and on demand. On a fresh GitHub runner it runs the unit tests, the
+  Harbor matrix on all 5 tasks (nop 0.0, oracle 1.0) and the whole pipeline with a stand-in
+  model, then republishes the explorer with the result and a link to the run.
+- **Try it in the browser:**
+  [open in GitHub Codespaces](https://codespaces.new/aravind-showcasemetech/innodata-task-factory)
+  (Docker and Harbor are set up by `.devcontainer/`), then run
+  `taskfactory check runs/click-8.5.1/tasks/*`.
+
 ## Requirements
 
 - Docker (running), Git, Python 3.12 or later (Harbor 0.25 requires 3.12)
